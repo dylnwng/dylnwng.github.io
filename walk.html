@@ -62,8 +62,19 @@ dl{margin:0}dt{font-weight:700;color:var(--hi);font-size:13.5px;margin-top:10px}
 .photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
 .photos figure{margin:0}.photos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block;background:var(--chip)}
 .photos figcaption{font-size:12.5px;color:var(--soft);margin-top:4px;line-height:1.3}
-.reels{display:flex;gap:12px;overflow-x:auto;margin-top:12px;padding-bottom:6px}
-.reels iframe{flex:none;width:min(300px,76vw);height:540px;border:0;border-radius:12px;background:#fff}
+.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;margin:14px 0}
+.vids figure:first-child{grid-column:1/-1}
+.vids figure{margin:0}
+.vids .v{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#22302a}
+.vids .v button,.vids iframe{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:none;cursor:pointer}
+.vids .v [hidden]{display:none}
+.vids img{width:100%;height:100%;object-fit:cover;display:block}
+.vids svg{position:absolute;right:10px;bottom:10px;width:40px;height:40px;padding:10px 8px 10px 11px;border-radius:50%;background:#e8c547;fill:#22302a;transition:transform .2s}
+.vids button:hover svg{transform:scale(1.12)}
+.vids button:focus-visible{outline-offset:-5px}
+.vids figcaption{margin-top:10px;line-height:1.35}
+.vids figcaption b,.vids figcaption span{display:block}
+.vids figcaption span{color:var(--soft);font-size:14px}
 .links{display:grid;gap:8px;margin-top:14px}
 .links a,.links button{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:52px;padding:0 16px;border-radius:12px;background:var(--forest);color:#f1f4ec;text-decoration:none;font:600 15.5px Figtree,sans-serif;border:0;cursor:pointer;text-align:left}
 .links small{color:#c9d3c2;font-weight:500;overflow-wrap:anywhere;text-align:right}
@@ -736,7 +747,7 @@ function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('on');c
 function hideTip(){$('tip').style.opacity=0;}
 setTimeout(hideTip,12000);
 let lastFocus=null;
-function closeAll(){document.querySelectorAll('.modal.on').forEach(m=>m.classList.remove('on'));if(lastFocus&&lastFocus.focus)lastFocus.focus();else cv.focus();}
+function closeAll(){window.SITE.stopVideos();document.querySelectorAll('.modal.on').forEach(m=>m.classList.remove('on'));if(lastFocus&&lastFocus.focus)lastFocus.focus();else cv.focus();}
 ['pX','mX'].forEach(id=>$(id).onclick=closeAll);
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeAll();}));
 $('walkIn').onclick=closeAll;
@@ -764,8 +775,8 @@ function content(e){
   case 'welcome': h=`<p class="lede">Walk up to a ◆ and press Enter. Hold Space to skip rope.</p>`;break;
   case 'hatcher': h=`<p class="lede">I build products, take photos, and jump rope.</p><p>I'm a junior at Michigan Ross looking for a PM internship in Summer 2027.</p>`;break;
   case 'ross': h=`<div class="jobs">${window.SITE.JOBS.map(([a,b,c,l])=>`<div class="tile"><h3>${esc(a)}</h3><p>${esc(b)}, ${esc(c)}</p>${l?`<p style="color:var(--ink);margin-top:6px">${esc(l)}</p>`:''}</div>`).join('')}</div>`;break;
-  case 'crisler': h=`<p class="lede">2× world champion. 14× national.</p>
-    <div class="reels">${window.SITE.REELS.map(([id,c])=>`<iframe src="https://www.instagram.com/reel/${id}/embed/" title="${esc(c)}" loading="lazy"></iframe>`).join('')}</div>
+  case 'crisler': h=`<p class="lede">2× world champion. 14× national champion.</p>
+    <div class="vids">${window.SITE.videos()}</div>
     <a class="more" href="https://www.instagram.com/jumpyndylan/" target="_blank" rel="noopener">More on @jumpyndylan ↗</a>`;break;
   case 'theater': h=`<div class="photos">${PH.map(([f,c])=>`<figure><img src="img/${f}.jpg" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>`;break;
   case 'boba': h=`<p class="lede">Honey winter melon lemonade, 25% sugar, aiyu jelly and boba.</p><p>Or a honey oolong milk tea.</p>`;break;

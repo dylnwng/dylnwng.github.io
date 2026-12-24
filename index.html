@@ -90,11 +90,21 @@ a.tile:hover h3,a.more:hover h3{text-decoration-color:currentColor}
 .ct{position:absolute;left:18px;top:14px;color:var(--pine);line-height:1.1;font-size:15px;font-weight:600}
 .ct b{display:block;font-size:52px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .msg{position:absolute;inset:auto 12px 14px;text-align:center;font-weight:700;color:var(--pine);pointer-events:none}
-.reels{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(326px,1fr));gap:20px;margin-top:clamp(56px,6vw,88px)}
-.reels .v{position:relative;border-radius:6px;overflow:hidden;background:#33433a;height:500px}
-.reels .v::before{content:"Loading from Instagram";position:absolute;inset:0;display:grid;place-items:center;color:#a9b8a6;font-size:15px}
-.reels iframe{position:relative;width:100%;height:100%;border:0;display:block}
-.reels figcaption{margin-top:12px;font-weight:600}
+.vids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 20px;margin-top:clamp(56px,6vw,88px)}
+.vids figure:first-child{grid-area:span 2/span 2}
+.vids figure:first-child b{font-size:22px}
+.vids figure{margin:0}
+.vids .v{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#22302a}
+.vids .v button,.vids iframe{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:none;cursor:pointer}
+.vids .v [hidden]{display:none}
+.vids img{width:100%;height:100%;object-fit:cover;display:block}
+.vids svg{position:absolute;right:10px;bottom:10px;width:40px;height:40px;padding:10px 8px 10px 11px;border-radius:50%;background:#e8c547;fill:#22302a;transition:transform .2s}
+.vids figure:first-child svg{width:64px;height:64px;padding:17px 14px 17px 18px;right:18px;bottom:18px}
+.vids button:hover svg{transform:scale(1.12)}
+.vids button:focus-visible{outline-offset:-5px}
+.vids figcaption{margin-top:10px;line-height:1.35}
+.vids figcaption b,.vids figcaption span{display:block}
+.vids figcaption span{color:#c3cfbc;font-size:15px}
 .jump .links{margin-top:20px}
 
 /* photos: rows that share a height, edge to edge */
@@ -120,11 +130,6 @@ footer :focus-visible{outline-color:var(--maize)}
 footer h2{font-size:clamp(56px,10vw,144px);line-height:.9}
 footer .lately{color:#b4c2b0;max-width:52ch;margin-top:26px}
 
-@media(max-width:1099px){
-  .reels{display:flex;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);scroll-padding-inline:var(--pad)}
-  .reels figure{flex:none;width:min(340px,86vw);scroll-snap-align:start}
-  .reels figure:first-child .v{height:385px}
-}
 @media(max-width:900px){
   .hero{grid-template-columns:minmax(0,1fr);padding:20px 0 0;gap:28px}
   .hero>div:first-child{padding-inline:var(--pad)}
@@ -133,6 +138,7 @@ footer .lately{color:#b4c2b0;max-width:52ch;margin-top:26px}
   .hero .btn{padding:0 17px;font-size:16px}
   .map a{font-size:14.5px;min-height:38px;padding:0 11px}
   .exp,.play{grid-template-columns:minmax(0,1fr)}
+  .vids{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}
 }
 @media(max-width:640px){
   nav{padding-inline:var(--pad) 8px;gap:0}
@@ -224,7 +230,7 @@ footer .lately{color:#b4c2b0;max-width:52ch;margin-top:26px}
       <div class="msg" id="msg"></div>
       </div>
     </div>
-    <div class="reels" id="reels"></div>
+    <div class="vids" id="vids"></div>
     <div class="links"><a href="https://www.instagram.com/jumpyndylan/" target="_blank" rel="noopener">More on @jumpyndylan</a></div>
   </div>
 </section>
@@ -265,7 +271,7 @@ el('jobs').innerHTML = S.JOBS.map(([a,b,c,l]) => `<li><h3>${esc(a)}</h3><span cl
 const art = S.P.filter(p => S.art(p)), rest = S.P.filter(p => !S.art(p));
 el('tiles').innerHTML = art.map(p => link(p, 'tile', `<div class="pic${p.img ? ' shot' : ''}" style="--tone:${p.tone}">${S.art(p)}</div><h3>${esc(p.t)}</h3><p>${esc(p.one)}</p>`)).join('');
 el('also').innerHTML = rest.map(p => link(p, 'more', `<h3>${esc(p.t)}</h3><p>${esc(p.one)}</p>`)).join('');
-el('reels').innerHTML = S.REELS.map(([id,c]) => `<figure><div class="v"><iframe src="https://www.instagram.com/reel/${id}/embed/" title="${esc(c)}" loading="lazy" scrolling="no" allowfullscreen></iframe></div><figcaption>${esc(c)}</figcaption></figure>`).join('');
+el('vids').innerHTML = S.videos();
 
 /* ---------- photos ---------- */
 const G = ['crosswalk','pagoda','catch','skyline','shrine','train','kite','boba'].map(f => S.G.find(g => g[0] === f));

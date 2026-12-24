@@ -44,7 +44,7 @@ window.SITE = {
   PLACES: [
     {id:'projects', t:'Projects', d:'Eleven things I\'ve built or led', x:56, y:41, home:'#work'},
     {id:'ross', t:'Experience', d:'Where I\'ve worked so far', x:73, y:88, home:'#experience'},
-    {id:'crisler', t:'Jump rope', d:'World and national title routines, on video', x:14, y:92, home:'#jump'},
+    {id:'crisler', t:'Jump rope', d:'Worlds and nationals, on video', x:14, y:92, home:'#jump'},
     {id:'theater', t:'Photos', d:'Eight of my favorites', x:16, y:9, home:'#photos'},
     {id:'burton', t:'Contact', d:'Resume, email, LinkedIn and GitHub', x:55, y:7, home:'#contact'},
     {id:'hatcher', t:'About me', d:'The ten-second version', x:56, y:60},
@@ -55,11 +55,25 @@ window.SITE = {
     ['crosswalk','Japan'],['catch','The catch'],['shrine','Osaka'],['train','Window seat'],
     ['pagoda','Pagoda'],['skyline','After dark'],['kite','Kite and moon'],['boba','Boba']
   ],
-  REELS: [
-    ['DM2Qwt3Kv0i','World title routine, Japan 2025'],
-    ['DQ2IoVQE99b','Double dutch with Team USA'],
-    ['DATdzBTpxqH','Team freestyle, national title']
+  /* YouTube videos: id, title, event */
+  VIDEOS: [
+    ['pb_hB8n_DCU','World title routine','Double dutch single freestyle, Japan 2025'],
+    ['FljdXJxIyhE','Team USA show','Worlds, Japan 2025'],
+    ['mEf1kyUzgnY','Wheel freestyle','US nationals finals, 2023'],
+    ['YBA_QcC2Onk','Double dutch triad','US nationals finals, 2023'],
+    ['MLxhFI5BolA','Double dutch pairs','US nationals finals, 2023']
   ],
+  /* shows the thumbnail first; the player only loads when someone presses play */
+  videos() {
+    return this.VIDEOS.map(([id, t, w]) => `<figure><div class="v"><button type="button" data-v="${id}" aria-label="Play video: ${t}, ${w}"><img src="https://i.ytimg.com/vi/${id}/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button></div><figcaption><b>${t}</b><span>${w}</span></figcaption></figure>`).join('');
+  },
+  stopVideos() { document.querySelectorAll('.v iframe').forEach(f => { f.previousElementSibling.hidden = false; f.remove(); }); },
   art: p => p.img ? `<img src="img/${p.img}.jpg" alt="${p.alt}" width="1200" height="750" loading="lazy">` : p.viz ? VIZ[p.viz] : ''
 };
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-v]'); if (!b) return;
+  SITE.stopVideos();
+  b.insertAdjacentHTML('afterend', `<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.v}?autoplay=1&rel=0&playsinline=1" title="${b.getAttribute('aria-label').replace('Play video: ', '')}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`);
+  b.hidden = true; b.nextElementSibling.focus();
+});
 })();
