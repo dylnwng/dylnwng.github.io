@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Walk the Diag · Dylan Wang</title>
-<meta name="description" content="Dylan Wang's portfolio as a walkable pixel Michigan campus. Every building holds something he built, won or worked on.">
+<meta name="description" content="Dylan Wang's portfolio as a walkable pixel Michigan campus. Pick a place on the map to see projects, experience, jump rope and photos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&display=swap" rel="stylesheet">
@@ -70,28 +70,40 @@ dl{margin:0}dt{font-weight:700;color:var(--hi);font-size:13.5px;margin-top:10px}
 .more{display:inline-block;margin-top:16px;font-weight:600}
 .next{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
 .next button{border:3px solid var(--ink);background:var(--chip);border-radius:10px;padding:8px 12px;cursor:pointer;font:700 12.5px Figtree,sans-serif;color:var(--ink)}
-/* intro */
-.intro .card{text-align:center;max-width:560px}
-.intro h1{font-family:Figtree,sans-serif;font-size:clamp(34px,7vw,52px);line-height:1;margin:6px 0 14px;color:var(--forest)}
-.intro p{margin:0 auto 14px}
-.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0 10px}
+/* map */
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 20px}
+.card a.go{color:var(--ink);font-weight:700}
 .go{border:3px solid var(--ink);border-radius:12px;box-shadow:0 5px 0 #0004;padding:12px 18px;font:700 15px Figtree,sans-serif;cursor:pointer;text-decoration:none;color:var(--ink);background:var(--chip)}
 .go.pri{background:var(--maize)}
 .fine{font-size:13px;color:var(--soft)}
-/* map */
+.card p.fine{margin:18px 0 0;max-width:none}
 .mapcard{width:min(1040px,100%)}
 .mapwrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
 #mini{width:100%;height:auto;border-radius:12px;border:3px solid var(--ink);image-rendering:pixelated;cursor:pointer;background:#86a173}
 .shot{border-radius:12px;overflow:hidden;margin:14px 0;border:1px solid var(--line)}.shot img,.shot svg{display:block;width:100%;height:auto}
-.zone{margin-bottom:12px}
-.zone h3{font:700 13px Figtree,sans-serif;color:var(--hi);margin:0 0 6px}
-.zone button{display:flex;width:100%;gap:10px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 10px;margin-bottom:6px;cursor:pointer;color:var(--ink);font-size:14.5px}
-.zone button i{font-style:normal;flex:none;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;background:var(--forest);color:#f1f4ec;font:700 12px Figtree,sans-serif}
-.zone button.read i{background:var(--moss)}
-.zone button small{margin-left:auto;color:var(--soft);font-size:12.5px;white-space:nowrap}
+.mapbox{position:relative}
+#pins button{position:absolute;transform:translate(-50%,-50%);min-height:32px;padding:0 11px;border:2px solid #f4f4ef;border-radius:8px;background:var(--ink);color:#f4f4ef;font:700 14px Figtree,sans-serif;white-space:nowrap;cursor:pointer;box-shadow:0 3px 0 #0004}
+#pins button:hover,#pins button.lit{background:var(--maize);color:var(--ink);border-color:var(--ink);z-index:2}
+#pins i{position:absolute;width:14px;height:14px;margin:-7px;border-radius:50%;background:var(--maize);border:3px solid var(--ink)}
+#places>button,#places summary{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:10px 8px;cursor:pointer;color:var(--ink);list-style:none}
+#places summary::-webkit-details-marker{display:none}
+#places>:first-child,#places>:first-child summary{border-top:0}
+#places b{display:block;font-size:17px;line-height:1.3}
+#places small{display:block;font-size:14px;color:var(--soft);line-height:1.4}
+#places>button:hover,#places summary:hover,#places .lit{background:var(--chip);border-radius:8px}
+#places .sub{display:grid;padding:2px 0 10px 8px}
+#places .sub button{text-align:left;background:none;border:0;border-left:3px solid var(--line);padding:7px 12px;font-size:15px;cursor:pointer;color:var(--ink)}
+#places .sub button:hover{border-color:var(--forest);background:var(--chip)}
+:focus-visible{outline:3px solid var(--forest);outline-offset:2px}
 @media(max-width:760px){
   .mapwrap,.plist,.grid2{grid-template-columns:minmax(0,1fr)}
   .photos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #pins button{font-size:12px;min-height:30px;padding:0 7px}
+  .row{gap:8px;margin-bottom:16px}
+  .go{padding:9px 10px;font-size:13.5px}
+  h2{font-size:25px}
+  .card.mapcard{padding:18px 14px}
+  .lede{font-size:16px}
   .plate small{display:none}.plate b{font-size:14px}
   .hb .lbl{display:none}
   .tip{bottom:64px;max-width:calc(100vw - 24px)}
@@ -114,29 +126,20 @@ dl{margin:0}dt{font-weight:700;color:var(--hi);font-size:13.5px;margin-top:10px}
 <button class="prompt" id="prompt"><kbd>Enter</kbd><span id="promptTxt">Read</span></button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<div class="modal intro on" id="intro" role="dialog" aria-modal="true" aria-labelledby="introT">
-  <div class="card">
-    <p class="kick">Dylan Wang's portfolio</p>
-    <h1 id="introT">Walk the Diag</h1>
-    <p>Hi, I'm Dylan. Take a walk around my campus.</p>
-    <div class="row">
-      <button class="go pri" id="walkIn">Walk in</button>
-      <button class="go" id="justMap">Just show me the map</button>
-    </div>
-    <p class="fine">Arrow keys or tap to walk. Enter to look. Space to skip rope.<br><a href="index.html">Regular site</a></p>
-    <p class="fine">My own drawing, not affiliated with the University of Michigan.<br>Layout from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></p>
-  </div>
-</div>
-
 <div class="modal" id="panel" role="dialog" aria-modal="true" aria-labelledby="pT">
   <div class="card" id="pCard"><button class="x" id="pX" aria-label="Close">✕</button><div id="pBody"></div></div>
 </div>
 
-<div class="modal" id="map" role="dialog" aria-modal="true" aria-labelledby="mT">
-  <div class="card mapcard"><button class="x" id="mX" aria-label="Close map">✕</button>
-    <p class="kick">Campus map</p><h2 id="mT">Pick a stop to go straight there</h2>
-    <div class="mapwrap"><canvas id="mini" aria-hidden="true"></canvas><div id="zones"></div></div>
-    <p class="fine" style="margin-top:12px">Layout based on <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></p>
+<div class="modal on" id="map" role="dialog" aria-modal="true" aria-labelledby="mT">
+  <div class="card mapcard"><button class="x" id="mX" aria-label="Close the map and walk around">✕</button>
+    <h2 id="mT">Hi, I'm Dylan. This campus is my portfolio.</h2>
+    <p class="lede">I'm a junior at Michigan Ross looking for a PM internship in Summer 2027. Pick a label to open it, or walk around and find them yourself.</p>
+    <div class="row"><button class="go pri" id="walkIn">Walk around</button><a class="go" href="Dylan-Wang-Resume.pdf" download>Resume</a><a class="go" href="index.html">Regular site</a></div>
+    <div class="mapwrap">
+      <div class="mapbox"><canvas id="mini" aria-hidden="true"></canvas><div id="pins"></div></div>
+      <div id="places"></div>
+    </div>
+    <p class="fine">Walking: arrow keys, or tap where you want to go. Enter opens a place, Space skips rope, M brings this map back.<br>My own drawing, not affiliated with the University of Michigan. Layout from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>.</p>
   </div>
 </div>
 
@@ -735,9 +738,8 @@ setTimeout(hideTip,12000);
 let lastFocus=null;
 function closeAll(){document.querySelectorAll('.modal.on').forEach(m=>m.classList.remove('on'));if(lastFocus&&lastFocus.focus)lastFocus.focus();else cv.focus();}
 ['pX','mX'].forEach(id=>$(id).onclick=closeAll);
-document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m&&m.id!=='intro')closeAll();}));
-$('walkIn').onclick=()=>{$('intro').classList.remove('on');cv.focus();};
-$('justMap').onclick=()=>{$('intro').classList.remove('on');openMap();};
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeAll();}));
+$('walkIn').onclick=closeAll;
 $('mapBtn').onclick=openMap; $('countBtn').onclick=openMap;
 $('prompt').onclick=()=>{if(nearEx)openEx(nearEx);};
 cv.tabIndex=0;
@@ -760,8 +762,8 @@ function content(e){
   let h='';
   switch(e.id){
   case 'welcome': h=`<p class="lede">Walk up to a ◆ and press Enter. Hold Space to skip rope.</p>`;break;
-  case 'hatcher': h=`<p class="lede">I build products, take photos, and jump rope.</p><p>Michigan Ross '28. Looking for a PM internship, Summer 2027.</p>`;break;
-  case 'ross': h=`<div class="jobs">${window.SITE.JOBS.map(([a,b,c])=>`<div class="tile"><h3>${esc(a)} <small>${esc(b)}, ${esc(c.toLowerCase())}</small></h3></div>`).join('')}</div>`;break;
+  case 'hatcher': h=`<p class="lede">I build products, take photos, and jump rope.</p><p>I'm a junior at Michigan Ross looking for a PM internship in Summer 2027.</p>`;break;
+  case 'ross': h=`<div class="jobs">${window.SITE.JOBS.map(([a,b,c,l])=>`<div class="tile"><h3>${esc(a)}</h3><p>${esc(b)}, ${esc(c)}</p>${l?`<p style="color:var(--ink);margin-top:6px">${esc(l)}</p>`:''}</div>`).join('')}</div>`;break;
   case 'crisler': h=`<p class="lede">2× world champion. 14× national.</p>
     <div class="reels">${window.SITE.REELS.map(([id,c])=>`<iframe src="https://www.instagram.com/reel/${id}/embed/" title="${esc(c)}" loading="lazy"></iframe>`).join('')}</div>
     <a class="more" href="https://www.instagram.com/jumpyndylan/" target="_blank" rel="noopener">More on @jumpyndylan ↗</a>`;break;
@@ -781,29 +783,31 @@ function content(e){
 }
 
 /* ---------------- campus map ---------------- */
-const mini=$('mini');
+const mini=$('mini'), PL=window.SITE.PLACES;
+const visit=id=>{const t=EX.find(x=>x.id===id);goto(t);openEx(t);};
+const seeProjects=()=>{const s=$('places').querySelector('details');s.open=true;s.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'});s.querySelector('.sub button').focus({preventScroll:true});};
+const pick=id=>id==='projects'?seeProjects():visit(id);
+$('pins').innerHTML='<i id="me" title="You are here"></i>'+PL.map(p=>`<button data-p="${p.id}" style="left:${p.x}%;top:${p.y}%">${esc(p.t)}</button>`).join('');
+$('places').innerHTML=PL.map(p=>{const inner=`<b>${esc(p.t)}</b><small>${esc(p.d)}</small>`;
+  return p.id==='projects'?`<details data-p="projects"><summary>${inner}</summary><div class="sub">${P.map((q,i)=>`<button data-go="p${i}">${esc(q.t)}</button>`).join('')}</div></details>`:`<button data-p="${p.id}">${inner}</button>`;}).join('');
+$('pins').querySelectorAll('button').forEach(b=>b.onclick=()=>pick(b.dataset.p));
+$('places').querySelectorAll('button').forEach(b=>b.onclick=()=>visit(b.dataset.go||b.dataset.p));
+/* pointing at a label lights up its row, and the other way round */
+document.querySelectorAll('[data-p]').forEach(b=>['pointerenter','pointerleave'].forEach(t=>b.addEventListener(t,()=>document.querySelectorAll(`[data-p="${b.dataset.p}"]`).forEach(o=>o.classList.toggle('lit',t==='pointerenter')))));
 function openMap(){
   lastFocus=document.activeElement;
   document.querySelectorAll('.modal.on').forEach(m=>m.classList.remove('on'));
-  const s=2; mini.width=W*T/s; mini.height=H*T/s;
-  const m=mini.getContext('2d'); m.imageSmoothingEnabled=true; m.drawImage(bg,0,0,mini.width,mini.height);
-  m.font='700 12px Figtree, sans-serif'; m.textAlign='center'; m.textBaseline='middle';
-  const pill=(x,y,txt,done)=>{const w=Math.max(22,m.measureText(txt).width+12);m.fillStyle=done?'#6b8270':'#26332c';m.beginPath();m.roundRect(x-w/2,y-11,w,22,6);m.fill();m.fillStyle='#f4f1ea';m.fillText(txt,x,y+.5);};
-  EX.forEach(e=>{if(e.proj===undefined)pill(e.sx*T/s,e.sy*T/s-6,String(e.n),read.has(e.id));});
-  const tb=EX.filter(e=>e.proj!==undefined), tableNos=tb[0].n+'–'+tb[tb.length-1].n;
-  const pr=tb, allRead=pr.every(e=>read.has(e.id));
-  pill(39*T/s,36*T/s,tableNos,allRead); pill(55*T/s,36*T/s,tableNos,allRead);
-  m.fillStyle='#e8c547';m.strokeStyle='#26332c';m.lineWidth=2;m.beginPath();m.arc(player.x/s,player.y/s-4,6,0,7);m.fill();m.stroke();
-  const zones=[...new Set(EX.map(e=>e.zone))];
-  $('zones').innerHTML=zones.map(z=>`<div class="zone"><h3>${esc(z)}</h3>${EX.filter(e=>e.zone===z).map(e=>`<button data-go="${e.id}" class="${read.has(e.id)?'read':''}"><i>${e.n}</i>${esc(e.proj!==undefined?e.title:e.place)}<small>${esc(e.proj!==undefined?P[e.proj].m:e.title)}</small></button>`).join('')}</div>`).join('');
-  $('zones').querySelectorAll('[data-go]').forEach(btn=>btn.onclick=()=>{const t=EX.find(x=>x.id===btn.dataset.go);goto(t);openEx(t);});
-  $('map').classList.add('on'); $('mX').focus();
+  paintMap(); $('map').classList.add('on'); $('map').firstElementChild.scrollTop=0; $('walkIn').focus({preventScroll:true});
+}
+function paintMap(){
+  mini.width=W*T; mini.height=H*T; mini.getContext('2d').drawImage(bg,0,0);
+  $('me').style.left=player.x/(W*T)*100+'%'; $('me').style.top=player.y/(H*T)*100+'%';
 }
 mini.addEventListener('click',ev=>{const r=mini.getBoundingClientRect();const wx=(ev.clientX-r.left)/r.width*W*T,wy=(ev.clientY-r.top)/r.height*H*T;
-  let best=null,bd=1e9;EX.forEach(e=>{const d=Math.hypot(e.sx*T-wx,e.sy*T-wy);if(d<bd){bd=d;best=e;}});if(best&&bd<5*T){goto(best);openEx(best);}});
+  let best=null,bd=1e9;EX.forEach(e=>{const d=Math.hypot(e.sx*T-wx,e.sy*T-wy);if(d<bd){bd=d;best=e;}});if(best&&bd<5*T)visit(best.id);});
 
 /* ---------------- start ---------------- */
-const go=()=>{renderBG();requestAnimationFrame(loop);};
+const go=()=>{renderBG();paintMap();requestAnimationFrame(loop);};
 Promise.race([document.fonts?document.fonts.load('700 8px Figtree'):Promise.resolve(),new Promise(r=>setTimeout(r,1500))]).then(go,go);
 window.__walk={EX,player,goto,openEx,bfs};
 })();
