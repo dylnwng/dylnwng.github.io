@@ -257,7 +257,8 @@ footer .lately{color:#b4c2b0;max-width:52ch;margin-top:26px}
 
 <dialog id="box" aria-label="Photo"><img alt=""><div class="bar"><button type="button" id="prev">Previous</button><span></span><button type="button" id="next">Next</button><button type="button" id="shut">Close</button></div></dialog>
 
-<script src="data.js"></script>
+<!-- change ?v= whenever data.js changes, or browsers mix the new page with their old copy and it breaks -->
+<script src="data.js?v=cbc95b5c"></script>
 <script>
 {
 const S = window.SITE;
@@ -330,6 +331,7 @@ function trip(){
   count=0; cnt.textContent=0;
 }
 function tick(t){
+  if(!seen||(mode==='auto'&&document.querySelector('.v iframe'))){running=false;return;} /* rest when off screen or a video is playing */
   const dt=Math.min(.05,(t-(last||t))/1000); last=t;
   const om=mode==='auto'?Math.PI*2*1.15:Math.PI*2*Math.min(1.9,1.0+count*.018);
   if(pause>0){pause-=dt;}
@@ -348,7 +350,7 @@ function tick(t){
   draw();
   if(!reduce||mode==='play') requestAnimationFrame(tick); else running=false;
 }
-let running=false;
+let running=false, seen=true;
 const start=()=>{if(!running){running=true;last=0;requestAnimationFrame(tick);}};
 function setMode(m){
   mode=m; count=0; cnt.textContent=0; th=0; prevP=0; y=0; vy=0;
@@ -364,6 +366,7 @@ addEventListener('keydown',e=>{
   e.preventDefault(); if(mode!=='play')setMode('play'); else jump();
 });
 draw(); start();
+new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(seen)start();}).observe(scene);
 }
 </script>
 </body>

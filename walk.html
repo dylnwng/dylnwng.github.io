@@ -154,7 +154,8 @@ dl{margin:0}dt{font-weight:700;color:var(--hi);font-size:13.5px;margin-top:10px}
   </div>
 </div>
 
-<script src="data.js"></script>
+<!-- change ?v= whenever data.js changes, or browsers mix the new page with their old copy and it breaks -->
+<script src="data.js?v=cbc95b5c"></script>
 <script>
 (()=>{
 const T=16, W=84, H=80;
@@ -739,7 +740,11 @@ function draw(){
   ents.sort((a,c)=>a.y-c.y).forEach(e=>e.f());
   EX.forEach(marker);
 }
-function loop(ts){const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;update(dt);draw();requestAnimationFrame(loop);}
+function loop(ts){const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;requestAnimationFrame(loop);
+  /* the campus holds still while a card is open, so videos get the whole machine */
+  const size=innerWidth+'x'+innerHeight; if(modalOpen()&&painted===size)return;
+  update(dt);draw();painted=size;}
+let painted='';
 
 /* ---------------- UI ---------------- */
 let tt=null;
@@ -747,7 +752,7 @@ function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('on');c
 function hideTip(){$('tip').style.opacity=0;}
 setTimeout(hideTip,12000);
 let lastFocus=null;
-function closeAll(){window.SITE.stopVideos();document.querySelectorAll('.modal.on').forEach(m=>m.classList.remove('on'));if(lastFocus&&lastFocus.focus)lastFocus.focus();else cv.focus();}
+function closeAll(){document.querySelectorAll('.modal.on').forEach(m=>m.classList.remove('on'));if(lastFocus&&lastFocus.focus)lastFocus.focus();else cv.focus();window.SITE.stopVideos();}
 ['pX','mX'].forEach(id=>$(id).onclick=closeAll);
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeAll();}));
 $('walkIn').onclick=closeAll;
