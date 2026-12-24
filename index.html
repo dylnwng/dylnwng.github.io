@@ -90,7 +90,7 @@ a.tile:hover h3,a.more:hover h3{text-decoration-color:currentColor}
 .ct{position:absolute;left:18px;top:14px;color:var(--pine);line-height:1.1;font-size:15px;font-weight:600}
 .ct b{display:block;font-size:52px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .msg{position:absolute;inset:auto 12px 14px;text-align:center;font-weight:700;color:var(--pine);pointer-events:none}
-.vids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 20px;margin-top:clamp(56px,6vw,88px)}
+.vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 20px;margin-top:clamp(56px,6vw,88px)}
 .vids figure:first-child{grid-area:span 2/span 2}
 .vids figure:first-child b{font-size:22px}
 .vids figure{margin:0}
@@ -139,6 +139,7 @@ footer .lately{color:#b4c2b0;max-width:52ch;margin-top:26px}
   .map a{font-size:14.5px;min-height:38px;padding:0 11px}
   .exp,.play{grid-template-columns:minmax(0,1fr)}
   .vids{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}
+  .vids figure:first-child,.vids figure:nth-child(2){grid-area:auto/span 2}
 }
 @media(max-width:640px){
   nav{padding-inline:var(--pad) 8px;gap:0}
@@ -258,7 +259,7 @@ footer .lately{color:#b4c2b0;max-width:52ch;margin-top:26px}
 <dialog id="box" aria-label="Photo"><img alt=""><div class="bar"><button type="button" id="prev">Previous</button><span></span><button type="button" id="next">Next</button><button type="button" id="shut">Close</button></div></dialog>
 
 <!-- change ?v= whenever data.js changes, or browsers mix the new page with their old copy and it breaks -->
-<script src="data.js?v=cbc95b5c"></script>
+<script src="data.js?v=5341dce2"></script>
 <script>
 {
 const S = window.SITE;

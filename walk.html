@@ -62,8 +62,10 @@ dl{margin:0}dt{font-weight:700;color:var(--hi);font-size:13.5px;margin-top:10px}
 .photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
 .photos figure{margin:0}.photos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block;background:var(--chip)}
 .photos figcaption{font-size:12.5px;color:var(--soft);margin-top:4px;line-height:1.3}
-.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;margin:14px 0}
+.vids{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 14px;margin:14px 0}
+.vids figure{grid-column:span 2}
 .vids figure:first-child{grid-column:1/-1}
+.vids figure:nth-child(2),.vids figure:nth-child(3){grid-column:span 3}
 .vids figure{margin:0}
 .vids .v{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#22302a}
 .vids .v button,.vids iframe{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:none;cursor:pointer}
@@ -107,6 +109,8 @@ dl{margin:0}dt{font-weight:700;color:var(--hi);font-size:13.5px;margin-top:10px}
 #places .sub button:hover{border-color:var(--forest);background:var(--chip)}
 :focus-visible{outline:3px solid var(--forest);outline-offset:2px}
 @media(max-width:760px){
+  .vids figure:nth-child(n){grid-column:span 3}
+  .vids figure:nth-child(-n+2){grid-column:1/-1}
   .mapwrap,.plist,.grid2{grid-template-columns:minmax(0,1fr)}
   .photos{grid-template-columns:repeat(2,minmax(0,1fr))}
   #pins button{font-size:12px;min-height:30px;padding:0 7px}
@@ -155,7 +159,7 @@ dl{margin:0}dt{font-weight:700;color:var(--hi);font-size:13.5px;margin-top:10px}
 </div>
 
 <!-- change ?v= whenever data.js changes, or browsers mix the new page with their old copy and it breaks -->
-<script src="data.js?v=cbc95b5c"></script>
+<script src="data.js?v=5341dce2"></script>
 <script>
 (()=>{
 const T=16, W=84, H=80;

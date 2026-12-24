@@ -58,6 +58,7 @@ window.SITE = {
   /* YouTube videos: id, title, event */
   VIDEOS: [
     ['pb_hB8n_DCU','World title routine','Double dutch single freestyle, Japan 2025'],
+    ['R5hF_NwAiro','Team freestyle','US national title, 2024'],
     ['FljdXJxIyhE','Team USA show','Worlds, Japan 2025'],
     ['mEf1kyUzgnY','Wheel freestyle','US nationals finals, 2023'],
     ['YBA_QcC2Onk','Double dutch triad','US nationals finals, 2023'],
