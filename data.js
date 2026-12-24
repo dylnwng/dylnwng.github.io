@@ -27,7 +27,6 @@ window.SITE = {
     {t:'Second Brain search', one:'Ask my notes anything.', m:'Side project', viz:'rag', url:gh+'second-brain-rag'},
     {t:'Brik', one:'Bricks your phone until you walk to the tag.', m:'Side project', img:'brik', alt:'Brik with the wall up and five apps blocked', url:gh+'brik'},
     {t:'Second Brain', one:'A wiki that keeps itself up to date.', m:'Side project', url:gh+'second-brain-template'},
-    {t:'GitHub plain mode', one:'GitHub, minus the jargon.', m:'Concept'},
     {t:'Adaptive bike', one:'A roadmap for bikes built for kids with disabilities.', m:"Tweel's Wheels"},
     {t:'Checkout redesign', one:'A smoother checkout for a food startup.', m:'MEG Consulting'},
     {t:'McKinsey case competition', one:'200 people, one weekend.', m:'MEG Consulting'},

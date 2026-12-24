@@ -108,7 +108,7 @@ dl{margin:0}dt{font-weight:700;color:var(--hi);font-size:13.5px;margin-top:10px}
   <button class="hb" id="mapBtn" aria-haspopup="dialog"><span class="lbl">Campus map</span><span aria-hidden="true" class="lbl"><kbd>M</kbd></span><span aria-hidden="true">🗺</span></button>
   <a class="hb" href="index.html"><span class="lbl">Regular site</span><span aria-hidden="true">↗</span></a>
 </div>
-<div class="hud bl"><button class="hb" id="countBtn" aria-label="Stops you have read. Opens the campus map."><span id="count">0 / 20</span>read</button></div>
+<div class="hud bl"><button class="hb" id="countBtn" aria-label="Stops you have read. Opens the campus map."><span id="count">0 / 19</span>read</button></div>
 <div class="hud br"><button class="hb sq" id="zOut" aria-label="Zoom out">−</button><button class="hb sq" id="zIn" aria-label="Zoom in">+</button></div>
 <div class="tip" id="tip">Arrow keys or WASD to walk · click or tap to walk there · Enter to read · Space to skip rope</div>
 <button class="prompt" id="prompt"><kbd>Enter</kbd><span id="promptTxt">Read</span></button>
@@ -135,13 +135,14 @@ dl{margin:0}dt{font-weight:700;color:var(--hi);font-size:13.5px;margin-top:10px}
   <div class="card mapcard"><button class="x" id="mX" aria-label="Close map">✕</button>
     <p class="kick">Campus map</p><h2 id="mT">Pick a stop to go straight there</h2>
     <div class="mapwrap"><canvas id="mini" aria-hidden="true"></canvas><div id="zones"></div></div>
+    <p class="fine" style="margin-top:12px">Layout based on <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></p>
   </div>
 </div>
 
 <script src="data.js"></script>
 <script>
 (()=>{
-const T=16, W=80, H=60;
+const T=16, W=114, H=122;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -155,94 +156,154 @@ const fill=(x,y,w,h,t)=>{for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)if(inb(i,j)
 const block=(x,y,w,h)=>{for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)if(inb(i,j))solid[at(i,j)]=1;};
 const line=(x0,y0,x1,y1,t)=>{const n=Math.ceil(Math.hypot(x1-x0,y1-y0)*3);for(let k=0;k<=n;k++){const x=Math.round(x0+(x1-x0)*k/n),y=Math.round(y0+(y1-y0)*k/n);fill(x,y,2,1,t);fill(x,y+1,1,1,t);}};
 
-// downtown west of State
-fill(0,0,9,H,SW);
-// State Street
-fill(9,0,1,H,SW); fill(10,0,2,H,RD); fill(12,0,1,H,SW);
-// North University
-fill(13,5,W-13,1,SW); fill(9,6,W-9,2,RD); fill(13,8,W-13,1,SW);
-// East University
-fill(67,9,1,30,SW); fill(68,8,2,34,RD); fill(70,9,1,30,SW);
-// South University
-fill(13,39,W-13,1,SW); fill(12,40,W-12,2,RD); fill(13,42,W-13,1,SW);
-// Diag paths
-fill(29,14,32,1,PA);              // in front of Hatcher and the UGLi
-fill(13,25,54,2,PA);              // east-west spine
-fill(39,14,2,25,PA);              // north-south spine
-line(20,15,52,33,PA); fill(52,33,2,6,PA);   // diagonal to the Engineering Arch
-line(58,15,20,37,PA);             // the other diagonal
-fill(13,15,7,7,PZ);               // Regents Plaza (the Cube)
-fill(16,37,1,2,PA);               // Union walk
-for(let y=20;y<33;y++)for(let x=34;x<47;x++){if(Math.hypot(x+.5-40,y+.5-26)<=4.7)ground[at(x,y)]=BR;}
-// south of South U
-fill(13,43,W-13,1,PA); fill(27,44,1,2,PA); fill(46,44,1,3,PA); fill(52,44,1,8,PA); fill(52,50,17,2,PA); fill(68,43,1,9,PA);
-// east side
-fill(71,39,9,1,SW);
+/* Laid out from OpenStreetMap building and street positions around the Diag.
+   1 tile is about 6 m east-west and 8 m north-south; the Block M is at (64,46).
+   Blocks north of North U and south of Hill are squeezed closer together. */
+const road=(x,y,w,h)=>{const v=h>w;v?fill(x-1,y,4,h,SW):fill(x,y-1,w,4,SW);};
+const RDS=[
+ [30,0,2,H],        // State
+ [32,22,W-32,2],    // North University
+ [32,72,W-32,2],    // South University
+ [0,33,30,2],       // William
+ [0,16,30,2],       // Liberty
+ [32,7,W-32,2],     // Washington
+ [43,9,2,13],       // Thayer
+ [78,9,2,13],       // Fletcher
+ [12,18,2,34],      // Maynard
+ [63,74,2,31],      // Tappan
+ [95,74,2,31],      // East University
+ [0,94,63,2],       // Monroe
+ [0,105,W,2],       // Hill
+];
+RDS.forEach(r=>road(...r)); RDS.forEach(r=>fill(...r,RD));
+// the Diag
+fill(62,10,4,11,PZ);                         // Ingalls Mall
+fill(63,25,2,27,PA);                         // north-south walk to Hatcher
+fill(51,45,45,2,PA);                         // east-west walk
+line(33,25,62,44,PA);                        // from State and North U
+line(64,46,89,62,PA); fill(89,62,2,9,PA);    // to the Engineering Arch
+line(65,43,78,36,PA); fill(78,36,17,2,PA);   // behind Chemistry
+line(62,48,52,52,PA);
+fill(33,38,20,1,PA); fill(51,38,1,22,PA); fill(33,59,23,1,PA);  // around Angell and Mason
+fill(55,50,18,2,PA);                         // Hatcher steps
+fill(54,52,2,19,PA); fill(71,52,2,19,PA); fill(56,62,15,1,PA);  // around Hatcher
+fill(94,25,3,46,PZ);                         // East University mall
+for(let y=38;y<54;y++)for(let x=57;x<71;x++){if(Math.hypot(x+.5-64,y+.5-46)<=4.7)ground[at(x,y)]=BR;}
+fill(5,55,12,9,PZ); fill(17,62,12,1,PA);     // Regents' Plaza
+fill(47,80,2,6,PA); fill(39,82,18,2,PA);     // Law Quad courtyard
+fill(66,103,28,1,PA); fill(21,108,1,4,PA); fill(21,111,8,2,PA);
 
 /* ---------------- buildings and landmarks ---------------- */
+const col=(roof,wall,trim='#e6dbc4',win='#3f4d55',door='#4a3226')=>({roof,hi:'#ffffff2e',wall,trim,win,door});
+const BRICK=col('#6e5c51','#a45f45'), RED=col('#6b564b','#a9583f','#efe6cf'), LIME=col('#8d8c80','#d5c9ad','#f0e8d2','#46545c','#4f4236'),
+      STONE=col('#5f6763','#aaa593','#d6d0bd','#3d4a52','#3f3027'), TAN=col('#77756a','#bd9a76','#ebe0c8'), GLASS=col('#8a928c','#b9b7aa','#eceade','#5f7f96','#2f3f4f'), SHOP=col('#6a5d55','#b58a6c');
 const BLD=[
- {id:'burton',label:'BURTON TOWER',x:22,y:0,w:4,h:5,door:23,kind:'tower'},
- {id:'hill',label:'HILL AUDITORIUM',x:28,y:0,w:13,h:5,door:34,s:{roof:'#7d6b5e',hi:'#8f7d6f',wall:'#a96b4c',trim:'#e9dfc8',win:'#3f4d55',door:'#5a3b2c'},cols:true},
- {label:'THE LEAGUE',x:44,y:0,w:10,h:5,door:48,s:{roof:'#6d5c50',hi:'#7e6c60',wall:'#b07656',trim:'#ede3cc',win:'#3f4d55',door:'#5a3b2c'}},
- {label:'',x:57,y:0,w:9,h:5,door:61,s:{roof:'#7a7f76',hi:'#8a8f86',wall:'#c9bea6',trim:'#ece4cf',win:'#46545c',door:'#4f4236'}},
- {id:'hatcher',label:'HATCHER LIBRARY',x:30,y:9,w:19,h:5,door:39,s:{roof:'#8a8d84',hi:'#9a9d94',wall:'#d9caa9',trim:'#f0e8d2',win:'#46545c',door:'#4f4236'},cols:true},
- {label:'THE UGLI',x:51,y:9,w:9,h:5,door:55,s:{roof:'#777b73',hi:'#878b83',wall:'#a8744f',trim:'#c8a081',win:'#3a4a55',door:'#3a2c22'},band:true},
- {label:'CHEMISTRY',x:60,y:16,w:6,h:7,door:62,s:{roof:'#6e6157',hi:'#7f7267',wall:'#a3664a',trim:'#e6dbc4',win:'#3f4d55',door:'#4a3226'}},
- {label:'THE UNION',x:13,y:31,w:7,h:6,door:16,s:{roof:'#6f5a4e',hi:'#806a5d',wall:'#b06c4c',trim:'#efe6cf',win:'#3f4d55',door:'#4a3226'},cols:true},
- {label:'WEST HALL',x:48,y:34,w:10,h:4,door:-1,s:{roof:'#6b5b50',hi:'#7c6b5f',wall:'#9c5e45',trim:'#e6dbc4',win:'#3f4d55',door:'#4a3226'},arch:[52,53]},
- {id:'theater',label:'MICHIGAN',x:1,y:10,w:7,h:6,door:4,kind:'theater',s:{roof:'#5d4a42',hi:'#6e5a51',wall:'#8a4b3c',trim:'#d9c7a6',win:'#2f3a40',door:'#2a1f1a'}},
- {id:'boba',label:'BOBA',x:2,y:21,w:5,h:4,door:4,kind:'boba',s:{roof:'#7c8a7d',hi:'#8d9b8e',wall:'#ebe7d8',trim:'#ffffff',win:'#5b6f72',door:'#3e5045'}},
- {label:'',x:1,y:2,w:7,h:5,door:4,s:{roof:'#6a5d55',hi:'#7a6d65',wall:'#b9a184',trim:'#e9e0cb',win:'#3f4d55',door:'#4a3226'}},
- {label:'',x:1,y:29,w:7,h:5,door:3,s:{roof:'#6c6a63',hi:'#7c7a73',wall:'#9b7a66',trim:'#e6dbc4',win:'#3f4d55',door:'#4a3226'}},
- {label:'',x:1,y:37,w:7,h:5,door:5,s:{roof:'#5f665f',hi:'#6f766f',wall:'#c2b49a',trim:'#ece4cf',win:'#3f4d55',door:'#4a3226'}},
- {label:'',x:1,y:46,w:7,h:6,door:4,s:{roof:'#6a5d55',hi:'#7a6d65',wall:'#a8705a',trim:'#e9e0cb',win:'#3f4d55',door:'#4a3226'}},
- {id:'ross',label:'ROSS SCHOOL OF BUSINESS',x:53,y:44,w:14,h:6,door:60,kind:'ross',s:{roof:'#9aa39a',hi:'#aab3aa',wall:'#dcd6c8',trim:'#f3efe4',win:'#5f7f96',door:'#2f3f4f'}},
- {label:'',x:72,y:10,w:7,h:6,door:75,s:{roof:'#6e6157',hi:'#7f7267',wall:'#b9a184',trim:'#e6dbc4',win:'#3f4d55',door:'#4a3226'}},
- {label:'',x:72,y:20,w:7,h:6,door:74,s:{roof:'#626a62',hi:'#727a72',wall:'#a3664a',trim:'#e6dbc4',win:'#3f4d55',door:'#4a3226'}},
- {label:'',x:72,y:46,w:7,h:6,door:76,s:{roof:'#6a5d55',hi:'#7a6d65',wall:'#c2b49a',trim:'#ece4cf',win:'#3f4d55',door:'#4a3226'}},
+ // north of North University
+ {label:'NORTH QUAD',x:33,y:0,w:14,h:6,door:39,s:BRICK},
+ {label:'RACKHAM',x:56,y:0,w:15,h:6,door:63,s:col('#7f9a86','#d8cdb2','#f3ecd8','#46545c','#4f4236'),cols:true},
+ {label:'POWER CENTER',x:90,y:0,w:13,h:6,door:96,s:GLASS,band:true},
+ {label:'',x:34,y:11,w:7,h:4,door:37,s:TAN},
+ {label:'BELL TOWER HOTEL',x:34,y:16,w:7,h:5,door:37,s:RED},
+ {label:'MLB',x:47,y:10,w:8,h:4,door:-1,s:BRICK,band:true},
+ {id:'hill',label:'HILL AUDITORIUM',x:46,y:15,w:10,h:6,door:51,s:col('#7d6b5e','#a96b4c','#e9dfc8'),kind:'hill'},
+ {id:'burton',label:'BURTON TOWER',x:57,y:12,w:4,h:6,door:58,kind:'tower'},
+ {label:'THE LEAGUE',x:68,y:12,w:8,h:9,door:72,s:RED,gable:true},
+ {label:'DENTISTRY',x:82,y:12,w:15,h:9,door:89,s:TAN,band:true},
+ {label:'BIO SCIENCES',x:100,y:11,w:13,h:10,door:106,s:GLASS,band:true},
+ // downtown, west of State
+ {label:'',x:1,y:1,w:8,h:6,door:4,s:SHOP},{label:'',x:11,y:1,w:7,h:6,door:14,s:TAN},{label:'',x:20,y:1,w:8,h:6,door:23,s:BRICK},
+ {label:'',x:1,y:9,w:10,h:6,door:5,s:BRICK},
+ {id:'theater',label:'MICHIGAN',x:13,y:9,w:9,h:6,door:17,kind:'theater',s:col('#5d4a42','#8a4b3c','#d9c7a6','#2f3a40','#2a1f1a')},
+ {label:'',x:23,y:9,w:5,h:6,door:25,s:TAN},
+ {label:'',x:1,y:20,w:9,h:10,door:5,s:SHOP},{label:'',x:15,y:19,w:7,h:5,door:18,s:TAN},
+ {id:'boba',label:'SHARETEA',x:23,y:19,w:6,h:5,door:26,kind:'boba',s:col('#7c8a7d','#ebe7d8','#ffffff','#5b6f72','#3e5045')},
+ {label:'NICKELS ARCADE',x:16,y:26,w:12,h:5,door:22,s:col('#8d9a94','#cdbf9f','#f0e8d2'),cols:true},
+ {label:'MICH DAILY',x:2,y:38,w:8,h:7,door:6,s:RED,gable:true},{label:'',x:2,y:47,w:8,h:6,door:5,s:BRICK},
+ // State Street, west side
+ {label:'BETSY BARBOUR',x:17,y:36,w:10,h:4,door:22,s:RED},
+ {label:'NEWBERRY',x:18,y:42,w:8,h:4,door:21,s:RED},
+ {label:'KELSEY',x:18,y:47,w:8,h:5,door:22,s:STONE,gable:true},
+ {label:'LSA',x:18,y:54,w:9,h:7,door:22,s:RED},
+ {label:'THE UNION',x:14,y:65,w:13,h:10,door:20,s:RED,kind:'union'},
+ {label:'WEST QUAD',x:1,y:68,w:11,h:13,door:6,s:RED},
+ {label:'',x:16,y:79,w:9,h:5,door:20,s:STONE,gable:true},
+ {label:'SOUTH QUAD',x:3,y:85,w:23,h:7,door:14,s:RED},
+ // around the Diag
+ {label:'KINESIOLOGY',x:48,y:26,w:12,h:7,door:54,s:BRICK},
+ {label:'CHEMISTRY',x:67,y:26,w:25,h:9,door:79,s:BRICK},
+ {label:'DANA',x:81,y:39,w:9,h:5,door:85,s:RED},
+ {label:'RANDALL LAB',x:84,y:48,w:8,h:5,door:88,s:BRICK},
+ {label:'ANGELL HALL',x:36,y:40,w:7,h:18,door:-1,s:LIME,colsW:true},
+ {label:'MASON',x:43,y:40,w:8,h:8,door:-1,s:BRICK},
+ {label:'HAVEN',x:43,y:48,w:8,h:10,door:47,s:BRICK},
+ {label:'HATCHER LIBRARY',x:57,y:52,w:14,h:9,door:-1,s:col('#8a8778','#b78d68','#f0e8d2'),north:true},
+ {label:'THE UGLI',x:73,y:61,w:8,h:8,door:77,s:col('#777b73','#a8744f','#c8a081','#3a4a55','#3a2c22'),band:true},
+ {label:'UMMA',x:37,y:61,w:10,h:8,door:41,s:LIME,cols:true},
+ {label:'TAPPAN',x:49,y:63,w:4,h:6,door:50,s:BRICK},
+ {label:'PRES. HOUSE',x:57,y:65,w:6,h:4,door:59,s:col('#6b6f68','#ece8dc','#ffffff')},
+ {label:'CLEMENTS',x:65,y:64,w:5,h:5,door:67,s:LIME,cols:true},
+ {label:'',x:91,y:54,w:3,h:10,door:-1,s:BRICK},
+ {label:'WEST HALL',x:82,y:64,w:12,h:6,door:-1,s:BRICK,arch:[89,90]},
+ {label:'RUTHVEN',x:99,y:26,w:12,h:9,door:104,s:RED},
+ {label:'WEISER HALL',x:99,y:43,w:11,h:8,door:104,s:TAN,band:true},
+ {label:'EAST HALL',x:99,y:56,w:12,h:13,door:105,s:RED},
+ // south of South University
+ {label:'LAW QUAD',x:35,y:76,w:26,h:4,door:-1,s:STONE,gable:true,arch:[47,48]},
+ {label:'',x:35,y:80,w:4,h:12,door:-1,s:STONE},{label:'',x:57,y:80,w:4,h:12,door:-1,s:STONE},
+ {label:'LAW LIBRARY',x:40,y:86,w:16,h:6,door:47,s:STONE,kind:'lawlib'},
+ {label:'MARTHA COOK',x:67,y:76,w:7,h:7,door:70,s:RED,gable:true},
+ {label:'LORCH HALL',x:67,y:86,w:11,h:6,door:72,s:RED},
+ {label:'SOCIAL WORK',x:80,y:76,w:13,h:6,door:86,s:RED},
+ {label:'EDUCATION',x:80,y:85,w:13,h:7,door:86,s:RED},
+ {label:'',x:99,y:76,w:6,h:5,door:101,s:SHOP},{label:'',x:106,y:76,w:7,h:5,door:109,s:BRICK},{label:'',x:99,y:83,w:9,h:6,door:103,s:TAN},
+ {label:'EAST QUAD',x:99,y:91,w:12,h:12,door:105,s:RED},
+ {id:'ross',label:'ROSS SCHOOL OF BUSINESS',x:67,y:94,w:26,h:9,door:79,kind:'ross',s:col('#9aa39a','#b8694a','#e9d9c4','#5f7f96','#2f3f4f')},
+ {label:'',x:35,y:98,w:9,h:5,door:39,s:SHOP},{label:'',x:48,y:98,w:9,h:5,door:52,s:BRICK},{label:'',x:4,y:98,w:9,h:5,door:8,s:TAN},{label:'',x:17,y:98,w:9,h:5,door:21,s:SHOP},
+ ...[36,48,60,72,84,96].map((x,i)=>({label:'',x,y:110+(i%2)*3,w:7,h:5,door:x+3,s:[TAN,RED,SHOP,STONE,BRICK,TAN][i],gable:i%2===0})),
 ];
 BLD.forEach(b=>{block(b.x,b.y,b.w,b.h); if(b.arch) b.arch.forEach(ax=>{for(let y=b.y;y<b.y+b.h;y++){solid[at(ax,y)]=0;ground[at(ax,y)]=PA;}});});
 // round and odd landmarks
-const BIG={cx:27.5,cy:53,rx:13.5,ry:7.2};
-for(let y=44;y<H;y++)for(let x=12;x<44;x++){if(((x+.5-BIG.cx)/BIG.rx)**2+((y+.5-BIG.cy)/BIG.ry)**2<=1)solid[at(x,y)]=1;}
-const CR={cx:46.5,cy:51,r:4};
-for(let y=46;y<56;y++)for(let x=42;x<52;x++){if(Math.hypot(x+.5-CR.cx,y+.5-CR.cy)<=CR.r)solid[at(x,y)]=1;}
-block(15,17,2,2);   // the Cube
-block(74,36,2,2);   // the Rock
-block(38,37,1,1);   // welcome sign
+const BIG={cx:10.5,cy:115,rx:10,ry:6.3};
+for(let y=107;y<H;y++)for(let x=0;x<22;x++){if(((x+.5-BIG.cx)/BIG.rx)**2+((y+.5-BIG.cy)/BIG.ry)**2<=1)solid[at(x,y)]=1;}
+const CR={cx:25,cy:117,r:3.7};
+for(let y=112;y<H;y++)for(let x=21;x<29;x++){if(Math.hypot(x+.5-CR.cx,y+.5-CR.cy)<=CR.r)solid[at(x,y)]=1;}
+block(9,58,2,2);    // the Cube
+block(110,108,2,2); // the Rock
+block(63,14,2,2);   // Cooley Fountain
+block(61,40,1,1);   // welcome sign
 // Festifall tables
-const TX=[23,26,29,49,52,55];
+const TX=[52,55,58,68,71,74];
 const TABLES=[];
-P.forEach((p,i)=>{const row=i<6?0:1, x=TX[i%6], y=row?27:24; TABLES.push({i,x,y,row}); block(x,y,2,1);});
+P.forEach((p,i)=>{const row=i<6?0:1, x=TX[i%6], y=row?47:44; TABLES.push({i,x,y,row}); block(x,y,2,1);});
 
 /* ---------------- exhibits ---------------- */
 const EX=[];
 const add=(o)=>{o.n=EX.length+1;EX.push(o);return o;};
 const bld=id=>BLD.find(b=>b.id===id);
 const doorEx=(id,o)=>{const b=bld(id);return add(Object.assign({id,stand:[b.door,b.y+b.h],sx:b.door+.5,sy:b.y+b.h+.4,r:22,hit:[b.x,b.y,b.w,b.h]},o));};
-add({id:'welcome',zone:'The Diag',place:'Welcome sign',title:'Start here',stand:[39,37],sx:38.5,sy:37.5,r:28,hit:[38,37,1,1]});
-doorEx('hatcher',{zone:'The Diag',place:'Hatcher Library',title:'Hi, I\'m Dylan'});
-TABLES.forEach(t=>{const p=P[t.i];add({id:'p'+t.i,zone:'Festifall on the Diag',place:'Festifall table '+(t.i+1),title:p.t,proj:t.i,stand:[t.x,t.row?26:25],sx:t.x+1,sy:t.row?26.6:25.4,r:22,hit:[t.x,t.y-(t.row?0:1),2,2]});});
+add({id:'welcome',zone:'The Diag',place:'Welcome sign',title:'Start here',stand:[62,40],sx:61.5,sy:40.5,r:26,hit:[61,40,1,1]});
+add({id:'hatcher',zone:'The Diag',place:'Hatcher Library',title:'Hi, I\'m Dylan',stand:[63,50],sx:64,sy:50.6,r:24,hit:[57,52,14,9]});
+TABLES.forEach(t=>{const p=P[t.i];add({id:'p'+t.i,zone:'Festifall on the Diag',place:'Festifall table '+(t.i+1),title:p.t,proj:t.i,stand:[t.x,t.row?46:45],sx:t.x+1,sy:t.row?46.6:45.4,r:22,hit:[t.x,t.y-(t.row?0:1),2,2]});});
 doorEx('burton',{zone:'North University',place:'Burton Memorial Tower',title:'Say hi'});
-doorEx('theater',{zone:'State Street',place:'Michigan Theater',title:'Photos'});
-doorEx('boba',{zone:'State Street',place:'The boba shop',title:'My order'});
+doorEx('theater',{zone:'State and Liberty',place:'Michigan Theater',title:'Photos'});
+doorEx('boba',{zone:'State and Liberty',place:'Sharetea on State',title:'My order'});
 doorEx('ross',{zone:'South campus',place:'Ross School of Business',title:'Where I\'ve worked'});
-add({id:'crisler',zone:'South campus',place:'Crisler Center',title:'Jump rope',stand:[46,46],sx:46.5,sy:46.6,r:24,hit:[42,47,9,8]});
+add({id:'crisler',zone:'South campus',place:'Crisler Center',title:'Jump rope',stand:[25,112],sx:25.5,sy:112.6,r:24,hit:[21,113,8,8]});
 doorEx('hill',{zone:'North University',place:'Hill Auditorium',title:'On repeat'});
 const NEX=EX.length;
 
 /* ---------------- seeded decor ---------------- */
 let seed=20261223; const rnd=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
-const nearStand=(x,y)=>EX.some(e=>Math.abs(e.stand[0]-x)<=2&&Math.abs(e.stand[1]-y)<=2)||(Math.abs(x-39.5)<3&&Math.abs(y-37)<3);
+const nearStand=(x,y)=>EX.some(e=>Math.abs(e.stand[0]-x)<=2&&Math.abs(e.stand[1]-y)<=2)||(Math.abs(x-63.5)<3&&Math.abs(y-40)<3);
 const TREES=[];
 for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){
   let ok=true;for(let j=-1;j<=1&&ok;j++)for(let i=-1;i<=1;i++){const k=at(x+i,y+j);if(ground[k]!==GR||solid[k]){ok=false;break;}}
   if(!ok||nearStand(x,y))continue;
-  const diag=x>18&&x<62&&y>14&&y<38;
-  if(rnd()<(diag?.09:.17)){TREES.push({x,y,v:rnd()});solid[at(x,y)]=1;}
+  const diag=x>32&&x<95&&y>24&&y<72;
+  if(rnd()<(diag?.26:.17)){TREES.push({x,y,v:rnd()});solid[at(x,y)]=1;}
 }
 const FLOWERS=[];
-for(let k=0;k<160;k++){const x=Math.floor(rnd()*W),y=Math.floor(rnd()*H);if(ground[at(x,y)]===GR&&!solid[at(x,y)])FLOWERS.push([x*T+Math.floor(rnd()*14)+1,y*T+Math.floor(rnd()*14)+1,rnd()]);}
+for(let k=0;k<420;k++){const x=Math.floor(rnd()*W),y=Math.floor(rnd()*H);if(ground[at(x,y)]===GR&&!solid[at(x,y)])FLOWERS.push([x*T+Math.floor(rnd()*14)+1,y*T+Math.floor(rnd()*14)+1,rnd()]);}
 
 /* ---------------- static background ---------------- */
 const bg=document.createElement('canvas'); bg.width=W*T; bg.height=H*T;
@@ -264,17 +325,15 @@ function drawGround(){
     else if(t===RD){R(X,Y,T,T,'#5f6763');if(rnd()<.2)R(X+Math.floor(rnd()*14),Y+Math.floor(rnd()*14),2,1,'#6a726e');}
   }
   // road markings
-  for(let y=0;y<H;y+=2)R(10*T+15,y*T+4,2,8,'#e6dfb8');
-  for(let x=9;x<W;x+=2)R(x*T+4,7*T-1,8,2,'#e6dfb8');
-  for(let x=12;x<W;x+=2)R(x*T+4,41*T-1,8,2,'#e6dfb8');
-  for(let y=8;y<42;y+=2)R(69*T-1,y*T+4,2,8,'#e6dfb8');
-  // crosswalks
+  RDS.forEach(([x,y,w,h])=>{if(h>w)for(let j=y;j<y+h;j+=2)R((x+1)*T-1,j*T+4,2,8,'#e6dfb8');else for(let i=x;i<x+w;i+=2)R(i*T+4,(y+1)*T-1,8,2,'#e6dfb8');});
+  [[30,22],[30,72],[30,33],[30,16],[30,7],[30,94],[30,105],[43,7],[78,7],[43,22],[78,22],[63,72],[95,72],[12,33],[12,16],[63,105],[95,105],[63,94]].forEach(([x,y])=>R(x*T,y*T,2*T,2*T,'#5f6763'));
   const zebra=(x,y,w,h,vert)=>{for(let k=0;k<(vert?h:w);k+=4){vert?R(x,y+k,w,2,'#f1ede0'):R(x+k,y,2,h,'#f1ede0');}};
-  zebra(13*T,6*T,24,2*T,false); zebra(13*T,40*T,24,2*T,false); zebra(10*T,25*T,2*T,2*T,true); zebra(66*T,40*T,24,2*T,false); zebra(68*T,25*T,2*T,2*T,true);
+  [[62,22,4],[89,72,2],[47,72,2],[54,72,2],[71,72,2],[34,22,2]].forEach(([x,y,w])=>zebra(x*T,y*T,w*T,2*T,false));
+  [[30,38,1],[30,59,1],[30,62,1],[30,25,1],[30,75,1],[30,111,2]].forEach(([x,y,h])=>zebra(x*T,y*T,2*T,h*T,true));
   FLOWERS.forEach(([x,y,v])=>R(x,y,2,2,v<.33?'#f2e6a0':v<.66?'#f4f1ea':'#d9b7c9'));
 }
 function blockM(){
-  const X=38*T, Y=24*T; R(X-2,Y-2,4*T+4,2*T+4+2*T,'#8f6a52');
+  const X=62*T, Y=44*T; R(X-2,Y-2,4*T+4,2*T+4+2*T,'#8f6a52');
   R(X,Y,4*T,4*T,'#2c4466');
   const m=['XX......XX','XXX....XXX','XXXX..XXXX','XX.XXXX.XX','XX..XX..XX','XX......XX','XX......XX'];
   const s=5, ox=X+(4*T-10*s)/2, oy=Y+(4*T-7*s)/2;
@@ -284,7 +343,8 @@ function building(o){
   const s=o.s, X=o.x*T, Y=o.y*T, w=o.w*T, h=o.h*T, fh=(o.h>=5?2:1)*T+4;
   R(X+3,Y+5,w,h,'#26332c40');
   R(X,Y,w,h-fh,s.roof); R(X,Y,w,2,s.hi); R(X,Y+h-fh-2,w,2,'#00000025');
-  for(let i=8;i<w-8;i+=22){R(X+i,Y+6,6,5,'#00000018');}
+  if(h-fh>70&&w>90){R(X+8,Y+8,w-16,h-fh-16,'#00000012');R(X+8,Y+8,w-16,1,'#ffffff1c');}
+  for(let j=6;j<h-fh-8;j+=44)for(let i=8;i<w-8;i+=22){R(X+i,Y+j,6,5,'#00000018');}
   R(X,Y+h-fh,w,fh,s.wall); R(X,Y+h-fh,w,3,s.trim); R(X,Y+h-2,w,2,'#00000030');
   const rows=fh>T+4?2:1;
   for(let tx=o.x;tx<o.x+o.w;tx++){
@@ -297,12 +357,18 @@ function building(o){
     }
     if(o.cols){R(tx*T,Y+h-fh+3,2,fh-5,s.trim);}
   }
+  if(o.gable)for(let i=0;i+24<=w;i+=28){const gx=X+i+8,gy=Y+h-fh;b.fillStyle=s.wall;b.beginPath();b.moveTo(gx,gy+3);b.lineTo(gx+8,gy-9);b.lineTo(gx+16,gy+3);b.fill();b.strokeStyle=s.trim;b.lineWidth=1.5;b.stroke();R(gx+7,gy-3,2,4,s.win);}
+  if(o.colsW){R(X-3,Y+6,9,h-fh-4,s.trim);for(let j=10;j<h-fh-6;j+=11){R(X-3,Y+j,9,5,'#fffaf0');R(X-3,Y+j+5,9,1,'#00000038');}R(X-8,Y+40,5,h-fh-76,'#e3ddcc');R(X-6,Y+40,1,h-fh-76,'#c9c1ab');}
+  if(o.north){const sx=60*T,sw=8*T;for(let k=0;k<4;k++)R(sx+k*3,Y-14+k*4,sw-k*6,4,k%2?'#d3cab2':'#e9e1cb');R(sx+10,Y,sw-20,10,s.trim);for(let i=0;i<8;i++){R(sx+14+i*13,Y-1,5,11,'#fffaf0');R(sx+19+i*13,Y-1,1,11,'#00000038');}R(sx+10,Y+10,sw-20,2,'#00000030');}
+  if(o.kind==='hill'){for(let i=0;i<5;i++)R(X+w/2-34+i*16,Y+h-fh+3,4,fh-5,'#f3ecd8');R(X+w/2-38,Y+h-fh,76,3,'#f3ecd8');}
+  if(o.kind==='lawlib'){for(let i=6;i<w-10;i+=20){R(X+i+3,Y+h-fh+3,10,fh-7,'#3d4a52');R(X+i+7,Y+h-fh+3,1,fh-7,s.trim);R(X+i+3,Y+h-fh+14,10,1,s.trim);R(X+i-2,Y+h-fh-8,3,fh+6,s.trim);}R(X+4,Y+4,w-8,3,'#ffffff20');}
+  if(o.kind==='union'){const tx=X+w/2-18,ty=Y+h-fh-46;R(tx+3,ty+4,36,50,'#00000030');R(tx,ty,36,54,s.wall);R(tx,ty,36,3,s.trim);R(tx,ty+22,36,2,s.trim);[5,15,25].forEach(k=>{R(tx+k,ty+7,6,12,s.trim);R(tx+k+1,ty+8,4,10,s.win);R(tx+k,ty+29,6,14,s.trim);R(tx+k+1,ty+30,4,12,s.win);});for(let k=0;k<36;k+=8)R(tx+k,ty-3,4,3,s.trim);}
   if(o.door>=0){const dx=o.door*T+3;R(dx-1,Y+h-14,10,12,s.trim);R(dx,Y+h-13,8,11,s.door);R(dx+6,Y+h-8,1,2,'#d8b44a');R(o.door*T+1,Y+h-1,14,2,'#00000030');}
   if(o.arch){const ax=o.arch[0]*T;R(ax,Y+h-fh,2*T,fh,'#ddd8c8');R(ax,Y,2*T,h-fh,'#00000030');R(ax-3,Y+h-fh,3,fh,s.trim);R(ax+2*T,Y+h-fh,3,fh,s.trim);b.fillStyle='#26332c';b.beginPath();b.ellipse(ax+T,Y+h-fh+3,T,6,0,Math.PI,0);b.fill();}
   if(o.kind==='theater'){R(X+4,Y+h-fh-4,w-8,9,'#2b2b2b');for(let i=X+6;i<X+w-6;i+=4){R(i,Y+h-fh-3,2,2,'#f2d16b');R(i,Y+h-fh+2,2,2,'#f2d16b');}label('MICHIGAN',X+w/2,Y+(h-fh)/2-2,8,'#f2d16b');}
-  else if(o.kind==='boba'){for(let i=0;i<w;i+=6){R(X+i,Y+h-fh-1,3,7,'#6b8270');R(X+i+3,Y+h-fh-1,3,7,'#f4f1ea');}R(X,Y+h-fh+6,w,1,'#00000030');label('BOBA',X+w/2,Y+(h-fh)/2,8,'#dfe6d6');}
+  else if(o.kind==='boba'){for(let i=0;i<w;i+=6){R(X+i,Y+h-fh-1,3,7,'#6b8270');R(X+i+3,Y+h-fh-1,3,7,'#f4f1ea');}R(X,Y+h-fh+6,w,1,'#00000030');label('SHARETEA',X+w/2,Y+(h-fh)/2,8,'#dfe6d6');}
   else if(o.kind==='ross'){for(let i=X+10;i<X+w-10;i+=28){R(i,Y+5,18,h-fh-12,'#7f9a6e');R(i+2,Y+7,3,3,'#6c8a5d');R(i+10,Y+10,3,3,'#97b083');}label(o.label,X+w/2,Y+(h-fh)/2+1,8);}
-  else label(o.label,X+w/2,Y+(h-fh)/2+1);
+  else label(o.label,X+w/2,o.kind==='union'?Y+22:o.north?Y+30:Y+(h-fh)/2+1);
 }
 function tower(o){
   const X=o.x*T,Y=o.y*T,w=o.w*T,h=o.h*T;
@@ -313,10 +379,11 @@ function tower(o){
   b.beginPath();b.moveTo(X+w/2,Y+22);b.lineTo(X+w/2,Y+15);b.moveTo(X+w/2,Y+22);b.lineTo(X+w/2+5,Y+22);b.stroke();
   for(let i=0;i<3;i++)R(X+12+i*14,Y+38,6,12,'#3f4d55');
   const dx=o.door*T+3;R(dx-1,Y+h-14,26,12,'#efe6cf');R(dx,Y+h-13,24,11,'#4f4236');
-  label('BURTON TOWER',X+w/2,Y+h+13,7);
+  b.fillStyle='#6f8f80';b.beginPath();b.moveTo(X+5,Y+2);b.lineTo(X+w/2,Y-13);b.lineTo(X+w-5,Y+2);b.fill();
+  label('BURTON TOWER',X+w/2,Y+h+19,7);
 }
 function cube(){
-  const cx=16*T, cy=18*T-2, s=13;
+  const cx=10*T, cy=59*T-2, s=13;
   b.fillStyle='#26332c40';b.beginPath();b.ellipse(cx+3,cy+14,16,5,0,0,7);b.fill();
   R(cx-1,cy+6,2,10,'#3a3a3a');
   b.fillStyle='#2b2f2d';b.beginPath();b.moveTo(cx,cy-s);b.lineTo(cx+s,cy);b.lineTo(cx,cy+s);b.lineTo(cx-s,cy);b.closePath();b.fill();
@@ -353,8 +420,14 @@ function crisler(){
   R(cx-7,cy-r-2,14,7,'#2c4466');
   label('CRISLER CENTER',cx,cy+r+8,7);
 }
+function fountain(){
+  const cx=64*T,cy=15*T;
+  b.fillStyle='#26332c30';b.beginPath();b.ellipse(cx+2,cy+4,19,15,0,0,7);b.fill();
+  [[19,15,'#cfc7b2'],[16,12,'#7fa3ab'],[11,8,'#9bbcc2']].forEach(([a,c,f])=>{b.fillStyle=f;b.beginPath();b.ellipse(cx,cy,a,c,0,0,7);b.fill();});
+  R(cx-2,cy-11,4,12,'#5f7d70');R(cx-4,cy-8,8,3,'#5f7d70');R(cx-1,cy-14,3,3,'#5f7d70');R(cx-7,cy-3,1,4,'#e8f1f0');R(cx+6,cy-3,1,4,'#e8f1f0');
+}
 function rock(){
-  const X=74*T,Y=36*T;
+  const X=110*T,Y=108*T;
   b.fillStyle='#26332c40';b.beginPath();b.ellipse(X+17,Y+28,17,6,0,0,7);b.fill();
   b.fillStyle='#2c4466';b.beginPath();b.moveTo(X+3,Y+26);b.lineTo(X+1,Y+14);b.lineTo(X+8,Y+4);b.lineTo(X+22,Y+2);b.lineTo(X+31,Y+11);b.lineTo(X+30,Y+26);b.closePath();b.fill();
   b.fillStyle='#e8c547';b.beginPath();b.moveTo(X+2,Y+17);b.lineTo(X+31,Y+13);b.lineTo(X+31,Y+18);b.lineTo(X+2,Y+22);b.closePath();b.fill();
@@ -374,7 +447,7 @@ function table(t){
   b.font='700 7px Silkscreen, monospace';b.textAlign='center';b.textBaseline='middle';R(X+T-6,Y+5,12,8,'#26332c');b.fillStyle='#f4f1ea';b.fillText(String(t.i+1),X+T,Y+9.5);
 }
 function welcome(){
-  const X=38*T,Y=37*T;R(X+7,Y+6,2,10,'#5c4634');R(X-2,Y-2,20,11,'#8a6a4f');R(X-1,Y-1,18,9,'#b38b62');
+  const X=61*T,Y=40*T;R(X+7,Y+6,2,10,'#5c4634');R(X-6,Y-2,28,11,'#8a6a4f');R(X-5,Y-1,26,9,'#b38b62');
   b.font='700 6px Silkscreen, monospace';b.textAlign='center';b.textBaseline='middle';b.fillStyle='#26332c';b.fillText('HELLO',X+8,Y+3.5);
 }
 function tree(t){
@@ -389,27 +462,31 @@ function tree(t){
 function renderBG(){
   seed=7; drawGround(); blockM();
   BLD.forEach(o=>o.kind==='tower'?tower(o):building(o));
-  bigHouse(); crisler(); cube(); rock(); welcome();
+  bigHouse(); crisler(); cube(); fountain(); rock(); welcome();
   TABLES.forEach(table);
   [...TREES].sort((a,c)=>a.y-c.y).forEach(tree);
-  label('STATE ST',11*T,30*T,7,'#e6dfb8'); label('N UNIVERSITY',62*T,7*T,7,'#e6dfb8'); label('S UNIVERSITY',62*T,41*T,7,'#e6dfb8'); label('E UNIVERSITY',69*T,33*T,7,'#e6dfb8');
-  label('THE DIAG',40*T,20.5*T,8,'#f6f2e4');
+  [['STATE ST',31,36],['STATE ST',31,87],['N UNIVERSITY',72,23],['S UNIVERSITY',78,73],['WILLIAM ST',7,34],['LIBERTY ST',8,17],['WASHINGTON ST',52,8],['TAPPAN',64,84],['E UNIVERSITY',96,84],['MONROE ST',46,95],['HILL ST',50,106]].forEach(([t,x,y])=>label(t,x*T,y*T,7,'#e6dfb8'));
+  label('THE DIAG',64*T,42.3*T,8,'#f6f2e4'); label('ENGINEERING ARCH',90*T,70.6*T,7); label('INGALLS MALL',64*T,18.5*T,7); label("REGENTS' PLAZA",11*T,55.7*T,7);
 }
 
 /* ---------------- entities ---------------- */
-const player={x:40*T,y:37.7*T,dir:'up',walk:0,moving:false,skip:0,skipping:false,skips:0};
+const player={x:64*T,y:40.7*T,dir:'down',walk:0,moving:false,skip:0,skipping:false,skips:0};
 let route=[], pendingOpen=null;
 const NPC=[
- {pts:[[14,25.6],[65,25.6]],sp:34,shirt:'#e8c547',hair:'#3a2b22',pants:'#2c4466'},
- {pts:[[39.6,15],[39.6,38]],sp:30,shirt:'#2c4466',hair:'#1f1a17',pants:'#3a3f44'},
- {pts:[[21,15.8],[52,33.2],[52.8,38.4]],sp:28,shirt:'#c97b5d',hair:'#6b4a2f',pants:'#2b3a4a'},
- {pts:[[14,8.5],[66,8.5]],sp:38,shirt:'#f4f1ea',hair:'#2a2420',pants:'#5a5f52'},
- {pts:[[12.5,3],[12.5,57]],sp:36,shirt:'#6b8270',hair:'#1f1a17',pants:'#26332c'},
- {pts:[[14,43.5],[68,43.5]],sp:32,shirt:'#9b86b5',hair:'#3a2b22',pants:'#2c4466'},
+ {pts:[[51.5,45.9],[93,45.9]],sp:34,shirt:'#e8c547',hair:'#3a2b22',pants:'#2c4466'},
+ {pts:[[64.4,11],[65.4,13],[65.4,17],[64.4,20],[64.4,50]],sp:30,shirt:'#2c4466',hair:'#1f1a17',pants:'#3a3f44'},
+ {pts:[[34,26],[62,44.4]],sp:28,shirt:'#c97b5d',hair:'#6b4a2f',pants:'#2b3a4a'},
+ {pts:[[65,47],[89.9,62.6],[89.9,71]],sp:30,shirt:'#7f9db1',hair:'#2a2420',pants:'#3a3f44'},
+ {pts:[[33,24.5],[93,24.5]],sp:38,shirt:'#f4f1ea',hair:'#2a2420',pants:'#5a5f52'},
+ {pts:[[32.5,3],[32.5,103]],sp:36,shirt:'#6b8270',hair:'#1f1a17',pants:'#26332c'},
+ {pts:[[29.5,101],[29.5,10]],sp:33,shirt:'#2c4466',hair:'#6b4a2f',pants:'#5a5f52'},
+ {pts:[[33,74.5],[93,74.5]],sp:32,shirt:'#9b86b5',hair:'#3a2b22',pants:'#2c4466'},
+ {pts:[[95.5,27],[95.5,70]],sp:35,shirt:'#e8c547',hair:'#1f1a17',pants:'#26332c'},
+ {pts:[[48,81],[48,83.4],[40,83.4]],sp:22,shirt:'#c97b5d',hair:'#2a2420',pants:'#3a3f44'},
 ];
 NPC.forEach((n,i)=>{n.seg=0;n.t=(i*0.37)%1;n.fw=1;n.x=0;n.y=0;n.walk=0;n.dir='down';});
 const SQ=[];
-for(let k=0;k<12;k++){let x,y;do{x=19+Math.floor(rnd()*41);y=15+Math.floor(rnd()*22);}while(ground[at(x,y)]!==GR||solid[at(x,y)]);SQ.push({x:x*T+8,y:y*T+8,tx:x*T+8,ty:y*T+8,wait:rnd()*3,hop:0,face:1});}
+for(let k=0;k<22;k++){let x,y;do{x=34+Math.floor(rnd()*58);y=26+Math.floor(rnd()*44);}while(ground[at(x,y)]!==GR||solid[at(x,y)]);SQ.push({x:x*T+8,y:y*T+8,tx:x*T+8,ty:y*T+8,wait:rnd()*3,hop:0,face:1});}
 
 /* ---------------- canvas, camera, input ---------------- */
 const cv=$('world'), ctx=cv.getContext('2d');
@@ -490,7 +567,7 @@ function update(dt){
     if(keys['arrowleft']||keys['a'])vx-=1; if(keys['arrowright']||keys['d'])vx+=1;
     if(keys['arrowup']||keys['w'])vy-=1; if(keys['arrowdown']||keys['s'])vy+=1;
   }
-  const SPD=84;
+  const SPD=112;
   if(vx||vy){const l=Math.hypot(vx,vy);vx/=l;vy/=l;}
   else if(route.length){const [tx,ty]=route[0];const dx=tx-player.x,dy=ty-player.y,d=Math.hypot(dx,dy);
     if(d<2){route.shift();if(!route.length&&pendingOpen){const p=pendingOpen;pendingOpen=null;openEx(p);}}else{vx=dx/d;vy=dy/d;}}
@@ -507,9 +584,9 @@ function update(dt){
     if(!keys[' ']&&player.skip>Math.PI*2*Math.ceil(player.skip/(Math.PI*2)-.01)-.2){player.skipping=false;}}
   // block M legend
   const ptx=Math.floor(player.x/T),pty=Math.floor((player.y-2)/T);
-  const onM=ptx>=38&&ptx<=41&&pty>=24&&pty<=27;
+  const onM=ptx>=62&&ptx<=65&&pty>=44&&pty<=47;
   if(onM&&!mToast){mToast=true;toast('You stepped on the Block M. Legend says you\'ll fail your first blue book exam. Good luck.');}
-  if(!onM&&mToast&&(ptx<36||ptx>43||pty<22||pty>29))mToast=false;
+  if(!onM&&mToast&&(ptx<60||ptx>67||pty<42||pty>49))mToast=false;
   // npcs
   NPC.forEach(n=>{const a=n.pts[n.seg],c=n.pts[n.seg+n.fw]||n.pts[n.seg-1];
     const A=n.pts[n.seg], B=n.pts[n.seg+1]; const len=Math.hypot(B[0]-A[0],B[1]-A[1])*T;
@@ -605,8 +682,9 @@ function rope(x,y,ph,front){
 function marker(e){
   const x=Math.round(e.sx*T), bob=reduce?0:Math.round(Math.sin(time*3+e.n)*1.5);
   let y=Math.round(e.sy*T-30)+bob;
-  if(e.proj!==undefined)y=Math.round((e.sy<26?e.sy-1.9:e.sy-0.2)*T-14)+bob;
+  if(e.proj!==undefined)y=Math.round((e.sy<46?e.sy-1.9:e.sy-0.2)*T-14)+bob;
   if(e.id==='bighouse'||e.id==='crisler'||e.id==='rock'||e.id==='cube'||e.id==='welcome')y=Math.round(e.sy*T-34)+bob;
+  if(e.id==='hatcher')y=Math.round(e.sy*T-8)+bob;
   const done=read.has(e.id);
   ctx.fillStyle='#26332c';ctx.beginPath();ctx.moveTo(x,y-6);ctx.lineTo(x+6,y);ctx.lineTo(x,y+6);ctx.lineTo(x-6,y);ctx.closePath();ctx.fill();
   ctx.fillStyle=done?'#9fb59a':'#e8c547';ctx.beginPath();ctx.moveTo(x,y-4);ctx.lineTo(x+4,y);ctx.lineTo(x,y+4);ctx.lineTo(x-4,y);ctx.closePath();ctx.fill();
@@ -695,7 +773,7 @@ function openMap(){
   EX.forEach(e=>{if(e.proj===undefined)pill(e.sx*T/s,e.sy*T/s-6,String(e.n),read.has(e.id));});
   const tb=EX.filter(e=>e.proj!==undefined), tableNos=tb[0].n+'–'+tb[tb.length-1].n;
   const pr=tb, allRead=pr.every(e=>read.has(e.id));
-  pill(26*T/s,26*T/s,tableNos,allRead); pill(52*T/s,26*T/s,tableNos,allRead);
+  pill(56*T/s,46*T/s,tableNos,allRead); pill(72*T/s,46*T/s,tableNos,allRead);
   m.fillStyle='#e8c547';m.strokeStyle='#26332c';m.lineWidth=2;m.beginPath();m.arc(player.x/s,player.y/s-4,6,0,7);m.fill();m.stroke();
   const zones=[...new Set(EX.map(e=>e.zone))];
   $('zones').innerHTML=zones.map(z=>`<div class="zone"><h3>${esc(z)}</h3>${EX.filter(e=>e.zone===z).map(e=>`<button data-go="${e.id}" class="${read.has(e.id)?'read':''}"><i>${e.n}</i>${esc(e.proj!==undefined?e.title:e.place)}<small>${esc(e.proj!==undefined?P[e.proj].m:e.title)}</small></button>`).join('')}</div>`).join('');
