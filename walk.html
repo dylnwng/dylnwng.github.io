@@ -107,7 +107,7 @@ dl{margin:0}dt{font-weight:700;color:var(--hi);font-size:13.5px;margin-top:10px}
   <button class="hb" id="mapBtn" aria-haspopup="dialog"><span class="lbl">Campus map</span><span aria-hidden="true" class="lbl"><kbd>M</kbd></span><span aria-hidden="true">🗺</span></button>
   <a class="hb" href="index.html"><span class="lbl">Regular site</span><span aria-hidden="true">↗</span></a>
 </div>
-<div class="hud bl"><button class="hb" id="countBtn" aria-label="Stops you have read. Opens the campus map."><span id="count">0 / 30</span>read</button></div>
+<div class="hud bl"><button class="hb" id="countBtn" aria-label="Stops you have read. Opens the campus map."><span id="count">0 / 29</span>read</button></div>
 <div class="hud br"><button class="hb sq" id="zOut" aria-label="Zoom out">−</button><button class="hb sq" id="zIn" aria-label="Zoom in">+</button></div>
 <div class="tip" id="tip">Arrow keys or WASD to walk · click or tap to walk there · Enter to read · Space to skip rope</div>
 <button class="prompt" id="prompt"><kbd>Enter</kbd><span id="promptTxt">Read</span></button>
@@ -192,7 +192,7 @@ const BLD=[
  {id:'theater',label:'MICHIGAN',x:1,y:10,w:7,h:6,door:4,kind:'theater',s:{roof:'#5d4a42',hi:'#6e5a51',wall:'#8a4b3c',trim:'#d9c7a6',win:'#2f3a40',door:'#2a1f1a'}},
  {id:'boba',label:'BOBA',x:2,y:21,w:5,h:4,door:4,kind:'boba',s:{roof:'#7c8a7d',hi:'#8d9b8e',wall:'#ebe7d8',trim:'#ffffff',win:'#5b6f72',door:'#3e5045'}},
  {label:'',x:1,y:2,w:7,h:5,door:4,s:{roof:'#6a5d55',hi:'#7a6d65',wall:'#b9a184',trim:'#e9e0cb',win:'#3f4d55',door:'#4a3226'}},
- {id:'church',label:'CHURCH',x:1,y:29,w:7,h:5,door:3,s:{roof:'#6c6a63',hi:'#7c7a73',wall:'#9b7a66',trim:'#e6dbc4',win:'#3f4d55',door:'#4a3226'}},
+ {label:'',x:1,y:29,w:7,h:5,door:3,s:{roof:'#6c6a63',hi:'#7c7a73',wall:'#9b7a66',trim:'#e6dbc4',win:'#3f4d55',door:'#4a3226'}},
  {id:'intl',label:'INTL CENTER',x:1,y:37,w:7,h:5,door:5,s:{roof:'#5f665f',hi:'#6f766f',wall:'#c2b49a',trim:'#ece4cf',win:'#3f4d55',door:'#4a3226'}},
  {label:'',x:1,y:46,w:7,h:6,door:4,s:{roof:'#6a5d55',hi:'#7a6d65',wall:'#a8705a',trim:'#e9e0cb',win:'#3f4d55',door:'#4a3226'}},
  {id:'ross',label:'ROSS SCHOOL OF BUSINESS',x:53,y:44,w:14,h:6,door:60,kind:'ross',s:{roof:'#9aa39a',hi:'#aab3aa',wall:'#dcd6c8',trim:'#f3efe4',win:'#5f7f96',door:'#2f3f4f'}},
@@ -236,7 +236,6 @@ doorEx('hill',{zone:'North University',place:'Hill Auditorium',title:'On repeat'
 doorEx('league',{zone:'North University',place:'Michigan League',title:'Game night'});
 doorEx('books',{zone:'North University',place:'The bookstore',title:'Always learning'});
 doorEx('intl',{zone:'State Street',place:'International Center',title:'Where I\'ve been'});
-doorEx('church',{zone:'State Street',place:'The church on State',title:'Faith and community'});
 doorEx('rec',{zone:'East side',place:'Rec center',title:'Pickup games'});
 const NEX=EX.length;
 
@@ -681,9 +680,9 @@ function content(e){
     <p>Good first stops: <a href="#" data-go="hatcher">Hatcher Library</a> for who I am, the <a href="#" data-go="ugli">UGLi</a> for my projects, and <a href="#" data-go="crisler">Crisler Center</a> for jump rope.</p>`;break;
   case 'hatcher': h=`<p class="lede">I'm a junior at <b>Michigan Ross</b> (BBA, Computer Science and Entrepreneurship minors, 2028) who likes the part of product work where a fuzzy complaint turns into something people use. I find the problem in user interviews, write the spec, ship it with AI tools, and measure whether it worked.</p>
     <p>This summer at Cincinnati Insurance, I joined an innovation team of data scientists as one of only two designers in the company. I taught myself the design side, interviewed underwriters, and owned the interface for our AI underwriting agent. The CEO told us it made the underwriters' workflow faster.</p>
-    <p>The thread through everything is jump rope: thirteen years of competing, <b>two world titles</b>, and one habit I bring to every product. Break it into reps, get feedback fast, adjust, and show up again tomorrow.</p>
+    <p>I'm also a <b>two-time world jump rope champion</b>. Competing taught me the habit I bring to every product: break it into reps, get feedback fast, adjust.</p>
     <div class="grid2"><div class="tile dark"><span class="num">Summer '27</span><p>Looking for product management internships</p></div><div class="tile dark"><span class="num">Winter '27</span><p>Studying abroad in Korea</p></div>
-    <div class="tile"><h3>From</h3><p>Mason, Ohio</p></div><div class="tile"><h3>Long term</h3><p>Build something of my own: a startup, or a small boba cafe with Asian roots.</p></div></div>
+    </div>
     <p>Next: the <a href="#" data-go="ross">Ross</a> stop for my experience, or the <a href="#" data-go="ugli">UGLi</a> for my projects.</p>${more('about','About section on the regular site')}`;break;
   case 'cube': h=`<p class="lede">Students push the Cube to spin it. These four habits are what keep my product work turning.</p>
     <div class="grid2"><div class="tile"><h3>Meet users where they already work</h3><p>At Cincinnati Insurance, our agent's risk reports went out through the email and chat tools the team already used, not a new dashboard to adopt.</p></div>
@@ -697,7 +696,6 @@ function content(e){
     <div class="tile"><h3>American Jump Rope Federation <small>Athlete Advisory Council</small></h3><p>One of 10 U.S. athletes picked to help push for Olympic recognition.</p></div>
     <div class="tile"><h3>TECH+ Consulting and Student Travel Group <small>Project Manager</small></h3><p>Running student project teams for real clients, on the technology side and the travel side.</p></div>
     <div class="tile"><h3>BBA Council <small>Class Representative</small></h3><p>The voice of my Ross section to student government.</p></div>
-    <div class="tile"><h3>Asian InterVarsity <small>Small Group Leader</small></h3><p>More at the <a href="#" data-go="church">church on State</a>.</p></div>
     <div class="tile"><h3>Also</h3><p>Phi Gamma Nu business fraternity and photographer for the Michigan Daily. Crowe National Case Competition finalist, top 2.5% of 800+.</p></div>
     </div>`;break;
   case 'ugli': h=`<p class="lede">The Shapiro Undergraduate Library, aka the UGLi, is where the late-night building happens. Here are all 12 projects. Each one also has its own table at Festifall on the Diag.</p>
@@ -709,37 +707,34 @@ function content(e){
     <a href="https://www.instagram.com/jumpyndylan/" target="_blank" rel="noopener">Instagram <small>@jumpyndylan</small></a></div>`;break;
   case 'theater': h=`<p class="lede">I shoot for the Michigan Daily and freelance: headshots, weddings and travel. I edit in Lightroom and cut video in DaVinci Resolve. Photography is where I practice noticing things, which turns out to be most of product work.</p>
     <div class="photos">${PH.map(([f,c])=>`<figure><img src="img/${f}.jpg" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>${more('lens','Full-size gallery on the regular site')}`;break;
-  case 'boba': h=`<p class="lede">Not open yet. Boba is my default hangout, and long term I'd love to open a small cafe with Asian roots.</p>
-    <div class="grid2"><div class="tile dark"><h3>Why a cafe</h3><p>The best cafes are community products. People come for the drink and stay for the place, which is the same thing I want from the software I build.</p></div>
-    <div class="tile"><h3>Market research, every cup</h3><p>In every shop I notice what's on the menu board versus what people actually order, how long the line is, and whether the space makes people stay.</p></div></div>
-    <p>The rest of what I do for fun is spread around campus: music at <a href="#" data-go="hill">Hill Auditorium</a>, cards at <a href="#" data-go="league">the League</a>, books at <a href="#" data-go="books">the bookstore</a>, and Spikeball at the <a href="#" data-go="rec">rec center</a>.</p>${more('life','Off the clock on the regular site')}`;break;
+  case 'boba': h=`<p class="lede">Not open yet. Long term I'd love to open a small cafe of my own. Until then, here's what I order.</p>
+    <div class="grid2"><div class="tile dark"><h3>The go-to</h3><p>Honey winter melon lemonade, 25% sugar, with aiyu jelly and boba, from Sharetea.</p></div>
+    <div class="tile"><h3>Runner-up</h3><p>Honey oolong milk tea. Or anything green tea or jasmine.</p></div></div>
+    <p>The rest of what I do for fun is around campus: music at <a href="#" data-go="hill">Hill Auditorium</a>, cards at <a href="#" data-go="league">the League</a>, books at <a href="#" data-go="books">the bookstore</a>, and Spikeball at the <a href="#" data-go="rec">rec center</a>.</p>${more('life','Off the clock on the regular site')}`;break;
   case 'hill': h=`<p class="lede">Hill Auditorium is the best-sounding room on campus. Here's what's in my headphones.</p>
     <div class="grid2"><div class="tile dark"><h3>BTS</h3><p>K-pop</p></div><div class="tile"><h3>Noah Kahan</h3><p>Indie folk</p></div>
     <div class="tile"><h3>Tame Impala</h3><p>Psych pop</p></div><div class="tile"><h3>NIKI</h3><p>Indie pop and R&amp;B</p></div>
-    <div class="tile"><h3>Daniel Caesar</h3><p>R&amp;B</p></div><div class="tile dark"><h3>Learning guitar</h3><p>Slowly, and mostly in my room.</p></div></div>`;break;
+    <div class="tile"><h3>Daniel Caesar</h3><p>R&amp;B</p></div><div class="tile dark"><h3>Also</h3><p>Learning guitar.</p></div></div>`;break;
   case 'league': h=`<p class="lede">The League is where people come to hang out. I'm usually the one who brought the cards.</p>
-    <div class="grid2"><div class="tile dark"><h3>Fish and Nertz</h3><p>In my last week at Cincinnati Insurance, I taught the whole team Fish. A team that plays together talks more at work, too.</p></div>
+    <div class="grid2"><div class="tile dark"><h3>Fish and Nertz</h3><p>The two card games I'll teach anyone.</p></div>
     <div class="tile"><h3>Close-up magic</h3><p>A few card tricks I'll show anyone who sits still.</p></div>
     <div class="tile"><h3>Fantasy football</h3><p>Competitive enough that I built a machine learning model for my waiver pickups. It's at <a href="#" data-go="p2">Festifall table 3</a>.</p></div>
-    <div class="tile"><h3>Party games</h3><p>We're Not Really Strangers and Smash Bros.</p></div></div>`;break;
-  case 'books': h=`<p class="lede">Most of what I know about product, I learned by doing it badly first and reading about it after.</p>
-    <div class="grid2"><div class="tile dark"><h3>Red Rising</h3><p>Pierce Brown's series. Ask me about Darrow's best and worst calls.</p></div>
-    <div class="tile"><h3>Acquired</h3><p>The podcast's long company histories. Most recently, a four-hour episode on the NFL.</p></div>
-    <div class="tile"><h3>Design, from scratch</h3><p>As one of two designers at Cincinnati Insurance, I learned Figma and interface design on the job, largely from YouTube.</p></div>
+    <div class="tile"><h3>Smash Bros</h3><p>Always up for a round.</p></div></div>`;break;
+  case 'books': h=`<p class="lede">What I'm reading and learning right now.</p>
+    <div class="grid2"><div class="tile dark"><h3>Red Rising</h3><p>Pierce Brown's series.</p></div>
+    <div class="tile"><h3>Acquired</h3><p>The podcast's long company histories.</p></div>
+    <div class="tile"><h3>Design, from scratch</h3><p>As one of two designers at Cincinnati Insurance, I learned interface design and Figma on the job.</p></div>
     <div class="tile"><h3>Color grading</h3><p>Getting better at it in DaVinci Resolve, one trip edit at a time. Some of the results are at the <a href="#" data-go="theater">Michigan Theater</a>.</p></div></div>`;break;
   case 'intl': h=`<p class="lede">The International Center is where study-abroad plans start. Mine is Korea, in Winter 2027.</p>
     <div class="grid2"><div class="tile dark"><span class="num">Seoul</span><p>Winter 2027, plus as much of Asia as I can reach from there</p></div>
     <div class="tile"><h3>Japan</h3><p>Osaka shrines and overhead crosswalks. A few of the photos are at the <a href="#" data-go="theater">Michigan Theater</a>.</p></div>
     <div class="tile"><h3>Rome</h3><p>The rope came too. The clip is on Instagram as "Jump Rome."</p></div>
-    <div class="tile"><h3>Maine</h3><p>A road trip with my friends from home, edited into a video I'm still proud of.</p></div></div>
+    <div class="tile"><h3>Maine</h3><p>A road trip, edited into a short travel video.</p></div></div>
     <p>I'm also a project manager in Student Travel Group, which connects students with travel experiences and travel brands.</p>`;break;
-  case 'church': h=`<p class="lede">Faith is a big part of who I am.</p>
-    <div class="grid2"><div class="tile dark"><h3>Asian InterVarsity</h3><p>I lead a small group at Michigan.</p></div>
-    <div class="tile"><h3>Back home</h3><p>My closest friends are a group of about a dozen from church in Mason, Ohio.</p></div></div>`;break;
   case 'rec': h=`<p class="lede">Jump rope is the serious one. These are for fun.</p>
     <div class="grid2"><div class="tile dark"><h3>Spikeball</h3><p>Always in the trunk.</p></div>
-    <div class="tile"><h3>Volleyball</h3><p>What my friends from home and I play every time we're back together.</p></div>
-    <div class="tile"><h3>Training for Norway</h3><p>Getting back into competition shape for a jump rope event there. The full story is at <a href="#" data-go="crisler">Crisler Center</a>.</p></div></div>`;break;
+    <div class="tile"><h3>Volleyball</h3><p>Pickup games whenever there's a net.</p></div>
+    <div class="tile"><h3>Training for Norway</h3><p>My next jump rope competition. More at <a href="#" data-go="crisler">Crisler Center</a>.</p></div></div>`;break;
   case 'ross': h=`<p class="lede">Ross is where I learned the business side. These are the places I've put it to work.</p><div class="jobs">
     <div class="tile"><h3>Cincinnati Insurance <small>Data Science and Product Innovation Intern · Summer 2026 · Fortune 500</small></h3><ul>
       <li>Owned the interface underwriters use with our LLM risk-assessment agent: user stories from 8+ underwriter interviews, Figma through weekly usability tests, launched to the team and removed 3 manual review steps.</li>
@@ -765,11 +760,9 @@ function content(e){
     <div class="tile"><span class="num">200+</span><p>participants at the case competition I ran operations for</p></div>
     <div class="tile"><span class="num">Top 2.5%</span><p>of 800+ in the Crowe National Case Competition</p></div>
     <div class="tile dark"><span class="num">2× / 14×</span><p>world / national jump rope champion</p></div></div>`;break;
-  case 'crisler': h=`<blockquote style="margin:0 0 14px;font-family:Archivo,sans-serif;font-stretch:115%;font-weight:800;font-size:clamp(24px,3.6vw,34px);line-height:1.1">"In third grade, I fell in love with a piece of string."</blockquote>
-    <p>I got made fun of for jump rope as a kid, and for years I didn't tell people I did it. Thirteen years later it's the thing that taught me how I work.</p>
+  case 'crisler': h=`<p class="lede">I've competed in jump rope since third grade. Today I'm VP Internal of Michigan Jump Rope and sit on the American Jump Rope Federation's Athlete Advisory Council.</p>
     <div class="grid2"><div class="tile dark"><span class="num">2×</span><p>World Jump Rope Champion</p></div><div class="tile dark"><span class="num">14×</span><p>AMJRF National Champion</p></div>
     <div class="tile"><span class="num">1 of 10</span><p>U.S. athletes on the Olympic recognition push</p></div><div class="tile"><span class="num">4 → 30</span><p>Michigan Jump Rope members since I started recruiting</p></div></div>
-    <p>My partner and I won pairs nationals two years running. The second year we clashed over practice time, talked it out and settled on a fourth practice a week. It's still how I handle conflict: say the real thing early, then find the compromise.</p>
     <h3 style="margin-top:6px">Watch</h3>
     <div class="reels"><iframe src="https://www.instagram.com/reel/DM2Qwt3Kv0i/embed/" title="Instagram reel: world title routine, IJRU 2025" loading="lazy"></iframe><iframe src="https://www.instagram.com/reel/DATdzBTpxqH/embed/" title="Instagram reel: AMJRF 2024 Team Freestyle national title" loading="lazy"></iframe><iframe src="https://www.instagram.com/reel/DAL2VAii_IJ/embed/" title="Instagram reel: AMJRF 2024 Wheel Freestyle national title" loading="lazy"></iframe></div>
     <a class="more" href="https://www.instagram.com/jumpyndylan/" target="_blank" rel="noopener">More on @jumpyndylan ↗</a> &nbsp; ${more('jumper','Full jumper section')}`;break;
