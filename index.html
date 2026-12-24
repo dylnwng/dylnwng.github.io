@@ -4,57 +4,48 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dylan Wang portfolio</title>
-<meta name="claude:search" content="A personal portfolio website for a product management candidate, in soft grey-sage green. The hero is an illustrated jump rope scene you can play by pressing space or tapping to skip. Below are experience, a filterable grid of product and AI projects, a jump rope section, a photo gallery and interests. Like a personal site, resume page or PM case-study portfolio.">
-<meta name="description" content="Dylan Wang: product-minded builder at Michigan Ross, two-time world jump rope champion.">
+<meta name="claude:search" content="A short, picture-led personal portfolio for a product management candidate, in soft grey-sage green: a playable jump rope hero, project screenshots, jump rope videos and photos.">
+<meta name="description" content="Dylan Wang. I build products, take photos, and jump rope.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
-  --forest:#3e5045;--forest2:#4a5d51;--moss:#6b8270;--lime:#dfe6d6;--lime2:#e6edd9;--coral:#ff7a5c;
-  --bg:light-dark(#f4f4ef,#1a221e);--card:light-dark(#ffffff,#232d27);--ink:light-dark(#1c2620,#e9ede4);
-  --soft:light-dark(#56635a,#a3b1a0);--line:light-dark(#dcdfd5,#313d36);--hi:light-dark(#55695b,#dfe6d6);
-  --chip:light-dark(#e5e8de,#2c3830)}
+  --forest:#3e5045;--lime:#dfe6d6;
+  --bg:light-dark(#f4f4ef,#1a221e);--ink:light-dark(#1c2620,#e9ede4);
+  --soft:light-dark(#56635a,#a3b1a0);--line:light-dark(#dcdfd5,#313d36);--hi:light-dark(#55695b,#dfe6d6);--chip:light-dark(#e5e8de,#2c3830);
+  --pad:max(5vw,18px)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
-img{max-width:100%;display:block}
+html{scroll-behavior:smooth;scroll-padding-top:68px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+img,svg{max-width:100%;display:block}
 a{color:inherit}
-h1,h2,h3{font-family:Archivo,Inter,system-ui,sans-serif;font-stretch:118%;line-height:1.05;margin:0}
-h2{font-size:clamp(32px,5vw,52px);font-weight:800;letter-spacing:-.01em}
-h3{font-size:21px;font-weight:700}
-p{margin:0 0 1em}
-.band{padding-block:clamp(48px,7vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1240px;margin:0 auto}
-.lede{font-size:18px;color:var(--soft);max-width:62ch}
-.kick{font-weight:600;color:var(--hi);margin-bottom:10px;font-size:15px}
-:focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:Archivo,Inter,system-ui,sans-serif;font-stretch:118%;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,48px);font-weight:800;letter-spacing:-.01em}
+h3{font-size:20px;font-weight:700}
+p{margin:0}
+section{padding:clamp(56px,8vw,112px) var(--pad)}
+.wrap{max-width:1180px;margin:0 auto}
+:focus-visible{outline:3px solid var(--hi);outline-offset:3px;border-radius:6px}
+.dark :focus-visible,nav :focus-visible{outline-color:var(--lime)}
 
-/* nav */
-nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--forest) 92%,transparent);backdrop-filter:blur(8px);color:#eef1e8}
-nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);max-width:none}
-nav .mark{font-family:Archivo,sans-serif;font-weight:900;font-stretch:125%;text-decoration:none;font-size:19px;display:flex;align-items:center;gap:8px;flex:none}
-nav .mark svg{width:26px;height:26px}
-nav .links{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
-nav .links a{flex:none;text-decoration:none;padding:10px 12px;border-radius:999px;font-size:15px;font-weight:500;opacity:.85}
-nav .links a:hover{background:#ffffff14;opacity:1}
-nav .links a.walk{background:#dfe6d6;color:#26332c;font-weight:600;opacity:1}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--forest) 92%,transparent);backdrop-filter:blur(8px);color:#eef1e8;display:flex;align-items:center;gap:12px;padding:10px var(--pad)}
+nav .mark{font-family:Archivo,sans-serif;font-weight:900;font-stretch:125%;text-decoration:none;font-size:18px;display:flex;align-items:center;gap:8px;flex:none;min-height:44px}
+nav .mark svg{width:24px;height:24px}
+nav .links{display:flex;gap:2px;margin-left:auto}
+nav .links a{text-decoration:none;padding:10px 12px;border-radius:999px;font-size:15px;font-weight:500}
+nav .links a:hover{background:#ffffff18}
 
-/* hero */
-.hero{background:var(--forest);color:#f1f4ec;padding-top:clamp(24px,4vw,56px);padding-bottom:0;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(20px,4vw,56px);align-items:end}
-.hero .txt{padding-bottom:clamp(32px,5vw,72px)}
-.hero h1{font-size:clamp(52px,9vw,112px);font-weight:900;font-stretch:125%;letter-spacing:-.02em;line-height:.92;margin-bottom:22px}
-.hero .who{font-size:clamp(18px,2vw,21px);line-height:1.5;max-width:34ch;color:#d6dfcf;margin-bottom:26px}
-.hero .who b{color:var(--lime);font-weight:600}
-.btns{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;border:0;font:inherit;font-weight:600;cursor:pointer}
-.btn.pri{background:var(--lime);color:#26332c}
-.btn.ghost{background:#ffffff14;color:#f1f4ec;box-shadow:inset 0 0 0 1px #ffffff30}
-.btn:hover{filter:brightness(1.06)}
-.now{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:28px;font-size:14.5px;color:#b9c8b2}
-.now span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lime);margin-right:8px;vertical-align:1px}
+.dark{background:var(--forest);color:#f1f4ec}
+.hero{padding:clamp(28px,4vw,56px) var(--pad) 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(46px,7.4vw,92px);font-weight:900;font-stretch:125%;letter-spacing:-.02em;line-height:.95}
+.hero .who{font-size:clamp(20px,2.3vw,26px);line-height:1.35;color:var(--lime);margin-top:22px;max-width:22ch}
+.hero .now{color:#c3cfbc;font-size:15.5px;margin-top:18px}
+.social{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:24px}
+.social a,.social button{background:none;border:0;padding:10px 0;color:inherit;font:600 16px Inter,sans-serif;cursor:pointer;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
+.social a:hover,.social button:hover{text-decoration-thickness:3px}
 .scene{position:relative;aspect-ratio:6/5.2;width:100%;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
 .scene svg{position:absolute;inset:0;width:100%;height:100%}
 .hud{position:absolute;left:4%;top:5%;display:flex;gap:10px;align-items:center;flex-wrap:wrap;right:4%}
@@ -64,211 +55,86 @@ nav .links a.walk{background:#dfe6d6;color:#26332c;font-weight:600;opacity:1}
 .hud button{margin-left:auto;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--lime);color:#26332c;font:600 14.5px Inter,sans-serif;cursor:pointer}
 .msg{position:absolute;left:0;right:0;bottom:6%;text-align:center;font-weight:600;font-size:15px;color:#f1f4ec;text-shadow:0 1px 8px #0008;pointer-events:none}
 
-/* figures strip */
-.figs{background:var(--forest2);color:#f1f4ec;padding:28px max(5vw,16px)}
-.figs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.fig b{display:block;font-family:Archivo,sans-serif;font-stretch:120%;font-weight:800;font-size:clamp(30px,4vw,44px);color:var(--lime);line-height:1}
-.fig span{font-size:14.5px;color:#c7d2bf;display:block;margin-top:6px;max-width:24ch}
 
-/* about */
-.about{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:30px;align-items:start}
-.about .story p{font-size:17px;margin:0 0 14px;max-width:62ch}
-.about .story p:first-child{font-size:clamp(19px,2vw,22px);font-weight:500;line-height:1.45}
-.facts{background:var(--card);border-radius:20px;padding:22px}
-.facts dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px 16px;margin:0 0 18px;font-size:15px}
-.facts dt{color:var(--soft)}
-.facts dd{margin:0;font-weight:500}
-.facts h3{font-size:15px;margin:14px 0 8px}
-.kit{display:flex;flex-wrap:wrap;gap:6px}
-.kit span{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
-@media(max-width:820px){.about{grid-template-columns:minmax(0,1fr)}}
+/* work */
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,4vw,56px) clamp(18px,2.6vw,36px);margin-top:36px}
+.tile{display:block;text-decoration:none}
+.tile .pic{border-radius:16px;overflow:hidden;aspect-ratio:16/10;background:var(--chip);box-shadow:0 0 0 1px var(--line)}
+.tile .pic img,.tile .pic svg{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+a.tile:hover .pic img,a.tile:hover .pic svg{transform:scale(1.025)}
+.tile h3{margin-top:16px}
+.tile p{color:var(--soft);margin-top:4px}
+.lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(18px,2.6vw,36px);margin-top:clamp(48px,6vw,80px)}
+.lists h3{margin-bottom:12px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-top:1px solid var(--line);text-decoration:none;font-size:16px}
+.row b{font-weight:600}
+.row span{color:var(--soft);font-size:15px;text-align:right}
+a.row:hover b{text-decoration:underline;text-underline-offset:4px}
 
-/* principles */
-.prin{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:36px}
-.prin div{padding-top:18px;border-top:2px solid var(--ink)}
-.prin h3{font-size:19px;margin-bottom:10px}
-.prin p{color:var(--soft);font-size:15.5px;margin:0}
+/* walk mode */
+.campus{display:block;position:relative;color:#f1f4ec;text-decoration:none;overflow:hidden;height:clamp(300px,42vw,540px);background:#83a070}
+.campus img{width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
+.campus span{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);background:#26332c;padding:14px 24px;border-radius:999px;font-weight:600;white-space:nowrap}
+.campus:hover span{background:#3e5045}
 
-/* experience */
-.xp{margin-top:36px;display:grid;gap:0}
-.job{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:8px 40px;padding:28px 0;border-top:1px solid var(--line)}
-.job:last-child{border-bottom:1px solid var(--line)}
-.job .when{color:var(--soft);font-size:15px}
-.job .when b{display:block;color:var(--ink);font-family:Archivo,sans-serif;font-stretch:115%;font-size:19px;margin-bottom:2px}
-.job h3{margin-bottom:10px}
-.job h3 small{font:500 15px Inter,sans-serif;color:var(--soft);display:block;margin-top:6px}
-.job ul{margin:0;padding-left:18px}
-.job li{margin-bottom:6px}
-.job li::marker{color:var(--hi)}
-mark{background:none;color:var(--hi);font-weight:600}
+/* jump rope */
+.reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:32px}
+.reels figure{margin:0}
+.reels iframe{width:100%;height:560px;border:0;display:block;border-radius:14px;background:#fff}
+.reels figcaption{font-size:15px;color:var(--lime);margin-top:10px}
+.jh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px}
+.jh p{color:var(--lime);font-size:18px}
 
-/* projects */
-.alt{background:light-dark(#e9eae3,#1f2823)}
-.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--chip);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
-.chips button[aria-pressed=true]{background:var(--forest);color:var(--lime)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px;margin-top:30px}
-.card{background:var(--card);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 var(--line)}
-.card[hidden]{display:none}
-.cov{padding:22px 22px 18px;color:#f1f4ec;position:relative;min-height:132px;display:flex;flex-direction:column;justify-content:space-between}
-.cov .num{font-family:Archivo,sans-serif;font-stretch:122%;font-weight:900;font-size:46px;line-height:1;color:var(--lime)}
-.cov .unit{font-size:14px;color:#d6dfcf;margin-top:6px;max-width:30ch}
-.cov .tag{position:absolute;top:18px;right:18px;font-size:13px;font-weight:600;background:#ffffff1c;padding:4px 10px;border-radius:999px}
-.c0{background:#3e5045}.c1{background:#6b8270}.c2{background:#4a5d51}.c3{background:#57695c}
-.body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
-.body h3{margin-bottom:4px}
-.body .meta{font-size:14px;color:var(--soft);margin-bottom:12px}
-.body p{font-size:15.5px}
-.body dl{margin:0 0 14px;font-size:15px;display:grid;gap:6px}
-.body dt{font-weight:600;color:var(--hi);font-size:13.5px}
-.body dd{margin:0 0 4px}
-.stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:10px}
-.stack span{font-size:13px;background:var(--chip);padding:3px 10px;border-radius:999px}
-.body a.go{margin-top:14px;font-weight:600;color:var(--hi);text-decoration:none;font-size:15px}
-.body a.go:hover{text-decoration:underline}
-
-/* jumper */
-.jump{background:var(--forest);color:#f1f4ec}
-.jump .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
-.jump .kick{color:var(--lime)}
-.jump blockquote{margin:0 0 26px;font-family:Archivo,sans-serif;font-stretch:115%;font-weight:800;font-size:clamp(30px,4.4vw,50px);line-height:1.08}
-.jump blockquote em{font-style:normal;color:var(--lime)}
-.jump p{color:#d6dfcf;max-width:60ch}
-.medals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:22px}
-.medal{background:#ffffff0d;border-radius:18px;padding:18px}
-.medal b{display:block;font-family:Archivo,sans-serif;font-stretch:122%;font-weight:900;font-size:clamp(34px,4vw,48px);color:var(--lime);line-height:1}
-.medal span{font-size:14.5px;color:#d6dfcf}
-.growth{background:#ffffff0d;border-radius:18px;padding:18px}
-.growth h3{font-size:17px;margin-bottom:12px}
-.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3em;align-items:center;gap:10px;font-size:14.5px;margin-bottom:8px}
-.bar i{display:block;height:14px;border-radius:7px;background:var(--lime)}
-.bar i.o{background:#ffffff30}
-.tl{margin-top:30px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.tl div{border-top:2px solid var(--lime);padding-top:12px}
-.tl b{font-family:Archivo,sans-serif;font-stretch:115%;font-size:18px;color:var(--lime)}
-.tl p{font-size:15px;margin:4px 0 0}
-
-/* reels */
-.reels{grid-column:1/-1;margin-top:20px}
-.reels .rh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
-.reels h3{font-family:Archivo,sans-serif;font-stretch:118%;font-weight:800;font-size:clamp(24px,3vw,32px)}
-.reels .rh a{color:var(--lime);font-weight:600;text-decoration:none;font-size:15px}
-.rstrip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:#ffffff40 transparent}
-.reel{flex:none;width:min(326px,78vw);scroll-snap-align:start;margin:0}
-.reel .lab{display:flex;flex-direction:column;gap:2px;margin-bottom:10px;min-height:46px}
-.reel .lab b{font-size:15.5px}
-.reel .lab span{font-size:13.5px;color:#b9c8b2}
-.reel .fr{border-radius:16px;overflow:hidden;background:#ffffff0d;height:580px}
-.reel .ig{display:inline-block;margin-top:10px;color:#dfe6d6;font-size:14px;font-weight:600;text-decoration:none}
-.reel iframe{width:100%;height:100%;border:0;display:block;background:#fff}
-
-/* guide (kyseli-style park guide) */
-.gbtn{position:fixed;left:16px;bottom:16px;z-index:40;display:flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;border-radius:999px;border:0;background:#26332cee;color:#f1f4ec;font:600 14.5px Inter,sans-serif;cursor:pointer;box-shadow:0 6px 24px #0003;backdrop-filter:blur(6px)}
-.gbtn kbd{font:600 12px Inter,sans-serif;background:#ffffff1f;border-radius:6px;padding:2px 7px}
-.gbtn .ring{width:26px;height:26px}
-.guide{position:fixed;inset:0;z-index:60;background:#1a221ecc;display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(4px)}
-.guide.on{display:flex}
-.gcard{width:min(880px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--bg);color:var(--ink);border-radius:24px;padding:clamp(20px,3vw,32px);box-shadow:0 20px 60px #0005}
-.gcard header{display:flex;justify-content:space-between;align-items:start;gap:16px;margin-bottom:18px}
-.gcard h2{font-size:clamp(26px,3.4vw,36px)}
-.gcard header p{color:var(--soft);margin:4px 0 0;font-size:15px}
-.gx{width:44px;height:44px;border-radius:50%;border:0;background:var(--chip);color:var(--ink);font-size:20px;cursor:pointer;flex:none}
-.gmap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(92px,auto);gap:10px}
-.stop{position:relative;border-radius:16px;padding:14px;background:var(--chip);color:var(--ink);text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;gap:8px;border:2px solid transparent;transition:transform .15s}
-.stop:hover,.stop:focus-visible{transform:translateY(-2px);border-color:var(--moss)}
-.stop .n{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--forest);color:#f1f4ec;font:800 14px Archivo,sans-serif}
-.stop b{font-size:15.5px;line-height:1.2}
-.stop small{color:var(--soft);font-size:13px}
-.stop.seen .n{background:var(--moss)}
-.stop.seen::after{content:"✓ seen";position:absolute;top:14px;right:14px;font-size:12.5px;font-weight:600;color:var(--hi)}
-.stop.w2{grid-column:span 2}.stop.h2{grid-row:span 2}
-.stop.dk{background:var(--forest);color:#f1f4ec}.stop.dk small{color:#c9d3c2}.stop.dk .n{background:#f1f4ec;color:var(--forest)}.stop.dk.seen::after{color:#dfe6d6}
-@media(max-width:640px){.gmap{grid-template-columns:repeat(2,minmax(0,1fr))}.stop.w2{grid-column:span 2}.stop.h2{grid-row:auto}.reel .fr{height:540px}}
-
-/* gallery */
+/* photos */
+.top{display:flex;align-items:end;justify-content:space-between;gap:20px}
 .gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:30px;padding-bottom:10px;scrollbar-width:thin}
-.gal figure{flex:none;margin:0;scroll-snap-align:start;height:clamp(260px,42vw,460px)}
-.gal img{height:100%;width:auto;max-width:none;border-radius:16px;object-fit:cover;background:var(--chip)}
+.gal figure{flex:none;margin:0;scroll-snap-align:start}
+.gal img{height:clamp(300px,44vw,500px);width:auto;max-width:none;border-radius:14px;background:var(--chip)}
 .gal figcaption{font-size:14px;color:var(--soft);margin-top:8px}
 .galnav{display:flex;gap:8px}
 .galnav button{width:46px;height:46px;border-radius:50%;border:0;background:var(--forest);color:var(--lime);font-size:20px;cursor:pointer}
-
-/* interests */
-.ints{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px}
-.int{border-radius:20px;padding:20px;background:var(--card);display:flex;gap:14px;align-items:flex-start}
-.int svg{width:52px;height:52px;flex:none}
-.int h3{font-size:17px;margin-bottom:4px}
-.int p{font-size:14.5px;color:var(--soft);margin:0}
-.int.big{grid-column:span 2;background:var(--forest);color:#f1f4ec}
-.int.big p{color:#d6dfcf}
-.music{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.music span{background:#ffffff18;padding:4px 12px;border-radius:999px;font-size:14px}
+.lately{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:clamp(56px,7vw,88px) 0 0}
+.lately dt{color:var(--soft);font-size:15px}
+.lately dd{margin:2px 0 0;font-weight:600}
 
 /* contact */
-.contact{background:var(--lime);color:#26332c}
-.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end}
-.contact h2{font-size:clamp(38px,6vw,68px);font-stretch:125%;font-weight:900}
-.contact p{font-size:18px;max-width:46ch;margin-top:16px}
-.cl{display:grid;gap:10px}
-.cl a,.cl button{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:0 20px;border-radius:16px;background:#26332c;color:#f1f4ec;text-decoration:none;font:600 16px Inter,sans-serif;border:0;cursor:pointer;text-align:left}
-.cl small{font-weight:500;color:#b9c8b2;font-size:14.5px;overflow-wrap:anywhere;text-align:right}
-footer{background:#26332c;color:#9fae9a;font-size:14px;padding:22px max(5vw,16px)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+footer{background:var(--lime);color:#26332c;padding:clamp(48px,7vw,88px) var(--pad)}
+footer h2{font-size:clamp(40px,7vw,80px);font-weight:900;font-stretch:125%}
+footer :focus-visible{outline-color:#26332c}
 
-@media(max-width:1000px){
-  .prin,.ints{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .tl{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
 @media(max-width:820px){
-  .hero .wrap,.jump .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}
-  .hero .txt{padding-bottom:0}
-  .figs .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .job{grid-template-columns:minmax(0,1fr)}
+  .hero .wrap{grid-template-columns:minmax(0,1fr)}
+  .hero .scene{margin-inline:calc(var(--pad)*-1);width:auto}
+  .lists{grid-template-columns:minmax(0,1fr)}
+  .reels{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+  .reels figure{flex:none;width:min(320px,84vw);scroll-snap-align:start}
+  .lately{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media(max-width:520px){
-  .prin,.ints{grid-template-columns:minmax(0,1fr)}
-  .int.big{grid-column:auto}
-  .medals{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  nav .links a{padding:10px 9px;font-size:14px}
+@media(max-width:560px){
+  .tiles{grid-template-columns:minmax(0,1fr)}
+  nav .links a{padding:12px 8px;font-size:14.5px}
+  nav .mark b{display:none}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile .pic *{transition:none}}
 </style>
 </head>
 <body>
 
 <nav>
-  <div class="wrap">
-    <a class="mark" href="#top" aria-label="Dylan Wang, back to top">
-      <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 20 C3 4, 23 4, 23 20" fill="none" stroke="#dfe6d6" stroke-width="2.6" stroke-linecap="round"/><rect x="1" y="18" width="4" height="7" rx="2" fill="#f1f4ec"/><rect x="21" y="18" width="4" height="7" rx="2" fill="#f1f4ec"/></svg>
-      Dylan Wang
-    </a>
-    <div class="links">
-      <a href="#about">About</a>
-      <a href="#work">Work</a>
-      <a href="#projects">Projects</a>
-      <a href="#jumper">Jumper</a>
-      <a href="#lens">Lens</a>
-      <a href="#life">Off the clock</a>
-      <a href="#contact">Contact</a>
-      <a href="walk.html" class="walk">Walk mode</a>
-    </div>
-  </div>
+  <a class="mark" href="#top" aria-label="Dylan Wang, back to top"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 20 C3 4, 23 4, 23 20" fill="none" stroke="#dfe6d6" stroke-width="2.6" stroke-linecap="round"/><rect x="1" y="18" width="4" height="7" rx="2" fill="#f1f4ec"/><rect x="21" y="18" width="4" height="7" rx="2" fill="#f1f4ec"/></svg><b>Dylan Wang</b></a>
+  <div class="links"><a href="#work">Work</a><a href="#jump">Jump rope</a><a href="#photos">Photos</a><a href="walk.html">Walk</a></div>
 </nav>
 
-<header class="hero band" id="top">
+<header class="hero dark" id="top">
   <div class="wrap">
-    <div class="txt">
-      <h1>Dylan<br>Wang</h1>
-      <p class="who">Product builder at <b>Michigan Ross</b>, with minors in Computer Science and Entrepreneurship. I find the problem in user interviews, write the spec, ship it with AI tools, and measure whether it worked. Also a <b>two-time world jump rope champion</b>.</p>
-      <div class="btns">
-        <a class="btn pri" href="#projects">See my projects</a>
-        <a class="btn ghost" href="#contact">Get in touch</a>
-        <a class="btn ghost" href="walk.html">Walk the campus ↗</a>
-      </div>
-      <div class="now">
-        <span>Recruiting for Summer 2027 PM internships</span>
-        <span>Studying abroad in Korea, Winter 2027</span>
+    <div>
+      <h1>Hi, I'm Dylan.</h1>
+      <p class="who">I build products, take photos, and jump rope.</p>
+      <p class="now">Michigan Ross '28. Looking for a PM internship, Summer 2027.</p>
+      <div class="social">
+        <a href="mailto:dylnwng@umich.edu">Email</a>
+        <a href="https://www.linkedin.com/in/dylanwng" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/dylnwng" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
 
@@ -305,12 +171,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
           <path d="M300 255 C318 255 324 262 324 270 L330 348 C330 352 318 354 304 355Z" fill="#d4dacb"/>
           <text x="300" y="318" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="26" fill="#6b8270">M</text>
           <!-- arms -->
-          <path id="armL" fill="none" stroke="#e7c3a1" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-          <path id="armR" fill="none" stroke="#d7ae8a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+          <path id="armL" fill="none" stroke="#f1f4ec" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+          <path id="armR" fill="none" stroke="#d4dacb" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
           <!-- head -->
           <rect x="292" y="232" width="16" height="22" rx="6" fill="#d7ae8a"/>
           <circle cx="300" cy="214" r="27" fill="#e7c3a1"/>
-          <path d="M300 187 C318 187 328 198 327 212 L327 216 C320 206 300 210 288 203 C282 210 276 212 273 216 L273 210 C273 196 284 187 300 187Z" fill="#26332c"/>
+          <path d="M269 222 L266 208 L271 209 L268 196 L276 198 L278 185 L287 189 L295 179 L303 187 L314 181 L317 190 L328 189 L326 199 L335 204 L329 210 L333 222 L326 219 L323 208 L317 213 L311 204 L304 212 L297 204 L290 213 L284 206 L277 214 L274 224Z" fill="#17191b"/>
           <path d="M300 241 C315 241 327 230 327 214 C327 228 316 236 300 238Z" fill="#d7ae8a"/>
           <circle cx="291" cy="217" r="2.4" fill="#26332c"/><circle cx="309" cy="217" r="2.4" fill="#26332c"/>
           <path d="M293 227 Q300 232 307 227" fill="none" stroke="#26332c" stroke-width="2" stroke-linecap="round"/>
@@ -322,301 +188,72 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
       </svg>
       <div class="hud">
         <div class="ct"><b id="count">0</b><small>skips · best <span id="best">0</span></small></div>
-        <button id="play" type="button">Play: space or tap</button>
+        <button id="play" type="button">Play</button>
       </div>
       <div class="msg" id="msg"></div>
     </div>
   </div>
 </header>
 
-<section class="figs" id="figs" aria-label="Highlights">
+<section id="work">
   <div class="wrap">
-    <div class="fig"><b>98%</b><span>agreement with underwriters on ~500 locations for our AI agent</span></div>
-    <div class="fig"><b>20+</b><span>customer discovery interviews for an adaptive bike</span></div>
-    <div class="fig"><b>12</b><span>projects below, from RAG apps to a national case competition</span></div>
-    <div class="fig"><b>2× / 14×</b><span>world / national jump rope champion</span></div>
-  </div>
-</section>
-
-<section class="band alt" id="about">
-  <div class="wrap">
-    <p class="kick">About</p>
-    <h2>Between the users and the engineers</h2>
-    <div class="about">
-      <div class="story">
-        <p>I'm a junior at Michigan Ross who likes the part of product work where a fuzzy complaint turns into something people use. I chose a business degree with a CS minor so I could do both halves: sit with users to find the real problem, then build and test the fix myself.</p>
-        <p>This summer at Cincinnati Insurance, I joined an innovation team of data scientists, several with PhDs, as one of only two designers in the company. I taught myself the design side, interviewed underwriters about how they actually worked, and owned the interface for our AI underwriting agent. The CEO told us it made the underwriters' workflow faster.</p>
-        <p>Outside of work I keep building: a fantasy football model, a retrieval app over my own notes, a Chrome extension for my job search. Each one started with a problem I had and ended with a number I could check.</p>
-        <p>I'm also a two-time world jump rope champion. Competing taught me the habit I bring to every product: break it into reps, get feedback fast, adjust.</p>
-      </div>
-      <aside class="facts">
-        <dl>
-          <dt>Studying</dt><dd>BBA, Michigan Ross · CS and Entrepreneurship minors · 2028</dd>
-          <dt>Now</dt><dd>PM Associate at Tweel's Wheels</dd>
-          <dt>Looking for</dt><dd>Summer 2027 product management internships</dd>
-          <dt>Next</dt><dd>Studying abroad in Korea, Winter 2027</dd>
-        </dl>
-        <h3>Product</h3>
-        <div class="kit"><span>User interviews</span><span>User stories and specs</span><span>Prioritization</span><span>Usability testing</span><span>Figma</span><span>Roadmapping</span></div>
-        <h3>Data and AI</h3>
-        <div class="kit"><span>Python</span><span>SQL</span><span>XGBoost</span><span>RAG and embeddings</span><span>LLM agent rules</span><span>Evaluation design</span></div>
-        <h3>Building</h3>
-        <div class="kit"><span>JavaScript</span><span>HTML/CSS</span><span>FastAPI</span><span>Docker</span><span>Claude Code</span><span>Git</span></div>
-      </aside>
+    <h2>Things I've made</h2>
+    <div class="tiles" id="tiles"></div>
+    <div class="lists">
+      <div><h3>Also</h3><div id="also"></div></div>
+      <div><h3>Where I've been</h3><div id="jobs"></div></div>
     </div>
   </div>
 </section>
 
-<section class="band" id="how">
+<a class="campus" href="walk.html"><img src="img/campus.png" alt="A pixel-art Michigan campus with a small Dylan standing on the Diag" loading="lazy"><span>Walk around my campus →</span></a>
+
+<section class="dark" id="jump">
   <div class="wrap">
-    <p class="kick">How I work</p>
-    <h2>Four habits I bring to every product</h2>
-    <div class="prin">
-      <div><h3>Meet users where they already work</h3><p>At Cincinnati Insurance, our agent's risk reports went out through the email and chat tools the team already used, not a new dashboard to adopt.</p></div>
-      <div><h3>Write the rules before the AI writes anything</h3><p>My second brain can't claim a trend from fewer than five data points. Guardrails are the product, not the prompt.</p></div>
-      <div><h3>Try to kill your own ideas</h3><p>I ran five model experiments on Fantasy Edge and rejected four that didn't hold up under a paired bootstrap.</p></div>
-      <div><h3>Report the smaller number</h3><p>When a held-out season scored worse than validation, I put the worse number in the README. Trust compounds.</p></div>
-    </div>
+    <div class="jh"><h2>I also jump rope.</h2><p>2× world champion. 14× national.</p></div>
+    <div class="reels" id="reels"></div>
+    <div class="social"><a href="https://www.instagram.com/jumpyndylan/" target="_blank" rel="noopener">More on @jumpyndylan</a></div>
   </div>
 </section>
 
-<section class="band alt" id="work">
+<section id="photos">
   <div class="wrap">
-    <p class="kick">Experience</p>
-    <h2>Where I've shipped</h2>
-    <div class="xp">
-      <article class="job">
-        <div class="when"><b>Summer 2026</b>Cincinnati, OH</div>
-        <div>
-          <h3>Cincinnati Insurance <small>Data Science and Product Innovation Intern · Fortune 500</small></h3>
-          <ul>
-            <li>Joined the innovation team and owned the interface underwriters use with our LLM risk-assessment agent: wrote user stories from <mark>8+ underwriter interviews</mark>, took Figma mockups through design reviews and weekly usability tests, and launched it to the team, <mark>removing 3 manual review steps</mark>. As one of two designers in the company, I learned the design work on the job.</li>
-            <li>Helped turn the corporate underwriting guidelines into the agent's rules. We benchmarked it on <mark>~500 real locations</mark> at an audited <mark>98%</mark> match with underwriter decisions and presented results to leadership, including the CEO.</li>
-            <li>Sent the agent's risk reports to <mark>42 stakeholders</mark> in Commercial Lines through the email they already used, instead of asking them to adopt a new dashboard.</li>
-          </ul>
-        </div>
-      </article>
-      <article class="job">
-        <div class="when"><b>2026 – now</b>New York, NY</div>
-        <div>
-          <h3>Tweel's Wheels <small>Product Management Associate · adaptive play products for kids with disabilities</small></h3>
-          <ul>
-            <li>Ranked the Agile backlog with a 3-factor framework (clinical need, technical feasibility, market size), cutting <mark>time-to-market by 30%</mark>.</li>
-            <li>Validated product-market fit for an adaptive mobility bike through <mark>20+ discovery interviews</mark> and a Paralympic accessibility-testing partnership, feeding a roadmap behind <mark>35% pipeline growth</mark>.</li>
-          </ul>
-        </div>
-      </article>
-      <article class="job">
-        <div class="when"><b>2024 – now</b>Ann Arbor, MI</div>
-        <div>
-          <h3>MEG Consulting <small>VP Conference Logistics · Project Manager · Analyst</small></h3>
-          <ul>
-            <li>Owned e-commerce product strategy for a startup client, from SWOT to a redesigned HTML/Liquid checkout with Square telemetry: <mark>67% sales growth</mark> over 3 months.</li>
-            <li>Ran operations for Michigan's only national case competition, the Michigan x McKinsey Strategy Invitational: <mark>$11K budget</mark>, 25 sponsorships, 200+ participants, 30+ McKinsey reps.</li>
-            <li>Led a 5-person team that scored <mark>28 textile mills</mark> on 6 weighted factors for a sustainable fabrics client, widening its international sourcing reach by 40%.</li>
-            <li>Ran a brand perception and pricing analysis for a $100B+ telecom client across 21 states, lifting loyalty in targeted areas by 10%.</li>
-          </ul>
-        </div>
-      </article>
-      <article class="job">
-        <div class="when"><b>Expected 2028</b>Ann Arbor, MI</div>
-        <div>
-          <h3>University of Michigan, Ross <small>BBA · Computer Science and Entrepreneurship minors</small></h3>
-          <ul>
-            <li>Crowe National Case Competition finalist, <mark>top 2.5% of 800+</mark>.</li>
-            <li>Leadership: VP Internal of Michigan Jump Rope, BBA Council class representative, project manager at TECH+ Consulting and Student Travel Group.</li>
-            <li>Also: Phi Gamma Nu business fraternity, photographer for the Michigan Daily.</li>
-          </ul>
-        </div>
-      </article>
-    </div>
+    <div class="top"><h2>And take photos.</h2><div class="galnav"><button id="prev" aria-label="Previous photo">←</button><button id="next" aria-label="Next photo">→</button></div></div>
+    <div class="gal" id="gal" tabindex="0" role="region" aria-label="Photo gallery"></div>
+    <dl class="lately">
+      <div><dt>Drinking</dt><dd>Winter melon lemonade, 25% sugar</dd></div>
+      <div><dt>Reading</dt><dd>Red Rising</dd></div>
+      <div><dt>Listening to</dt><dd>Tame Impala, NIKI</dd></div>
+      <div><dt>Playing</dt><dd>Spikeball</dd></div>
+    </dl>
   </div>
 </section>
 
-<section class="band" id="projects">
+<footer id="contact">
   <div class="wrap">
-    <div class="top">
-      <div>
-        <p class="kick">Projects</p>
-        <h2>Things I've built and led</h2>
-        <p class="lede" style="margin-top:14px">Each one started with a specific annoyance, mine or a user's. Filter by the kind of work.</p>
-      </div>
-      <div class="chips" id="chips" role="group" aria-label="Filter projects">
-        <button type="button" data-f="all" aria-pressed="true">All</button>
-        <button type="button" data-f="ai" aria-pressed="false">AI</button>
-        <button type="button" data-f="data" aria-pressed="false">Data</button>
-        <button type="button" data-f="product" aria-pressed="false">Product</button>
-        <button type="button" data-f="tools" aria-pressed="false">Tools</button>
-        <button type="button" data-f="ops" aria-pressed="false">Leadership</button>
-      </div>
-    </div>
-    <div class="grid" id="grid"></div>
-  </div>
-</section>
-
-<section class="band jump" id="jumper">
-  <div class="wrap">
-    <div>
-      <p class="kick">The jumper</p>
-      <blockquote>Thirteen years, <em>two world titles</em>.</blockquote>
-      <p>I've competed in jump rope since third grade. It's where I learned how I work: break a skill into reps, get feedback fast, and show up again tomorrow.</p>
-      <p>Today I'm VP Internal of Michigan Jump Rope and sit on the American Jump Rope Federation's Athlete Advisory Council. I'm one of 10 U.S. athletes picked to help push for Olympic recognition, working on outreach and content that gets young people active.</p>
-      <div class="tl">
-        <div><b>3rd grade</b><p>Picked up a rope and never put it down</p></div>
-        <div><b>High school</b><p>Back-to-back pairs national titles</p></div>
-        <div><b>2021 – now</b><p>AMJRF athlete, Michigan Jump Rope</p></div>
-        <div><b>Next up</b><p>Training for a competition in Norway</p></div>
-      </div>
-    </div>
-    <div>
-      <div class="medals">
-        <div class="medal"><b>2×</b><span>World Jump Rope Champion</span></div>
-        <div class="medal"><b>14×</b><span>AMJRF National Champion</span></div>
-        <div class="medal"><b>1 of 10</b><span>U.S. athletes on the Olympic recognition push</span></div>
-        <div class="medal"><b>200</b><span>athletes from 10+ countries in workshops I helped run</span></div>
-      </div>
-      <div class="growth">
-        <h3>Michigan Jump Rope membership</h3>
-        <div class="bar"><span>Before</span><i class="o" style="width:13%"></i><span>4</span></div>
-        <div class="bar"><span>Now</span><i style="width:100%"></i><span>30</span></div>
-        <p style="font-size:14.5px;margin:10px 0 0">I led recruiting and program development and designed the club's website in Figma. It's now the largest jump rope community on campus.</p>
-      </div>
-    </div>
-
-    <div class="reels">
-      <div class="rh"><h3>Watch it, don't just read it</h3><a href="https://www.instagram.com/jumpyndylan/" target="_blank" rel="noopener">More on @jumpyndylan ↗</a></div>
-      <div class="rstrip" tabindex="0" aria-label="Jump rope videos, scroll sideways">
-        <figure class="reel"><figcaption class="lab"><b>World title routine</b><span>IJRU 2025, Japan · Double Dutch Single Freestyle, male · via @ijru_jumprope</span></figcaption><div class="fr"><iframe src="https://www.instagram.com/reel/DM2Qwt3Kv0i/embed/" title="Instagram reel: World title routine" loading="lazy" allowtransparency="true" scrolling="no"></iframe></div><a class="ig" href="https://www.instagram.com/reel/DM2Qwt3Kv0i/" target="_blank" rel="noopener">Open on Instagram ↗</a></figure>
-        <figure class="reel"><figcaption class="lab"><b>Nonstop Double Dutch</b><span>IJRU 2025 · Team USA · via @ijru_jumprope</span></figcaption><div class="fr"><iframe src="https://www.instagram.com/reel/DQ2IoVQE99b/embed/" title="Instagram reel: Nonstop Double Dutch" loading="lazy" allowtransparency="true" scrolling="no"></iframe></div><a class="ig" href="https://www.instagram.com/reel/DQ2IoVQE99b/" target="_blank" rel="noopener">Open on Instagram ↗</a></figure>
-        <figure class="reel"><figcaption class="lab"><b>World finals, from the floor</b><span>IJRU 2025 · Double Dutch Single Freestyle · via @amjrf</span></figcaption><div class="fr"><iframe src="https://www.instagram.com/reel/DVUACTzEpUI/embed/" title="Instagram reel: World finals, from the floor" loading="lazy" allowtransparency="true" scrolling="no"></iframe></div><a class="ig" href="https://www.instagram.com/reel/DVUACTzEpUI/" target="_blank" rel="noopener">Open on Instagram ↗</a></figure>
-        <figure class="reel"><figcaption class="lab"><b>Team Freestyle national title</b><span>AMJRF 2024 Grand Nationals · with Ryan, August and Kyle · via @amjrf</span></figcaption><div class="fr"><iframe src="https://www.instagram.com/reel/DATdzBTpxqH/embed/" title="Instagram reel: Team Freestyle national title" loading="lazy" allowtransparency="true" scrolling="no"></iframe></div><a class="ig" href="https://www.instagram.com/reel/DATdzBTpxqH/" target="_blank" rel="noopener">Open on Instagram ↗</a></figure>
-        <figure class="reel"><figcaption class="lab"><b>Wheel Freestyle national title</b><span>AMJRF 2024 Grand Nationals · with Ryan · via @amjrf</span></figcaption><div class="fr"><iframe src="https://www.instagram.com/reel/DAL2VAii_IJ/embed/" title="Instagram reel: Wheel Freestyle national title" loading="lazy" allowtransparency="true" scrolling="no"></iframe></div><a class="ig" href="https://www.instagram.com/reel/DAL2VAii_IJ/" target="_blank" rel="noopener">Open on Instagram ↗</a></figure>
-        <figure class="reel"><figcaption class="lab"><b>Jump Rome</b><span>Summer 2024 · the rope comes on every trip</span></figcaption><div class="fr"><iframe src="https://www.instagram.com/reel/C9GILofM0o6/embed/" title="Instagram reel: Jump Rome" loading="lazy" allowtransparency="true" scrolling="no"></iframe></div><a class="ig" href="https://www.instagram.com/reel/C9GILofM0o6/" target="_blank" rel="noopener">Open on Instagram ↗</a></figure>
-      </div>
+    <h2>Say hi.</h2>
+    <div class="social">
+      <button type="button" id="copy">dylnwng@umich.edu</button>
+      <a href="https://www.linkedin.com/in/dylanwng" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/dylnwng" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.instagram.com/jumpyndylan/" target="_blank" rel="noopener">Instagram</a>
     </div>
   </div>
-</section>
-
-<section class="band" id="lens">
-  <div class="wrap">
-    <div class="top">
-      <div>
-        <p class="kick">Through the lens</p>
-        <h2>I shoot for the Michigan Daily and freelance</h2>
-        <p class="lede" style="margin-top:14px">Headshots, weddings, travel. I edit in Lightroom and cut video in DaVinci Resolve. Photography is where I practice noticing things, which turns out to be most of product work.</p>
-      </div>
-      <div class="galnav">
-        <button type="button" id="prev" aria-label="Previous photo">←</button>
-        <button type="button" id="next" aria-label="Next photo">→</button>
-      </div>
-    </div>
-    <div class="gal" id="gal" tabindex="0" aria-label="Photo gallery"></div>
-  </div>
-</section>
-
-<section class="band alt" id="life">
-  <div class="wrap">
-    <p class="kick">Off the clock</p>
-    <h2>What I'm into when I'm not shipping</h2>
-    <div class="ints">
-      <div class="int big">
-        <svg viewBox="0 0 52 52" aria-hidden="true"><path d="M14 16 L38 16 L35 46 C35 48 17 48 17 46Z" fill="#f1f4ec"/><path d="M15 26 L37 26 L35 46 C35 48 17 48 17 46Z" fill="#c9a27a"/><circle cx="21" cy="41" r="2.6" fill="#3b2418"/><circle cx="28" cy="43" r="2.6" fill="#3b2418"/><circle cx="31" cy="38" r="2.6" fill="#3b2418"/><rect x="12" y="12" width="28" height="5" rx="2.5" fill="#dfe6d6"/><path d="M28 12 L33 2" stroke="#dfe6d6" stroke-width="3" stroke-linecap="round"/></svg>
-        <div><h3>Boba, and a cafe someday</h3><p>My order: honey winter melon lemonade at 25% sugar, with aiyu jelly and boba, from Sharetea. Runner-up: honey oolong milk tea. Long term I'd love to open a small cafe of my own.</p></div>
-      </div>
-      <div class="int">
-        <svg viewBox="0 0 52 52" aria-hidden="true"><path d="M20 12 L42 7 L42 34" fill="none" stroke="#6b8270" stroke-width="4"/><path d="M20 12 L20 39" stroke="#6b8270" stroke-width="4"/><ellipse cx="15" cy="40" rx="7" ry="5.5" fill="#4a5d51"/><ellipse cx="37" cy="35" rx="7" ry="5.5" fill="#4a5d51"/></svg>
-        <div><h3>On repeat</h3><p>BTS, Noah Kahan, Tame Impala, NIKI and Daniel Caesar.</p></div>
-      </div>
-      <div class="int">
-        <svg viewBox="0 0 52 52" aria-hidden="true"><path d="M8 10 L26 14 L26 46 L8 42Z" fill="#6b8270"/><path d="M44 10 L26 14 L26 46 L44 42Z" fill="#4a5d51"/><path d="M11 18 L22 20 M11 24 L22 26 M11 30 L22 32" stroke="#dfe6d6" stroke-width="2"/><path d="M26 14 L26 46" stroke="#dfe6d6" stroke-width="2"/></svg>
-        <div><h3>Reading</h3><p>Pierce Brown's Red Rising series, and the Acquired podcast for company histories.</p></div>
-      </div>
-      <div class="int">
-        <svg viewBox="0 0 52 52" aria-hidden="true"><rect x="8" y="12" width="22" height="30" rx="3" fill="#f1f4ec" stroke="#6b8270" stroke-width="2" transform="rotate(-12 19 27)"/><rect x="22" y="10" width="22" height="30" rx="3" fill="#ffffff" stroke="#6b8270" stroke-width="2" transform="rotate(10 33 25)"/><path d="M33 20 C30 16 26 20 33 28 C40 20 36 16 33 20Z" fill="#ff7a5c" transform="rotate(10 33 25)"/></svg>
-        <div><h3>Cards and magic</h3><p>Fish, Nertz and a few close-up tricks.</p></div>
-      </div>
-      <div class="int">
-        <svg viewBox="0 0 52 52" aria-hidden="true"><ellipse cx="26" cy="38" rx="20" ry="7" fill="#4a5d51"/><ellipse cx="26" cy="34" rx="20" ry="7" fill="#6b8270"/><ellipse cx="26" cy="34" rx="15" ry="4.5" fill="none" stroke="#dfe6d6" stroke-width="2" stroke-dasharray="3 3"/><circle cx="34" cy="14" r="7" fill="#ffd84a"/><path d="M29 10 Q34 14 31 20" stroke="#e0a800" stroke-width="1.6" fill="none"/></svg>
-        <div><h3>Spikeball and volleyball</h3><p>Pickup games whenever there's a net.</p></div>
-      </div>
-      <div class="int">
-        <svg viewBox="0 0 52 52" aria-hidden="true"><ellipse cx="26" cy="26" rx="20" ry="12" fill="#8a4b2a" transform="rotate(-30 26 26)"/><path d="M16 32 L36 20" stroke="#fff" stroke-width="2"/><path d="M22 25 l2 3 M26 23 l2 3 M30 21 l2 3" stroke="#fff" stroke-width="2"/></svg>
-        <div><h3>Fantasy football</h3><p>Competitive enough that I built a machine learning model for my waiver pickups.</p></div>
-      </div>
-      <div class="int">
-        <svg viewBox="0 0 52 52" aria-hidden="true"><path d="M6 30 L46 18 L40 26 L46 30 L28 30 L20 40 L16 40 L20 30Z" fill="#6b8270"/><path d="M6 30 L46 18" stroke="#dfe6d6" stroke-width="2"/><circle cx="40" cy="12" r="4" fill="#ffd84a"/></svg>
-        <div><h3>Travel</h3><p>Japan, Rome and Maine so far. Korea is next.</p></div>
-      </div>
-      <div class="int">
-        <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="20" cy="28" r="12" fill="#f3e2c2"/><circle cx="34" cy="24" r="11" fill="#ead3a8"/><circle cx="23" cy="25" r="3" fill="#fff" opacity=".6"/><circle cx="37" cy="21" r="2.6" fill="#fff" opacity=".6"/></svg>
-        <div><h3>A hot take</h3><p>Macadamia is the best nut. I will defend this in any interview.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="band contact" id="contact">
-  <div class="wrap">
-    <div>
-      <h2>Let's build something.</h2>
-      <p>I'm looking for Summer 2027 product management internships. If you're hiring, or just want to talk products, AI tools or boba, I'd love to hear from you.</p>
-    </div>
-    <div class="cl">
-      <button type="button" id="copy">Email <small id="mail">dylnwng@umich.edu</small></button>
-      <a href="https://www.linkedin.com/in/dylanwng" target="_blank" rel="noopener">LinkedIn <small>linkedin.com/in/dylanwng</small></a>
-      <a href="https://github.com/dylnwng" target="_blank" rel="noopener">GitHub <small>github.com/dylnwng</small></a>
-      <a href="https://www.instagram.com/jumpyndylan/" target="_blank" rel="noopener">Instagram <small>@jumpyndylan</small></a>
-    </div>
-  </div>
-</section>
-
-<button class="gbtn" id="gbtn" aria-haspopup="dialog"><svg class="ring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="#ffffff2a" stroke-width="4"/><circle id="gring" cx="18" cy="18" r="15" fill="none" stroke="#dfe6d6" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 95" transform="rotate(-90 18 18)"/></svg><span id="gcount">0 / 10 explored</span><kbd>G</kbd></button>
-<div class="guide" id="guide" role="dialog" aria-modal="true" aria-labelledby="gtitle">
-  <div class="gcard">
-    <header><div><h2 id="gtitle">Site guide</h2><p>Ten stops. Pick one to jump straight there, or press G anytime. Prefer to explore? <a href="walk.html">Walk the pixel Michigan campus ↗</a></p></div><button class="gx" id="gx" aria-label="Close guide">✕</button></header>
-    <div class="gmap" id="gmap">
-      <a class="stop dk w2" href="#top" data-s="top"><span class="n">1</span><span><b>The rope</b><br><small>Play the skip game in the hero</small></span></a>
-      <a class="stop w2" href="#about" data-s="about"><span class="n">2</span><span><b>About</b><br><small>Who I am, what I'm looking for, my toolkit</small></span></a>
-      <a class="stop" href="#how" data-s="how"><span class="n">3</span><span><b>How I work</b><br><small>4 principles</small></span></a>
-      <a class="stop h2" href="#work" data-s="work"><span class="n">4</span><span><b>Experience</b><br><small>Cincinnati Insurance, Tweel's Wheels, MEG, Ross</small></span></a>
-      <a class="stop w2" href="#projects" data-s="projects"><span class="n">5</span><span><b>Projects</b><br><small>12 builds, filter by AI, Data, Product, Tools, Leadership</small></span></a>
-      <a class="stop dk" href="#jumper" data-s="jumper"><span class="n">6</span><span><b>The jumper</b><br><small>2× world champion, story and reels</small></span></a>
-      <a class="stop" href="#lens" data-s="lens"><span class="n">7</span><span><b>Lens</b><br><small>Photos from the road</small></span></a>
-      <a class="stop" href="#life" data-s="life"><span class="n">8</span><span><b>Off the clock</b><br><small>Boba, music, games, travel</small></span></a>
-      <a class="stop" href="#figs" data-s="figs"><span class="n">9</span><span><b>By the numbers</b><br><small>The highlights strip</small></span></a>
-      <a class="stop dk" href="#contact" data-s="contact"><span class="n">10</span><span><b>Say hi</b><br><small>Email, LinkedIn, GitHub, Instagram</small></span></a>
-    </div>
-  </div>
-</div>
-
-<footer>
-  <div class="wrap"><span>© 2026 Dylan Wang · Ann Arbor, MI</span><span>Designed in green, built with AI tools, tested by skipping rope.</span></div>
 </footer>
 
 <script src="data.js"></script>
 <script>
 {
-/* ---------- projects ---------- */
-const P = window.SITE.P;
+const S = window.SITE;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const grid = document.getElementById('grid');
-grid.innerHTML = P.map((p,i) => `
-  <article class="card" data-f="${p.f.join(' ')}">
-    <div class="cov c${i%4}">${p.tag?`<span class="tag">${esc(p.tag)}</span>`:''}<div class="num">${esc(p.num)}</div><div class="unit">${esc(p.unit)}</div></div>
-    <div class="body">
-      <h3>${esc(p.t)}</h3><div class="meta">${esc(p.m)}</div>
-      <dl><dt>Problem</dt><dd>${esc(p.prob)}</dd><dt>What I did</dt><dd>${esc(p.did)}</dd><dt>Result</dt><dd>${esc(p.res)}</dd></dl>
-      <div class="stack">${p.s.map(x=>`<span>${esc(x)}</span>`).join('')}</div>
-      ${p.url?`<a class="go" href="${p.url}" target="_blank" rel="noopener">View on GitHub →</a>`:''}
-    </div>
-  </article>`).join('');
-const chips = document.getElementById('chips');
-chips.addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
-  const f = b.dataset.f;
-  chips.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
-  grid.querySelectorAll('.card').forEach(c => c.hidden = f !== 'all' && !c.dataset.f.split(' ').includes(f));
-});
+const link = (p, cls, inner) => p.url ? `<a class="${cls}" href="${p.url}" target="_blank" rel="noopener">${inner}</a>` : `<div class="${cls}">${inner}</div>`;
+
+/* ---------- work ---------- */
+const art = S.P.filter(p => S.art(p)), rest = S.P.filter(p => !S.art(p));
+document.getElementById('tiles').innerHTML = art.map(p => link(p, 'tile', `<div class="pic">${S.art(p)}</div><h3>${esc(p.t)}</h3><p>${esc(p.one)}</p>`)).join('');
+document.getElementById('also').innerHTML = rest.map(p => link(p, 'row', `<b>${esc(p.t)}</b><span>${esc(p.m)}</span>`)).join('');
+document.getElementById('jobs').innerHTML = S.JOBS.map(([a,b,c]) => `<div class="row"><b>${esc(a)}</b><span>${esc(b)}, ${esc(c.toLowerCase())}</span></div>`).join('');
+document.getElementById('reels').innerHTML = S.REELS.map(([id,c]) => `<figure><iframe src="https://www.instagram.com/reel/${id}/embed/" title="${esc(c)}" loading="lazy" allowfullscreen></iframe><figcaption>${esc(c)}</figcaption></figure>`).join('');
 
 /* ---------- gallery ---------- */
 const G = window.SITE.G;
@@ -633,11 +270,10 @@ document.getElementById('next').onclick=()=>step(1);
 gal.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}if(e.key==='ArrowRight'){e.preventDefault();step(1)}});
 
 /* ---------- email copy ---------- */
-const copy=document.getElementById('copy'), mail=document.getElementById('mail');
+const copy=document.getElementById('copy');
 copy.addEventListener('click', async()=>{
-  try{await navigator.clipboard.writeText('dylnwng@umich.edu');mail.textContent='Copied to clipboard';}
-  catch{mail.textContent='dylnwng@umich.edu';}
-  setTimeout(()=>mail.textContent='dylnwng@umich.edu',1800);
+  try{await navigator.clipboard.writeText('dylnwng@umich.edu');copy.textContent='Copied';setTimeout(()=>copy.textContent='dylnwng@umich.edu',1800);}
+  catch{location.href='mailto:dylnwng@umich.edu';}
 });
 
 /* ---------- jump rope game ---------- */
@@ -700,7 +336,7 @@ let running=false;
 const start=()=>{if(!running){running=true;last=0;requestAnimationFrame(tick);}};
 function setMode(m){
   mode=m; count=0; cnt.textContent=0; th=0; prevP=0; y=0; vy=0;
-  playBtn.textContent=m==='play'?'Back to demo':'Play: space or tap';
+  playBtn.textContent=m==='play'?'Stop':'Play';
   msg.textContent=m==='play'?'Jump just before the rope hits the floor.':'';
   start();
 }
@@ -712,25 +348,6 @@ addEventListener('keydown',e=>{
   e.preventDefault(); if(mode!=='play')setMode('play'); else jump();
 });
 draw(); start();
-}
-/* ---------- site guide ---------- */
-{
-const ids=['top','about','how','work','projects','jumper','lens','life','figs','contact'];
-const seen=new Set(JSON.parse(sessionStorage.getItem('dw-seen')||'[]'));
-const g=document.getElementById('guide'), btn=document.getElementById('gbtn'), cnt=document.getElementById('gcount'), ring=document.getElementById('gring');
-const paint=()=>{cnt.textContent=seen.size+' / 10 explored';ring.setAttribute('stroke-dasharray',(seen.size/10*94.2).toFixed(1)+' 95');
-  document.querySelectorAll('.stop').forEach(a=>a.classList.toggle('seen',seen.has(a.dataset.s)));};
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const id=e.target.id==='top'||e.target.classList.contains('hero')?'top':e.target.id;seen.add(id);sessionStorage.setItem('dw-seen',JSON.stringify([...seen]));paint();}})},{threshold:.35});
-ids.forEach(id=>{const el=id==='top'?(document.getElementById('top')||document.querySelector('.hero')):document.getElementById(id); if(el) io.observe(el);});
-let last=null;
-const open=()=>{last=document.activeElement;g.classList.add('on');document.getElementById('gx').focus();};
-const close=()=>{g.classList.remove('on');last&&last.focus&&last.focus();};
-btn.onclick=open; document.getElementById('gx').onclick=close;
-g.addEventListener('click',e=>{if(e.target===g)close(); if(e.target.closest('.stop'))close();});
-addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;
-  if((e.key==='g'||e.key==='G')&&!e.metaKey&&!e.ctrlKey){e.preventDefault();g.classList.contains('on')?close():open();}
-  else if(e.key==='Escape'&&g.classList.contains('on'))close();});
-paint();
 }
 </script>
 </body>
