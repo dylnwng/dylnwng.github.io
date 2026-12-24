@@ -135,6 +135,43 @@ mark{background:none;color:var(--hi);font-weight:600}
 .tl b{font-family:Archivo,sans-serif;font-stretch:115%;font-size:18px;color:var(--lime)}
 .tl p{font-size:15px;margin:4px 0 0}
 
+/* reels */
+.reels{grid-column:1/-1;margin-top:20px}
+.reels .rh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.reels h3{font-family:Archivo,sans-serif;font-stretch:118%;font-weight:800;font-size:clamp(24px,3vw,32px)}
+.reels .rh a{color:var(--lime);font-weight:600;text-decoration:none;font-size:15px}
+.rstrip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:#ffffff40 transparent}
+.reel{flex:none;width:min(326px,78vw);scroll-snap-align:start;margin:0}
+.reel .lab{display:flex;flex-direction:column;gap:2px;margin-bottom:10px;min-height:46px}
+.reel .lab b{font-size:15.5px}
+.reel .lab span{font-size:13.5px;color:#b9c8b2}
+.reel .fr{border-radius:16px;overflow:hidden;background:#ffffff0d;height:580px}
+.reel .ig{display:inline-block;margin-top:10px;color:#dfe6d6;font-size:14px;font-weight:600;text-decoration:none}
+.reel iframe{width:100%;height:100%;border:0;display:block;background:#fff}
+
+/* guide (kyseli-style park guide) */
+.gbtn{position:fixed;left:16px;bottom:16px;z-index:40;display:flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;border-radius:999px;border:0;background:#26332cee;color:#f1f4ec;font:600 14.5px Inter,sans-serif;cursor:pointer;box-shadow:0 6px 24px #0003;backdrop-filter:blur(6px)}
+.gbtn kbd{font:600 12px Inter,sans-serif;background:#ffffff1f;border-radius:6px;padding:2px 7px}
+.gbtn .ring{width:26px;height:26px}
+.guide{position:fixed;inset:0;z-index:60;background:#1a221ecc;display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(4px)}
+.guide.on{display:flex}
+.gcard{width:min(880px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--bg);color:var(--ink);border-radius:24px;padding:clamp(20px,3vw,32px);box-shadow:0 20px 60px #0005}
+.gcard header{display:flex;justify-content:space-between;align-items:start;gap:16px;margin-bottom:18px}
+.gcard h2{font-size:clamp(26px,3.4vw,36px)}
+.gcard header p{color:var(--soft);margin:4px 0 0;font-size:15px}
+.gx{width:44px;height:44px;border-radius:50%;border:0;background:var(--chip);color:var(--ink);font-size:20px;cursor:pointer;flex:none}
+.gmap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(92px,auto);gap:10px}
+.stop{position:relative;border-radius:16px;padding:14px;background:var(--chip);color:var(--ink);text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;gap:8px;border:2px solid transparent;transition:transform .15s}
+.stop:hover,.stop:focus-visible{transform:translateY(-2px);border-color:var(--moss)}
+.stop .n{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--forest);color:#f1f4ec;font:800 14px Archivo,sans-serif}
+.stop b{font-size:15.5px;line-height:1.2}
+.stop small{color:var(--soft);font-size:13px}
+.stop.seen .n{background:var(--moss)}
+.stop.seen::after{content:"✓ seen";position:absolute;top:14px;right:14px;font-size:12.5px;font-weight:600;color:var(--hi)}
+.stop.w2{grid-column:span 2}.stop.h2{grid-row:span 2}
+.stop.dk{background:var(--forest);color:#f1f4ec}.stop.dk small{color:#c9d3c2}.stop.dk .n{background:#f1f4ec;color:var(--forest)}.stop.dk.seen::after{color:#dfe6d6}
+@media(max-width:640px){.gmap{grid-template-columns:repeat(2,minmax(0,1fr))}.stop.w2{grid-column:span 2}.stop.h2{grid-row:auto}.reel .fr{height:540px}}
+
 /* gallery */
 .gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:30px;padding-bottom:10px;scrollbar-width:thin}
 .gal figure{flex:none;margin:0;scroll-snap-align:start;height:clamp(260px,42vw,460px)}
@@ -275,7 +312,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
   </div>
 </header>
 
-<section class="figs" aria-label="Highlights">
+<section class="figs" id="figs" aria-label="Highlights">
   <div class="wrap">
     <div class="fig"><b>98%</b><span>agreement with underwriters on ~500 locations for our AI agent</span></div>
     <div class="fig"><b>20+</b><span>customer discovery interviews for an adaptive bike</span></div>
@@ -395,6 +432,18 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
         <p style="font-size:14.5px;margin:10px 0 0">I led recruiting and program development and designed the club's website in Figma. It's now the largest jump rope community on campus.</p>
       </div>
     </div>
+
+    <div class="reels">
+      <div class="rh"><h3>Watch it, don't just read it</h3><a href="https://www.instagram.com/jumpyndylan/" target="_blank" rel="noopener">More on @jumpyndylan ↗</a></div>
+      <div class="rstrip" tabindex="0" aria-label="Jump rope videos, scroll sideways">
+        <figure class="reel"><figcaption class="lab"><b>World title routine</b><span>IJRU 2025, Japan · Double Dutch Single Freestyle, male · via @ijru_jumprope</span></figcaption><div class="fr"><iframe src="https://www.instagram.com/reel/DM2Qwt3Kv0i/embed/" title="Instagram reel: World title routine" loading="lazy" allowtransparency="true" scrolling="no"></iframe></div><a class="ig" href="https://www.instagram.com/reel/DM2Qwt3Kv0i/" target="_blank" rel="noopener">Open on Instagram ↗</a></figure>
+        <figure class="reel"><figcaption class="lab"><b>Nonstop Double Dutch</b><span>IJRU 2025 · Team USA · via @ijru_jumprope</span></figcaption><div class="fr"><iframe src="https://www.instagram.com/reel/DQ2IoVQE99b/embed/" title="Instagram reel: Nonstop Double Dutch" loading="lazy" allowtransparency="true" scrolling="no"></iframe></div><a class="ig" href="https://www.instagram.com/reel/DQ2IoVQE99b/" target="_blank" rel="noopener">Open on Instagram ↗</a></figure>
+        <figure class="reel"><figcaption class="lab"><b>World finals, from the floor</b><span>IJRU 2025 · Double Dutch Single Freestyle · via @amjrf</span></figcaption><div class="fr"><iframe src="https://www.instagram.com/reel/DVUACTzEpUI/embed/" title="Instagram reel: World finals, from the floor" loading="lazy" allowtransparency="true" scrolling="no"></iframe></div><a class="ig" href="https://www.instagram.com/reel/DVUACTzEpUI/" target="_blank" rel="noopener">Open on Instagram ↗</a></figure>
+        <figure class="reel"><figcaption class="lab"><b>Team Freestyle national title</b><span>AMJRF 2024 Grand Nationals · with Ryan, August and Kyle · via @amjrf</span></figcaption><div class="fr"><iframe src="https://www.instagram.com/reel/DATdzBTpxqH/embed/" title="Instagram reel: Team Freestyle national title" loading="lazy" allowtransparency="true" scrolling="no"></iframe></div><a class="ig" href="https://www.instagram.com/reel/DATdzBTpxqH/" target="_blank" rel="noopener">Open on Instagram ↗</a></figure>
+        <figure class="reel"><figcaption class="lab"><b>Wheel Freestyle national title</b><span>AMJRF 2024 Grand Nationals · with Ryan · via @amjrf</span></figcaption><div class="fr"><iframe src="https://www.instagram.com/reel/DAL2VAii_IJ/embed/" title="Instagram reel: Wheel Freestyle national title" loading="lazy" allowtransparency="true" scrolling="no"></iframe></div><a class="ig" href="https://www.instagram.com/reel/DAL2VAii_IJ/" target="_blank" rel="noopener">Open on Instagram ↗</a></figure>
+        <figure class="reel"><figcaption class="lab"><b>Jump Rome</b><span>Summer 2024 · the rope comes on every trip</span></figcaption><div class="fr"><iframe src="https://www.instagram.com/reel/C9GILofM0o6/embed/" title="Instagram reel: Jump Rome" loading="lazy" allowtransparency="true" scrolling="no"></iframe></div><a class="ig" href="https://www.instagram.com/reel/C9GILofM0o6/" target="_blank" rel="noopener">Open on Instagram ↗</a></figure>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -470,6 +519,24 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
     </div>
   </div>
 </section>
+
+<button class="gbtn" id="gbtn" aria-haspopup="dialog"><svg class="ring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="#ffffff2a" stroke-width="4"/><circle id="gring" cx="18" cy="18" r="15" fill="none" stroke="#dfe6d6" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 95" transform="rotate(-90 18 18)"/></svg><span id="gcount">0 / 9 explored</span><kbd>G</kbd></button>
+<div class="guide" id="guide" role="dialog" aria-modal="true" aria-labelledby="gtitle">
+  <div class="gcard">
+    <header><div><h2 id="gtitle">Site guide</h2><p>Nine stops. Pick one to jump straight there, or press G anytime.</p></div><button class="gx" id="gx" aria-label="Close guide">✕</button></header>
+    <div class="gmap" id="gmap">
+      <a class="stop dk w2" href="#top" data-s="top"><span class="n">1</span><span><b>The rope</b><br><small>Play the skip game in the hero</small></span></a>
+      <a class="stop" href="#how" data-s="how"><span class="n">2</span><span><b>How I work</b><br><small>4 principles</small></span></a>
+      <a class="stop h2" href="#work" data-s="work"><span class="n">3</span><span><b>Experience</b><br><small>Cincinnati Insurance, Tweel's Wheels, MEG, Ross</small></span></a>
+      <a class="stop w2" href="#projects" data-s="projects"><span class="n">4</span><span><b>Projects</b><br><small>12 builds, filter by AI, Data, Product, Tools, Leadership</small></span></a>
+      <a class="stop dk" href="#jumper" data-s="jumper"><span class="n">5</span><span><b>The jumper</b><br><small>2× world champion, story and reels</small></span></a>
+      <a class="stop" href="#lens" data-s="lens"><span class="n">6</span><span><b>Lens</b><br><small>Photos from the road</small></span></a>
+      <a class="stop" href="#life" data-s="life"><span class="n">7</span><span><b>Off the clock</b><br><small>Boba, music, Spikeball</small></span></a>
+      <a class="stop" href="#figs" data-s="figs"><span class="n">8</span><span><b>By the numbers</b><br><small>The highlights strip</small></span></a>
+      <a class="stop dk" href="#contact" data-s="contact"><span class="n">9</span><span><b>Say hi</b><br><small>Email, LinkedIn, GitHub</small></span></a>
+    </div>
+  </div>
+</div>
 
 <footer>
   <div class="wrap"><span>© 2026 Dylan Wang · Ann Arbor, MI</span><span>Designed in green, built with AI tools, tested by skipping rope.</span></div>
@@ -658,6 +725,25 @@ addEventListener('keydown',e=>{
   e.preventDefault(); if(mode!=='play')setMode('play'); else jump();
 });
 draw(); start();
+}
+/* ---------- site guide ---------- */
+{
+const ids=['top','how','work','projects','jumper','lens','life','figs','contact'];
+const seen=new Set(JSON.parse(sessionStorage.getItem('dw-seen')||'[]'));
+const g=document.getElementById('guide'), btn=document.getElementById('gbtn'), cnt=document.getElementById('gcount'), ring=document.getElementById('gring');
+const paint=()=>{cnt.textContent=seen.size+' / 9 explored';ring.setAttribute('stroke-dasharray',(seen.size/9*94.2).toFixed(1)+' 95');
+  document.querySelectorAll('.stop').forEach(a=>a.classList.toggle('seen',seen.has(a.dataset.s)));};
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const id=e.target.id==='top'||e.target.classList.contains('hero')?'top':e.target.id;seen.add(id);sessionStorage.setItem('dw-seen',JSON.stringify([...seen]));paint();}})},{threshold:.35});
+ids.forEach(id=>{const el=id==='top'?(document.getElementById('top')||document.querySelector('.hero')):document.getElementById(id); if(el) io.observe(el);});
+let last=null;
+const open=()=>{last=document.activeElement;g.classList.add('on');document.getElementById('gx').focus();};
+const close=()=>{g.classList.remove('on');last&&last.focus&&last.focus();};
+btn.onclick=open; document.getElementById('gx').onclick=close;
+g.addEventListener('click',e=>{if(e.target===g)close(); if(e.target.closest('.stop'))close();});
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;
+  if((e.key==='g'||e.key==='G')&&!e.metaKey&&!e.ctrlKey){e.preventDefault();g.classList.contains('on')?close():open();}
+  else if(e.key==='Escape'&&g.classList.contains('on'))close();});
+paint();
 }
 </script>
 </body>
