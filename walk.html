@@ -768,7 +768,8 @@ function content(e){
   case 'theater': h=`<div class="photos">${PH.map(([f,c])=>`<figure><img src="img/${f}.jpg" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>`;break;
   case 'boba': h=`<p class="lede">Honey winter melon lemonade, 25% sugar, aiyu jelly and boba.</p><p>Or a honey oolong milk tea.</p>`;break;
   case 'hill': h=`<p class="lede">BTS, Noah Kahan, Tame Impala, NIKI, Daniel Caesar.</p>`;break;
-  case 'burton': h=`<div class="links"><button type="button" id="copy">Email <small>dylnwng@umich.edu</small></button>
+  case 'burton': h=`<div class="links"><a href="Dylan-Wang-Resume.pdf" download>Resume <small>PDF</small></a>
+    <button type="button" id="copy">Email <small>dylnwng@umich.edu</small></button>
     <a href="https://www.linkedin.com/in/dylanwng" target="_blank" rel="noopener">LinkedIn <small>dylanwng</small></a>
     <a href="https://github.com/dylnwng" target="_blank" rel="noopener">GitHub <small>dylnwng</small></a>
     <a href="https://www.instagram.com/jumpyndylan/" target="_blank" rel="noopener">Instagram <small>@jumpyndylan</small></a></div>`;break;

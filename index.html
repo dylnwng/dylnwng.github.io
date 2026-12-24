@@ -47,6 +47,12 @@ nav .links a:hover{background:#ffffff18}
 .social{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:24px}
 .social a,.social button{background:none;border:0;padding:10px 0;color:inherit;font:600 16px Figtree,sans-serif;cursor:pointer;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
 .social a:hover,.social button:hover{text-decoration-thickness:3px}
+.social{align-items:center}
+.social a.resume{background:#dfe6d6;color:#26332c;text-decoration:none;padding:11px 20px;border-radius:999px}
+.social a.resume:hover{background:#f1f4ec}
+.social:has(#copy) a.resume{background:#3e5045;color:#f1f4ec}
+.social:has(#copy) a.resume:hover{background:#26332c}
+@media(max-width:480px){.social a.resume{flex:0 0 100%;text-align:center;padding:13px 20px;margin-bottom:4px}}
 .scene{position:relative;aspect-ratio:6/5.2;width:100%;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
 .scene svg{position:absolute;inset:0;width:100%;height:100%}
 .hud{position:absolute;left:4%;top:5%;display:flex;gap:10px;align-items:center;flex-wrap:wrap;right:4%}
@@ -133,6 +139,7 @@ footer :focus-visible{outline-color:#26332c}
       <p class="who">I build products, take photos, and jump rope.</p>
       <p class="now">Michigan Ross '28. Looking for a PM internship, Summer 2027.</p>
       <div class="social">
+        <a class="resume" href="Dylan-Wang-Resume.pdf" download>Download resume</a>
         <a href="mailto:dylnwng@umich.edu">Email</a>
         <a href="https://www.linkedin.com/in/dylanwng" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://github.com/dylnwng" target="_blank" rel="noopener">GitHub</a>
@@ -233,6 +240,7 @@ footer :focus-visible{outline-color:#26332c}
   <div class="wrap">
     <h2>Say hi.</h2>
     <div class="social">
+      <a class="resume" href="Dylan-Wang-Resume.pdf" download>Download resume</a>
       <button type="button" id="copy">dylnwng@umich.edu</button>
       <a href="https://www.linkedin.com/in/dylanwng" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://github.com/dylnwng" target="_blank" rel="noopener">GitHub</a>
