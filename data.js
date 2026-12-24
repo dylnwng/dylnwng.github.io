@@ -2,8 +2,8 @@
 (() => {
 const dots = (n, on, cols, r, gap, x0, y0) => Array.from({length:n}, (_, i) =>
   `<circle cx="${x0 + (i % cols) * gap}" cy="${y0 + Math.floor(i / cols) * gap}" r="${r}" fill="${i < on ? '#dfe6d6' : 'none'}" stroke="${i < on ? '#dfe6d6' : '#ff9a80'}" stroke-width="2.5"/>`).join('');
-const txt = (x, y, s, t, o = '') => `<text x="${x}" y="${y}" font-size="${s}" fill="#f1f4ec" font-family="Inter,system-ui,sans-serif" ${o}>${t}</text>`;
-const big = 'font-family="Archivo,sans-serif" font-weight="800"';
+const txt = (x, y, s, t, o = '') => `<text x="${x}" y="${y}" font-size="${s}" fill="#f1f4ec" font-family="Figtree,system-ui,sans-serif" ${o}>${t}</text>`;
+const big = 'font-family="Figtree,sans-serif" font-weight="800"';
 const svg = (bg, label, inner) => `<svg viewBox="0 0 640 400" role="img" aria-label="${label}"><rect width="640" height="400" fill="${bg}"/>${inner}</svg>`;
 const VIZ = {
   agent: svg('#3e5045', '98 of 100 dots filled: 98 percent match with underwriters',
@@ -14,7 +14,7 @@ const VIZ = {
   edge: svg('#4a5d51', 'Average miss per player: recent points 5.66, my model 5.17',
     txt(50, 84, 21, 'Average miss, in points') +
     `<rect x="50" y="118" width="540" height="80" rx="10" fill="#ffffff24"/>` + txt(72, 166, 21, 'Recent points') + `<text x="568" y="169" font-size="32" text-anchor="end" fill="#f1f4ec" ${big}>5.66</text>` +
-    `<rect x="50" y="218" width="493" height="80" rx="10" fill="#dfe6d6"/><text x="72" y="266" font-size="21" font-weight="600" fill="#26332c" font-family="Inter,system-ui,sans-serif">My model</text><text x="521" y="269" font-size="32" text-anchor="end" fill="#26332c" ${big}>5.17</text>`)
+    `<rect x="50" y="218" width="493" height="80" rx="10" fill="#dfe6d6"/><text x="72" y="266" font-size="21" font-weight="600" fill="#26332c" font-family="Figtree,system-ui,sans-serif">My model</text><text x="521" y="269" font-size="32" text-anchor="end" fill="#26332c" ${big}>5.17</text>`)
 };
 const gh = 'https://github.com/dylnwng/';
 window.SITE = {
