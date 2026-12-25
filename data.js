@@ -7,11 +7,20 @@ const ink = (...a) => txt(...a).replace('#f1f4ec', '#26332c');
 const big = 'font-family="Figtree,sans-serif" font-weight="800"';
 const svg = (bg, label, inner) => `<svg viewBox="0 0 640 400" role="img" aria-label="${label}"><rect width="640" height="400" fill="${bg}"/>${inner}</svg>`;
 const VIZ = {
-  agent: svg('#3e5045', '98 of 100 dots filled: 98 percent match with underwriters',
-    dots(100, 98, 10, 9, 29, 52, 70) + `<text x="354" y="215" font-size="104" fill="#dfe6d6" ${big}>98%</text>` + txt(358, 252, 21, 'match with underwriters')),
-  rag: svg('#4c6a78', 'Mine found 15 of 15 answers, keyword search found 13 of 15',
-    txt(50, 104, 21, 'Mine') + dots(15, 15, 15, 13, 38, 64, 142) + txt(590, 104, 21, '15 / 15', 'text-anchor="end" font-weight="600"') +
-    txt(50, 244, 21, 'Keyword search') + dots(15, 13, 15, 13, 38, 64, 282) + txt(590, 244, 21, '13 / 15', 'text-anchor="end" font-weight="600"')),
+  /* files scattered, then gathered into one view a person signs off. The class "on" plays it. Not the real tool. */
+  agent: svg('#3e5045', 'Drawing: scattered files gather into one view, which an underwriter signs off. 98 percent match with underwriters.',
+    `<g class="panel"><rect x="318" y="44" width="278" height="312" rx="12" fill="#eef2ea"/><rect x="340" y="66" width="112" height="12" rx="6" fill="#22302a"/><rect x="340" y="296" width="234" height="40" rx="8" fill="#e8c547"/><text x="457" y="322" text-anchor="middle" font-size="18" font-weight="700" fill="#22302a" font-family="Figtree,system-ui,sans-serif">Underwriter signs off</text></g>` +
+    [[-292,-38,-9],[-196,96,7],[-306,66,5],[-150,-34,11]].map(([x, y, r], i) => `<g class="file" style="--x:${x}px;--y:${y}px;--r:${r}deg;--i:${i}"><rect x="340" y="${94 + i * 49}" width="234" height="41" rx="7" fill="#fff" stroke="#cdd6c7" stroke-width="1.5"/><rect x="354" y="${106 + i * 49}" width="${[104,82,122,94][i]}" height="7" rx="3.5" fill="#6d7f73"/><rect x="354" y="${119 + i * 49}" width="${[64,98,56,76][i]}" height="6" rx="3" fill="#c3cfbc"/><path class="ok" d="M543 ${114 + i * 49}l6 7 11-13" fill="none" stroke="#3e5045" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>`).join('') +
+    `<g class="stat"><text x="46" y="216" font-size="112" letter-spacing="-5" fill="#dfe6d6" ${big}>98%</text>` + txt(52, 254, 21, 'match with underwriters') + '</g>'),
+  bike: svg('#a9533f', 'Three overlapping circles: clinical need, feasibility and market size. Where all three meet is built first.',
+    [[320,142],[258,246],[382,246]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="112" fill="#f1f4ec" fill-opacity=".14" stroke="#f1f4ec" stroke-width="2.5"/>`).join('') +
+    `<path d="M320 251.500A112 112 0 0 1 272.500 172.500 112 112 0 0 1 367.500 172.500 112 112 0 0 1 320 251.500Z" fill="#e8c547"/>` +
+    `<text x="320" y="206" text-anchor="middle" font-size="19" font-weight="800" fill="#22302a" font-family="Figtree,system-ui,sans-serif">First</text>` +
+    txt(320, 86, 20, 'Clinical need', 'text-anchor="middle" font-weight="600"') + txt(214, 292, 20, 'Feasibility', 'text-anchor="middle" font-weight="600"') + txt(421, 292, 20, 'Market size', 'text-anchor="middle" font-weight="600"')),
+  rag: svg('#4c6a78', 'Example: one question gets an answer with its source, the other gets: not enough information in my notes.',
+    [['When is the final?', 70, 46, 238], ['Who wins the Super Bowl?', 70, 218, 300]].map(([t, x, y, w]) => `<rect x="${590 - w}" y="${y}" width="${w}" height="50" rx="25" fill="#e8c547"/>` + ink(590 - w / 2, y + 32, 21, t, 'text-anchor="middle" font-weight="600"')).join('') +
+    txt(50, 78, 18, 'Example') + `<rect x="50" y="108" width="372" height="86" rx="14" fill="#eef2ea"/>` + ink(74, 143, 21, 'December 14, in the evening.', 'font-weight="600"') + `<rect x="74" y="156" width="190" height="24" rx="6" fill="#cfdbe0"/>` + ink(84, 173, 15, 'Source: exam-dates.md') +
+    `<rect x="50" y="280" width="372" height="62" rx="14" fill="none" stroke="#eef2ea" stroke-width="2.5"/>` + txt(74, 318, 20, 'Not enough information in my notes.', 'font-weight="600"')),
   edge: svg('#dcd3bb', 'Average miss per player: recent points 5.66, my model 5.17',
     ink(50, 84, 21, 'Average miss, in points') +
     `<rect x="50" y="118" width="540" height="80" rx="6" fill="#c3b896"/>` + ink(72, 166, 21, 'Recent scores') + ink(568, 169, 32, '5.66', 'text-anchor="end" font-weight="800"') +
@@ -19,15 +28,20 @@ const VIZ = {
 };
 const gh = 'https://github.com/dylnwng/';
 window.SITE = {
-  /* the first six get a picture on the main page, the rest are listed by name. tone is the colour behind the picture */
+  /* c is the short case study (problem, decision, result) that opens on the main page; big is its headline number.
+     Projects with only a picture show as side projects, the rest as a list. tone is the colour behind the picture */
   P: [
-    {t:'Underwriting agent', one:'An AI agent that checks locations against underwriting rules. I was the only PM on the team.', m:'Cincinnati Insurance', viz:'agent', tone:'#3e5045'},
+    {id:'agent', t:'Underwriting agent', one:'An AI agent that checks locations against underwriting rules, and the screen underwriters use to sign off.', m:'Cincinnati Insurance, summer 2026', role:'Only PM on a data engineering team', viz:'agent', tone:'#3e5045', big:['3','manual steps removed'],
+      c:['Underwriters checked every location by hand, using files kept in different places.', 'The agent does the checking, and a person still signs off. After 8+ interviews and weekly user tests, I put every file in one view.', 'It matched underwriters 98% of the time on about 500 real locations, and I presented it to leadership, including the CEO.']},
+    {id:'search', t:'Second Brain search', one:'Ask my notes a question. It answers with sources, or tells you it doesn\'t know.', m:'Side project, fall 2026', role:'Design and build', viz:'rag', url:gh+'second-brain-rag', tone:'#4c6a78', big:['15/15','test questions, against 13 for keyword search'],
+      c:['Ask most AI tools about your own notes and they guess when the answer isn\'t there.', 'No source, no answer. The code checks every citation, so the rule never depends on the AI behaving.', 'It got 15 of 15 test questions. Keyword search got 13.']},
+    {id:'edge', t:'Fantasy Edge', one:'Finds fantasy football players before their points go up.', m:'Side project, summer 2026', role:'Design and build', viz:'edge', url:gh+'fantasy-edge-engine', tone:'#dcd3bb', big:['8.7%','less error than recent scores'],
+      c:['Fantasy apps rank players by points they already scored. By then, everyone in your league has noticed.', 'Follow how much a player is used, because that changes first. Then test it on a season the model had never seen.', '8.7% less error than going off recent scores, after I caught a bug that was quietly dropping data.']},
+    {id:'bike', t:'Adaptive bike', one:'Deciding what an adaptive mobility bike needs first.', m:"Tweel's Wheels, 2026 to now", role:'Product management associate', viz:'bike', tone:'#a9533f', big:['20+','customer interviews'],
+      c:['An adaptive bike could have endless features. The team needed to know which ones to build first.', 'I ranked the backlog on three things: clinical need, feasibility and market size.', 'A roadmap built from 20+ customer interviews and a Paralympic testing partnership, with the sales pipeline up 35%.']},
     {t:'Lumen', one:'Turns song lyrics into worship slides, with no subscription.', m:'Side project', img:'lumen', alt:'Lumen showing Amazing Grace split into slides', url:gh+'lumen-worship-slides', tone:'#8fb0bf'},
-    {t:'Job Tracker', one:'A board that saves every job I apply to and shows where each one stands.', m:'Side project', img:'tracker', alt:'Job Tracker board with sample applications', url:gh+'job-application-tracker', tone:'#e8c547'},
-    {t:'Fantasy Edge', one:'Predicts fantasy football points, with 8.7% less error than going off recent scores.', m:'Side project', viz:'edge', url:gh+'fantasy-edge-engine', tone:'#dcd3bb'},
-    {t:'Brik', one:'Blocks your apps until you get up and walk to the tag.', m:'Side project', img:'brik', alt:'Brik with the wall up and five apps blocked', url:gh+'brik', tone:'#a9533f'},
-    {t:'Second Brain search', one:'Ask my notes a question. It answers with sources, or tells you it doesn\'t know.', m:'Side project', viz:'rag', url:gh+'second-brain-rag', tone:'#4c6a78'},
-    {t:'Adaptive bike', one:'A product roadmap built from 20+ customer interviews.', m:"Tweel's Wheels"},
+    {t:'Job Tracker', one:'Saves every job I apply to and flags the ones that have gone quiet.', m:'Side project', img:'tracker', alt:'Job Tracker board with sample applications', url:gh+'job-application-tracker', tone:'#e8c547'},
+    {t:'Brik', one:'Blocks your apps until you get up and walk to the tag.', m:'Side project', img:'brik', alt:'Brik with the wall up and five apps blocked', url:gh+'brik', live:'https://dylnwng.github.io/brik/', tone:'#a9533f'},
     {t:'Checkout redesign', one:'A smoother checkout that helped a Detroit startup grow sales 67%.', m:'MEG Consulting'},
     {t:'McKinsey case competition', one:'Ran a national case competition for 200+ people.', m:'MEG Consulting'},
     {t:'Textile mill finder', one:'Found and ranked 28 mills.', m:'MEG Consulting'},

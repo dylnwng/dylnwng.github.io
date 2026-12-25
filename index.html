@@ -3,9 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dylan Wang portfolio</title>
+<title>Dylan Wang, product portfolio</title>
 <meta name="claude:search" content="Personal portfolio for a product management candidate. Opens on a labelled pixel campus map, then experience, projects, a playable jump rope game and photos.">
-<meta name="description" content="Dylan Wang. I build products, take photos, and jump rope.">
+<meta name="description" content="Dylan Wang builds products, takes photos and jumps rope. Business and computer science at Michigan Ross.">
+<meta property="og:title" content="Dylan Wang"><meta property="og:description" content="I build products, take photos, and jump rope.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://dylnwng.github.io/"><meta property="og:image" content="https://dylnwng.github.io/img/share.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#3e5045">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233e5045'/%3E%3Cpath d='M4 13C6 33 26 33 28 13' fill='none' stroke='%23e8c547' stroke-width='3.500' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='12' r='5' fill='%23dfe6d6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&display=swap" rel="stylesheet">
@@ -30,10 +34,13 @@ h3{font-size:22px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
 .wrap{max-width:1280px;margin:0 auto;padding-inline:var(--pad)}
 .block{padding-block:clamp(72px,9vw,136px)}
 
-nav{position:sticky;top:0;z-index:20;background:var(--bg);display:flex;align-items:center;gap:8px;padding:0 max(var(--pad),calc((100vw - 1280px)/2 + var(--pad)));height:64px}
+nav{position:sticky;top:0;z-index:20;background:var(--forest);color:#f1f4ec;display:flex;align-items:center;gap:6px;padding:0 max(var(--pad),calc((100vw - 1280px)/2 + var(--pad)));height:64px}
 nav .mark{font-weight:800;font-size:19px;letter-spacing:-.02em;text-decoration:none;margin-right:auto;min-height:44px;display:flex;align-items:center;white-space:nowrap}
-nav a:not(.mark){text-decoration:none;font-weight:600;font-size:15.5px;padding:11px 12px;border-radius:8px}
-nav a:not(.mark):hover{background:var(--line)}
+nav a:not(.mark){white-space:nowrap;text-decoration:none;font-weight:600;font-size:15.5px;padding:11px 12px;border-radius:8px}
+nav a:not(.mark):hover{background:#ffffff1c}
+nav :focus-visible,.hero :focus-visible{outline-color:var(--maize)}
+.skip{position:absolute;left:12px;top:-80px;z-index:30;background:var(--maize);color:var(--pine);font-weight:700;padding:13px 18px;border-radius:8px}
+.skip:focus{top:10px}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:10px;font-weight:700;font-size:16.5px;text-decoration:none;border:0;background:var(--maize);color:var(--pine)}
 .btn:hover{background:#f2d566}
@@ -43,54 +50,75 @@ nav a:not(.mark):hover{background:var(--line)}
 .links a,.links button{background:none;border:0;color:inherit;font:600 16.5px Figtree,sans-serif;padding:10px 0;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
 .links a:hover,.links button:hover{text-decoration-color:currentColor}
 
-/* opening: words on the left, the campus running off the right edge */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(24px,4vw,64px);padding-left:max(var(--pad),calc((100vw - 1280px)/2 + var(--pad)))}
-.hero h1{font-size:clamp(50px,6.6vw,104px);line-height:.94}
-.hero .who{font-size:clamp(20px,1.9vw,26px);line-height:1.35;margin-top:24px;max-width:24ch}
-.hero .now{color:var(--soft);margin-top:14px;max-width:36ch}
-.acts{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 12px}
-.map{position:relative;aspect-ratio:84/80;width:min(54vw,calc((100svh - 64px)*1.05),1000px);min-width:0;background:#86a173}
+/* opening: the name jumps rope, then the rope lies down under it */
+.hero{background:var(--forest);color:#f1f4ec;overflow-x:clip}
+.stage{position:relative;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;--fs:min(17.3vw,31svh,220px);padding-top:calc(var(--fs)*.42);padding-bottom:calc(var(--fs)*.22)}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.stage h1{position:relative;font-size:var(--fs);letter-spacing:-.04em;line-height:1;white-space:nowrap;color:var(--sage);margin-left:-.062em}
+.stage h1 i{font-style:normal;display:inline-block;transform-origin:50% 80%;will-change:transform}
+.stage.fell h1 i{transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.score{position:absolute;right:max(var(--pad),calc((100vw - 1280px)/2 + var(--pad)));top:10px;display:flex;align-items:center;gap:16px}
+.score p{font-weight:600;color:#c3cfbc;font-variant-numeric:tabular-nums}
+.score button{min-height:44px;padding:0 17px;border-radius:10px;border:2px solid #dfe6d680;background:var(--forest);color:inherit;font-weight:700;font-size:15.5px}
+.score button:hover{border-color:var(--maize);color:var(--maize)}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(28px,5vw,80px);padding-block:clamp(20px,2.6vw,36px) clamp(56px,7vw,104px);align-items:start}
+.intro .who{font-size:clamp(25px,2.9vw,40px);line-height:1.16;font-weight:700;letter-spacing:-.025em;max-width:17ch;text-wrap:balance}
+.intro .now{color:#c3cfbc;font-size:clamp(17px,1.4vw,19px);margin-top:18px;max-width:40ch}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 12px}
+.map{position:relative;aspect-ratio:84/80;background:#86a173;border-radius:6px;overflow:hidden}
 .map img{width:100%;height:100%}
-.map a{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;min-height:40px;padding:0 15px;border-radius:9px;background:var(--pine);color:#f4f6f0;border:2px solid #f4f6f0;font-weight:700;font-size:16.5px;text-decoration:none;white-space:nowrap;box-shadow:0 4px 0 #0004;transition:background .15s,color .15s}
+.map a{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;min-height:40px;padding:0 15px;border-radius:9px;background:var(--pine);color:#f4f6f0;border:2px solid #f4f6f0;font-weight:700;font-size:16px;text-decoration:none;white-space:nowrap;box-shadow:0 4px 0 #0004;transition:background .15s,color .15s}
 .map a:hover,.map a:focus-visible{background:var(--maize);color:var(--pine);border-color:var(--pine)}
 
+/* projects: four case studies, three side projects, then a list */
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(44px,5vw,72px) clamp(20px,2.4vw,32px);margin-top:clamp(32px,4vw,52px)}
+.case{position:relative;display:flex;flex-direction:column}
+.case:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:center}
+.case:last-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:clamp(20px,3vw,44px);align-items:center}
+.case:last-child .pic{order:2}
+.pic{border-radius:6px;overflow:hidden;background:var(--tone)}
+.pic svg{width:100%;height:auto}
+.case .txt{padding-top:20px}.case:first-child .txt,.case:last-child .txt{padding-top:0}
+.case h3{font-size:clamp(24px,2.2vw,30px);letter-spacing:-.025em;font-weight:800}
+.case:first-child h3,.case:last-child h3{font-size:clamp(28px,3.2vw,44px);line-height:1.04}
+.case h3 a{text-decoration:none}
+.case h3 a::after{content:"";position:absolute;inset:0;border-radius:6px}
+.case h3 a:focus-visible{outline:0}.case h3 a:focus-visible::after{outline:3px solid var(--link);outline-offset:6px}
+.case p{color:var(--soft);margin-top:8px;max-width:44ch}
+.case:first-child p,.case:last-child p{font-size:18px;margin-top:14px}
+.go{display:inline-block;margin-top:14px;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:var(--line)}
+.case:hover .go,.side a:hover h3,.list a:hover b{text-decoration-color:currentColor}
+/* the files in the first picture start scattered and gather once */
+.file{transform:translate(var(--x),var(--y)) rotate(var(--r));transform-box:fill-box;transform-origin:center;transition:transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*90ms)}
+.panel{opacity:.28;transition:opacity .6s .3s}.stat,.ok{opacity:0;transition:opacity .45s .95s}
+.on .file{transform:none}.on .panel,.on .stat,.on .ok{opacity:1}
+.sub{font-size:clamp(24px,2.4vw,32px);letter-spacing:-.025em;margin-top:clamp(72px,8vw,120px)}
+.side{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(18px,2vw,28px);margin-top:28px}
+.side a{text-decoration:none}
+.shot{border-radius:6px;overflow:hidden;background:var(--tone);aspect-ratio:4/3;padding:9% 0 0 9%}
+.shot img{height:100%;width:auto;max-width:none;border-radius:7px 0 0 0;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.side a:hover .shot img{transform:translate(-8px,-8px)}
+.side h3,.list b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:var(--line)}
+.side h3{margin-top:16px}.side p{color:var(--soft);margin-top:5px;max-width:38ch}
+.list{margin-top:clamp(40px,5vw,64px);border-top:2px solid var(--line)}
+.list li{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:4px 24px;padding:16px 0;border-bottom:2px solid var(--line)}
+.list a{text-decoration:none}.list li>b{text-decoration:none}
+.list span{color:var(--soft)}
+
 /* experience */
-.exp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:28px clamp(24px,5vw,80px);align-items:start}
+#experience{padding-top:0}
+.exp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px 24px;align-items:start}
 .exp li{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 24px;padding:22px 0;border-top:2px solid var(--line)}
 .exp li:first-child{border-top:0;padding-top:4px}
 .exp .role{font-weight:500}.exp .when{color:var(--soft);white-space:nowrap}
 .exp .did{grid-column:1/-1;color:var(--soft)}
 
-/* projects */
-#work{padding-top:0}
-.tiles{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(40px,5vw,68px) clamp(18px,2vw,28px);margin-top:44px}
-.tile{display:block;text-decoration:none;grid-column:span 5}
-.tile:nth-child(4n+1),.tile:nth-child(4n){grid-column:span 7}
-.pic{height:clamp(300px,31vw,430px);border-radius:6px;overflow:hidden;background:var(--tone);display:flex;align-items:center;justify-content:center}
-.pic svg{width:100%;height:100%}
-.pic.shot{align-items:flex-start;justify-content:flex-start;padding:clamp(24px,3vw,44px) 0 0 clamp(24px,3vw,44px)}
-.pic.shot img{flex:none;height:112%;width:auto;max-width:none;border-radius:8px 0 0 0;box-shadow:0 10px 40px #0003;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
-a.tile:hover .shot img{transform:translate(-10px,-10px)}
-.tile h3{margin-top:18px}
-a.more{text-decoration:none}
-a.tile h3,a.more h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:var(--line)}
-a.tile:hover h3,a.more:hover h3{text-decoration-color:currentColor}
-.tile p{color:var(--soft);margin-top:6px;max-width:46ch}
-.also{margin-top:clamp(56px,6vw,88px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px clamp(24px,4vw,56px)}
-.also h3{font-size:18px}.also p{color:var(--soft);margin-top:3px}
-
 /* jump rope */
 .jump{background:var(--forest);color:#f1f4ec}
 .jump :focus-visible{outline-color:var(--maize)}
-.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,80px);align-items:center}
-.play p{font-size:clamp(19px,1.8vw,23px);line-height:1.4;color:var(--sage);margin-top:20px;max-width:28ch}
-.play .btn{margin-top:28px}
-.scene{position:relative;aspect-ratio:6/4.6;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;border-radius:6px;overflow:hidden}
-.scene svg{position:absolute;inset:0;width:100%;height:100%}
-.ct{position:absolute;left:18px;top:14px;color:var(--pine);line-height:1.1;font-size:15px;font-weight:600}
-.ct b{display:block;font-size:52px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.msg{position:absolute;inset:auto 12px 14px;text-align:center;font-weight:700;color:var(--pine);pointer-events:none}
-.vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 20px;margin-top:clamp(56px,6vw,88px)}
+.jump h2{max-width:12ch}
+.jump .lead{font-size:clamp(19px,1.8vw,23px);line-height:1.4;color:var(--sage);margin-top:18px;max-width:34ch}
+.vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 20px;margin-top:clamp(32px,4vw,52px)}
 .vids figure:first-child{grid-area:span 2/span 2}
 .vids figure:first-child b{font-size:22px}
 .vids figure{margin:0}
@@ -115,122 +143,124 @@ a.tile:hover h3,a.more:hover h3{text-decoration-color:currentColor}
 .shots img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .shots button:hover img{transform:scale(1.03)}
 .shots button:focus-visible{outline-offset:-6px;outline-color:var(--maize)}
-dialog{border:0;padding:0;background:none;color:#f1f4ec;max-width:none;max-height:none;width:100%;height:100%}
-dialog::backdrop{background:#141a17f2}
-dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;gap:14px;padding:24px 20px}
-dialog img{max-width:100%;max-height:100%;min-height:0;object-fit:contain;align-self:center}
+dialog{border:0;padding:0;max-width:none;max-height:none}
+#box{background:none;color:#f1f4ec;width:100%;height:100%}
+#box::backdrop{background:#141a17f2}
+#box[open]{display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;gap:14px;padding:24px 20px}
+#box img{max-width:100%;max-height:100%;min-height:0;object-fit:contain;align-self:center}
 .bar{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
 .bar span{min-width:9em;text-align:center;font-weight:600}
 .bar button{min-height:46px;padding:0 18px;border:0;border-radius:10px;background:#33433a;color:#f1f4ec;font-weight:700;font-size:15.5px}
 .bar button:hover{background:var(--forest)}
-dialog :focus-visible{outline-color:var(--maize)}
+#box :focus-visible{outline-color:var(--maize)}
+
+/* one project, opened */
+#sheet{background:var(--bg);color:var(--ink);width:min(1080px,100vw - 32px);max-height:calc(100dvh - 32px);margin:auto;border-radius:12px;overflow:auto;overscroll-behavior:contain}
+#sheet::backdrop{background:#141a17b8}
+#sheet[open]{animation:up .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(24px);opacity:0}}
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);background:var(--tone)}
+.top .pic{border-radius:0;align-self:center}
+.top>div:last-child{background:var(--bg);padding:clamp(24px,3.4vw,44px);display:flex;flex-direction:column;justify-content:center}
+.top h2{font-size:clamp(32px,3.8vw,50px)}
+.top h2:focus{outline:0}
+.top p{color:var(--soft);margin-top:10px;line-height:1.4}
+.num{display:block;margin-top:24px;line-height:1.3}
+.num b{display:block;font-size:clamp(44px,5vw,66px);font-weight:800;letter-spacing:-.045em;line-height:1}
+.beats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(22px,3vw,40px);padding:clamp(28px,3.6vw,48px) clamp(24px,3.4vw,44px)}
+.beats h3{font-size:18px;margin-bottom:8px}
+.beats p{font-size:17.5px;line-height:1.5}
+.foot{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:10px;padding:14px clamp(24px,3.4vw,44px);background:var(--bg);border-top:2px solid var(--line)}
+.foot .btn{min-height:46px;padding:0 18px;font-size:15.5px}
+.foot [data-close]{margin-left:auto}
 
 footer{background:var(--pine);color:#f1f4ec}
 footer :focus-visible{outline-color:var(--maize)}
-footer h2{font-size:clamp(56px,10vw,144px);line-height:.9}
+footer{position:relative;overflow-x:clip}
+footer h2{position:relative;font-size:clamp(64px,13vw,190px);line-height:1;letter-spacing:-.045em;width:max-content}
+footer h2 svg{position:absolute;z-index:-1;left:-50vw;top:0;width:200vw;max-width:none;height:100%;overflow:visible}
+footer .wrap{position:relative;z-index:0}
 footer .lately{color:#b4c2b0;max-width:52ch;margin-top:26px}
 
 @media(max-width:900px){
-  .hero{grid-template-columns:minmax(0,1fr);padding:20px 0 0;gap:28px}
-  .hero>div:first-child{padding-inline:var(--pad)}
-  .hero .who{margin-top:16px}.acts{margin:22px 0 6px}
-  .map{width:100%}
-  .hero .btn{padding:0 17px;font-size:16px}
+  .intro{grid-template-columns:minmax(0,1fr);padding-bottom:0}
+  .intro .acts{margin-top:22px}
+  .map{margin-inline:calc(var(--pad)*-1);border-radius:0}
   .map a{font-size:14.5px;min-height:38px;padding:0 11px}
-  .exp,.play{grid-template-columns:minmax(0,1fr)}
+  .case:first-child,.case:last-child,.top,.exp{grid-template-columns:minmax(0,1fr)}
+  .case:first-child,.case:last-child{gap:20px}.case:last-child .pic{order:0}
   .vids{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}
   .vids figure:first-child,.vids figure:nth-child(2){grid-area:auto/span 2}
 }
 @media(max-width:640px){
   nav{padding-inline:var(--pad) 8px;gap:0}
   nav a:not(.mark){padding:12px 9px;font-size:15px}
-  nav .opt{display:none}
-  .tile,.tile:nth-child(n){grid-column:1/-1}
-  .pic{height:auto;aspect-ratio:16/11}
-  .pic.shot img{height:108%}
+  .opt{display:none}
+  .btn{padding:0 17px;font-size:16px}
+  .stage{--fs:17vw;padding-top:calc(var(--fs)*.55 + 54px)}
+  .score{left:var(--pad);right:var(--pad);justify-content:space-between;flex-direction:row-reverse}
+  .cases,.side,.beats{grid-template-columns:minmax(0,1fr)}
+  .list li{grid-template-columns:minmax(0,1fr)}
   .exp li{grid-template-columns:minmax(0,1fr)}
   .exp .when{order:3}.exp .did{order:4}
+  #sheet{width:100vw;max-width:100vw;max-height:94dvh;margin:auto 0 0;border-radius:14px 14px 0 0}
+  .foot{padding-block:10px}.foot .btn{padding:0 14px}
   .shots div{display:contents}
   .shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:6px}
   .shots button{flex:none;height:330px;width:auto;scroll-snap-align:center}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(max-width:350px){nav a:not(.mark){padding:12px 6px;font-size:14px}nav a[href='#photos']{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-
-<nav>
+<a class="skip" href="#work">Skip to projects</a>
+<nav aria-label="Sections">
   <a class="mark" href="#top">Dylan Wang</a>
-  <a class="opt" href="#experience">Experience</a><a href="#work">Projects</a><a href="#jump">Jump rope</a><a href="#photos">Photos</a><a class="opt" href="#contact">Contact</a>
+  <a href="#work">Projects</a><a class="opt" href="#experience">Experience</a><a href="#jump">Jump rope</a><a href="#photos">Photos</a><a class="opt" href="#contact">Contact</a>
 </nav>
 
 <header class="hero" id="top">
-  <div>
-    <h1>Hi, I'm Dylan.</h1>
-    <p class="who">I build products, take photos, and jump rope.</p>
-    <p class="now">Junior at Michigan Ross, looking for a PM internship in Summer 2027.</p>
-    <div class="acts"><a class="btn" href="Dylan-Wang-Resume.pdf" download>Download resume</a><a class="btn alt" href="walk.html">Walk my campus</a></div>
-    <div class="links">
-      <a href="mailto:dylnwng@umich.edu">Email</a>
-      <a href="https://www.linkedin.com/in/dylanwng" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/dylnwng" target="_blank" rel="noopener">GitHub</a>
-    </div>
+  <div class="stage" id="stage">
+    <svg aria-hidden="true"><path id="ropeB" fill="none" stroke="#e8c547" stroke-linecap="round"/></svg>
+    <div class="wrap"><h1 id="name" aria-label="Dylan Wang">Dylan Wang</h1></div>
+    <svg aria-hidden="true"><path id="ropeF" fill="none" stroke="#e8c547" stroke-linecap="round"/></svg>
+    <div class="score"><p id="msg" role="status"></p><button type="button" id="play">Make my name jump</button></div>
   </div>
-  <div class="map" id="map"><img src="img/map.png" alt="Pixel drawing of the Michigan campus. Its labels link to each part of this page." width="1344" height="1280"></div>
+  <div class="wrap intro">
+    <div>
+      <p class="who">I build products, take photos, and jump rope.</p>
+      <p class="now">Business and computer science at Michigan Ross. Last summer I was the only PM on a data engineering team at Cincinnati Insurance.</p>
+      <div class="acts"><a class="btn" href="Dylan-Wang-Resume.pdf" download>Download resume</a><a class="btn alt" href="walk.html">Walk my campus</a></div>
+      <div class="links">
+        <a href="mailto:dylnwng@umich.edu">Email</a>
+        <a href="https://www.linkedin.com/in/dylanwng" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/dylnwng" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="map" id="map"><img src="img/map.png" alt="Pixel drawing of the Michigan campus. Its labels link to each part of this page." width="1344" height="1280"></div>
+  </div>
 </header>
 
 <main>
+<section class="block" id="work">
+  <div class="wrap">
+    <h2>Things I've made</h2>
+    <div class="cases" id="cases"></div>
+    <h2 class="sub">Smaller projects</h2>
+    <div class="side" id="side"></div>
+    <ul class="list" id="list"></ul>
+  </div>
+</section>
+
 <section class="block" id="experience">
   <div class="wrap exp"><h2>Where I've worked</h2><ul id="jobs"></ul></div>
 </section>
 
-<section class="block" id="work">
-  <div class="wrap">
-    <h2>Things I've made</h2>
-    <div class="tiles" id="tiles"></div>
-    <div class="also" id="also"></div>
-  </div>
-</section>
-
 <section class="block jump" id="jump">
   <div class="wrap">
-    <div class="play">
-      <div><h2>I also jump rope</h2><p>Two world titles and fourteen national ones. Your turn: press space or tap to jump.</p><button class="btn" id="play" type="button">Play</button></div>
-      <div class="scene" id="scene" role="application" aria-label="Jump rope mini game. Press space or tap to jump.">
-      <svg viewBox="0 116 600 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <rect y="100" width="600" height="500" fill="#8fb0bf"/><rect y="404" width="600" height="200" fill="#86a173"/><rect y="404" width="600" height="8" fill="#769163"/>
-        <ellipse id="shadow" cx="300" cy="432" rx="58" ry="9" fill="#22302a" opacity=".45"/>
-        <path id="ropeB" fill="none" stroke="#c9a52f" stroke-width="5" stroke-linecap="round"/>
-        <g id="kid">
-          <!-- legs -->
-          <path id="legL" fill="none" stroke="#26332c" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
-          <path id="legR" fill="none" stroke="#2c3a32" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
-          <!-- shoes -->
-          <path id="shoeL" fill="#a9533f"/>
-          <path id="shoeR" fill="#a9533f"/>
-          <!-- torso -->
-          <path d="M276 270 C276 252 324 252 324 270 L330 348 C330 356 270 356 270 348Z" fill="#f1f4ec"/>
-          <path d="M300 255 C318 255 324 262 324 270 L330 348 C330 352 318 354 304 355Z" fill="#d4dacb"/>
-          <!-- arms -->
-          <path id="armL" fill="none" stroke="#f1f4ec" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-          <path id="armR" fill="none" stroke="#d4dacb" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-          <!-- head -->
-          <rect x="292" y="232" width="16" height="22" rx="6" fill="#d7ae8a"/>
-          <circle cx="300" cy="214" r="27" fill="#e7c3a1"/>
-          <path d="M269 222 L266 208 L271 209 L268 196 L276 198 L278 185 L287 189 L295 179 L303 187 L314 181 L317 190 L328 189 L326 199 L335 204 L329 210 L333 222 L326 219 L323 208 L317 213 L311 204 L304 212 L297 204 L290 213 L284 206 L277 214 L274 224Z" fill="#17191b"/>
-          <path d="M300 241 C315 241 327 230 327 214 C327 228 316 236 300 238Z" fill="#d7ae8a"/>
-          <circle cx="291" cy="217" r="2.4" fill="#26332c"/><circle cx="309" cy="217" r="2.4" fill="#26332c"/>
-          <path d="M293 227 Q300 232 307 227" fill="none" stroke="#26332c" stroke-width="2" stroke-linecap="round"/>
-          <!-- handles -->
-          <rect id="hL" width="10" height="26" rx="5" fill="#26332c"/>
-          <rect id="hR" width="10" height="26" rx="5" fill="#26332c"/>
-        </g>
-        <path id="ropeF" fill="none" stroke="#e8c547" stroke-width="6" stroke-linecap="round"/>
-      </svg>
-      <div class="ct"><b id="count">0</b>best <span id="best">0</span></div>
-      <div class="msg" id="msg"></div>
-      </div>
-    </div>
+    <h2>I also jump rope</h2>
+    <p class="lead">Two world titles and fourteen national ones.</p>
     <div class="vids" id="vids"></div>
     <div class="links"><a href="https://www.instagram.com/jumpyndylan/" target="_blank" rel="noopener">More on @jumpyndylan</a></div>
   </div>
@@ -244,7 +274,7 @@ footer .lately{color:#b4c2b0;max-width:52ch;margin-top:26px}
 
 <footer class="block" id="contact">
   <div class="wrap">
-    <h2>Say hi.</h2>
+    <h2>Say hi.<svg viewBox="0 0 2000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 97C300 90 460 90 700 95S1200 101 1500 94 1850 92 2000 96" fill="none" stroke="#e8c547" stroke-width="7" vector-effect="non-scaling-stroke"/></svg></h2>
     <div class="acts"><a class="btn" href="Dylan-Wang-Resume.pdf" download>Download resume</a></div>
     <div class="links">
       <button type="button" id="copy">dylnwng@umich.edu</button>
@@ -258,21 +288,49 @@ footer .lately{color:#b4c2b0;max-width:52ch;margin-top:26px}
 
 <dialog id="box" aria-label="Photo"><img alt=""><div class="bar"><button type="button" id="prev">Previous</button><span></span><button type="button" id="next">Next</button><button type="button" id="shut">Close</button></div></dialog>
 
+<dialog id="sheet" aria-labelledby="sheetT"></dialog>
+
 <!-- change ?v= whenever data.js changes, or browsers mix the new page with their old copy and it breaks -->
-<script src="data.js?v=5341dce2"></script>
+<script src="data.js?v=20381792"></script>
 <script>
 {
 const S = window.SITE;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const link = (p, cls, inner) => p.url ? `<a class="${cls}" href="${p.url}" target="_blank" rel="noopener">${inner}</a>` : `<div class="${cls}">${inner}</div>`;
-
 /* ---------- content ---------- */
 const el = id => document.getElementById(id);
 el('map').insertAdjacentHTML('beforeend', S.PLACES.filter(p => p.home).map(p => `<a href="${p.home}" style="left:${p.x}%;top:${p.y}%">${esc(p.t)}</a>`).join(''));
 el('jobs').innerHTML = S.JOBS.map(([a,b,c,l]) => `<li><h3>${esc(a)}</h3><span class="when">${esc(c)}</span><span class="role">${esc(b)}</span>${l ? `<span class="did">${esc(l)}</span>` : ''}</li>`).join('');
-const art = S.P.filter(p => S.art(p)), rest = S.P.filter(p => !S.art(p));
-el('tiles').innerHTML = art.map(p => link(p, 'tile', `<div class="pic${p.img ? ' shot' : ''}" style="--tone:${p.tone}">${S.art(p)}</div><h3>${esc(p.t)}</h3><p>${esc(p.one)}</p>`)).join('');
-el('also').innerHTML = rest.map(p => link(p, 'more', `<h3>${esc(p.t)}</h3><p>${esc(p.one)}</p>`)).join('');
+const out = 'target="_blank" rel="noopener"', cases = S.P.filter(p => p.c), side = S.P.filter(p => !p.c && p.img), rest = S.P.filter(p => !p.c && !p.img);
+el('cases').innerHTML = cases.map(p => `<article class="case"><div class="pic" style="--tone:${p.tone}">${S.art(p)}</div><div class="txt"><h3><a href="#case-${p.id}">${esc(p.t)}</a></h3><p>${esc(p.one)}</p><span class="go" aria-hidden="true">See how it went</span></div></article>`).join('');
+el('side').innerHTML = side.map(p => `<a href="${p.live || p.url}" ${out}><div class="shot" style="--tone:${p.tone}">${S.art(p)}</div><h3>${esc(p.t)}</h3><p>${esc(p.one)}</p></a>`).join('');
+el('list').innerHTML = rest.map(p => `<li>${p.url ? `<a href="${p.url}" ${out}><b>${esc(p.t)}</b></a>` : `<b>${esc(p.t)}</b>`}<span>${esc(p.one)}</span></li>`).join('');
+{ /* play the scattered files once, when they can be seen */
+  const pic = document.querySelector('.case .pic');
+  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { setTimeout(() => pic.classList.add('on'), 350); o.disconnect(); } }, {threshold:.6}).observe(pic);
+}
+
+/* ---------- one project, opened. The address changes too, so a case study can be linked and Back closes it ---------- */
+const sheet = el('sheet'); let came = false, from = null;
+const route = () => {
+  const p = cases.find(c => '#case-' + c.id === location.hash);
+  if (!p) { if (sheet.open) sheet.close(); return; }
+  const nx = cases[(cases.indexOf(p) + 1) % cases.length];
+  sheet.innerHTML = `<div class="top" style="--tone:${p.tone}"><div class="pic on">${S.art(p)}</div><div><h2 id="sheetT" tabindex="-1">${esc(p.t)}</h2><p>${esc(p.m)}<br>${esc(p.role)}</p><div class="num"><b>${esc(p.big[0])}</b>${esc(p.big[1])}</div></div></div>
+    <div class="beats">${['The problem', 'What I decided', 'What happened'].map((t, i) => `<div><h3>${t}</h3><p>${esc(p.c[i])}</p></div>`).join('')}</div>
+    <div class="foot">${p.url ? `<a class="btn" href="${p.url}" ${out}>See the code</a>` : ''}<button type="button" class="btn alt" data-next="${nx.id}">Next<span class="opt">: ${esc(nx.t)}</span></button><button type="button" class="btn alt" data-close>Close</button></div>`;
+  if (!sheet.open) sheet.showModal();
+  sheet.scrollTop = 0; el('sheetT').focus({preventScroll:true});
+};
+el('cases').addEventListener('click', e => { const a = e.target.closest('a'); if (a) { came = true; from = a; } });
+const leave = () => { if (came) { came = false; history.back(); } else { history.replaceState(null, '', location.pathname + location.search); sheet.close(); } };
+sheet.addEventListener('cancel', e => { e.preventDefault(); leave(); });
+sheet.addEventListener('close', () => { if (from) from.focus({preventScroll:true}); from = null; });
+sheet.addEventListener('click', e => {
+  const n = e.target.closest('[data-next]');
+  if (n) { history.replaceState(null, '', '#case-' + n.dataset.next); route(); }
+  else if (e.target === sheet || e.target.closest('[data-close]')) leave();
+});
+addEventListener('hashchange', route); route();
 el('vids').innerHTML = S.videos();
 
 /* ---------- photos ---------- */
@@ -294,80 +352,65 @@ copy.addEventListener('click', async()=>{
   catch{location.href='mailto:dylnwng@umich.edu';}
 });
 
-/* ---------- jump rope game ---------- */
-const $=id=>document.getElementById(id);
-const scene=$('scene'), ropeF=$('ropeF'), ropeB=$('ropeB'), kid=$('kid'), sh=$('shadow');
-const cnt=$('count'), bestEl=$('best'), msg=$('msg'), playBtn=$('play');
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const CX=300, GROUND=432, HW=74, G2=2600, V0=560;
-let best=0; try{best=+localStorage.getItem('dw-best')||0}catch{}
-bestEl.textContent=best;
-let th=0, y=0, vy=0, count=0, mode='auto', pause=0, last=0, prevP=0;
-const air=2*V0/G2;
-const setLeg=(el,hip,knee,foot)=>el.setAttribute('d',`M${hip[0]} ${hip[1]} Q${knee[0]} ${knee[1]} ${foot[0]} ${foot[1]}`);
-function draw(){
-  const k=Math.min(1,y/40), by=-y;
-  kid.setAttribute('transform',`translate(0 ${by.toFixed(1)})`);
-  const hipY=350, footY=GROUND-6+(-k*14);
-  setLeg($('legL'),[290,hipY],[282-k*12,390-k*10],[288,footY]);
-  setLeg($('legR'),[310,hipY],[318+k*12,390-k*10],[312,footY]);
-  $('shoeL').setAttribute('d',`M276 ${footY-6} h20 a6 6 0 0 1 0 12 h-22 a5 5 0 0 1 2 -12Z`);
-  $('shoeR').setAttribute('d',`M304 ${footY-6} h20 a6 6 0 0 1 2 12 h-22 a6 6 0 0 1 0 -12Z`);
-  const s=Math.sin(th), c=Math.cos(th);
-  const hx=HW+6*s, hy=338;
-  const lh=[CX-hx,hy], rh=[CX+hx,hy];
-  $('armL').setAttribute('d',`M282 268 Q${CX-48} 300 ${lh[0]} ${lh[1]}`);
-  $('armR').setAttribute('d',`M318 268 Q${CX+48} 300 ${rh[0]} ${rh[1]}`);
-  $('hL').setAttribute('x',lh[0]-5);$('hL').setAttribute('y',lh[1]-4);
-  $('hR').setAttribute('x',rh[0]-5);$('hR').setAttribute('y',rh[1]-4);
-  const ay=hy+by+20, my=ay-(c>0?172:82)*c, mx=CX;
-  const d=`M${lh[0]} ${ay} Q${mx} ${2*my-ay} ${rh[0]} ${ay}`;
-  const front=s>0; /* forward skip: over the head, down in front, under the feet, up behind */
-  ropeF.setAttribute('d',front?d:'');ropeB.setAttribute('d',front?'':d);
-  const sc=1-k*.45; sh.setAttribute('rx',58*sc);sh.setAttribute('opacity',.45-k*.2);
-}
-function jump(){ if(y<=0.01&&pause<=0){vy=V0;} }
-function trip(){
-  pause=1.1; msg.textContent=count>0?`Tripped at ${count}. Tap or press space to go again.`:'Tripped! Jump just before the rope hits the floor.';
-  count=0; cnt.textContent=0;
-}
-function tick(t){
-  if(!seen||(mode==='auto'&&document.querySelector('.v iframe'))){running=false;return;} /* rest when off screen or a video is playing */
-  const dt=Math.min(.05,(t-(last||t))/1000); last=t;
-  const om=mode==='auto'?Math.PI*2*1.15:Math.PI*2*Math.min(1.9,1.0+count*.018);
-  if(pause>0){pause-=dt;}
-  else{
-    th+=om*dt;
-    const p=((th%(Math.PI*2))+Math.PI*2)%(Math.PI*2);
-    const jumpAt=Math.PI-om*air/2;
-    if(mode==='auto'&&prevP<jumpAt&&p>=jumpAt) jump();
-    if(prevP<Math.PI&&p>=Math.PI){
-      if(y>8){count++;cnt.textContent=count;if(mode==='play'){msg.textContent='';if(count>best){best=count;bestEl.textContent=best;try{localStorage.setItem('dw-best',best)}catch{}}}}
-      else if(mode==='play') trip();
-    }
-    prevP=p;
+/* ---------- the name jumps rope ----------
+   On load it jumps three times and stops (motion that starts by itself has to end within five seconds).
+   After that nothing moves unless someone presses the button. */
+const stage = el('stage'), name = el('name'), ropeF = el('ropeF'), ropeB = el('ropeB'), msg = el('msg'), playBtn = el('play');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+name.innerHTML = [...name.textContent].map(c => c === ' ' ? ' ' : `<i aria-hidden="true">${c}</i>`).join('');
+const letters = [...name.querySelectorAll('i')], TAU = Math.PI * 2, AIR = .44;
+let best = 0; try { best = +localStorage.getItem('dw-best') || 0; } catch {}
+let W, fs, base, mode = 'rest', th = Math.PI, slack = 1, t0 = 0, last = 0, jumpAt = -9, turns = 0, count = 0, raf = 0;
+const measure = () => { const s = stage.getBoundingClientRect(), n = name.getBoundingClientRect(); W = s.width; fs = parseFloat(getComputedStyle(name).fontSize); base = n.top - s.top + fs * .855; draw(t0); };
+const hop = (t, i) => { const u = (t - jumpAt - (i % 3) * .018) / AIR; return u > 0 && u < 1 ? 4 * u * (1 - u) : 0; };
+function draw(t) {
+  letters.forEach((l, i) => { if (mode === 'fell') return; const k = hop(t, i); l.style.transform = k ? `translateY(${(-k * fs * .36).toFixed(1)}px) rotate(${((i % 2 ? 1 : -1) * k * 2.5).toFixed(2)}deg)` : ''; });
+  const c = Math.cos(th), hand = base - fs * .4, floor = base + fs * .1, reach = c > 0 ? fs * .8 : floor - hand;
+  let d = '';
+  for (let i = 0; i <= 48; i++) {
+    const u = i / 48, turning = hand - reach * c * (1 - Math.abs(2 * u - 1) ** 3.2), lying = floor + Math.sin(u * 7.2 + .6) * fs * .028;
+    d += (i ? 'L' : 'M') + (u * (W + 40) - 20).toFixed(1) + ' ' + (turning + (lying - turning) * slack).toFixed(1);
   }
-  if(y>0||vy>0){vy-=G2*dt;y+=vy*dt;if(y<=0){y=0;vy=0;}}
-  draw();
-  if(!reduce||mode==='play') requestAnimationFrame(tick); else running=false;
+  const front = slack < .5 && Math.sin(th) > 0; /* forward: over the top, down in front, under, up behind */
+  ropeF.setAttribute('d', front ? d : ''); ropeB.setAttribute('d', front ? '' : d);
+  const w = Math.max(3.5, fs * .034); ropeF.setAttribute('stroke-width', w * 1.25); ropeB.setAttribute('stroke-width', w);
 }
-let running=false, seen=true;
-const start=()=>{if(!running){running=true;last=0;requestAnimationFrame(tick);}};
-function setMode(m){
-  mode=m; count=0; cnt.textContent=0; th=0; prevP=0; y=0; vy=0;
-  playBtn.textContent=m==='play'?'Stop':'Play';
-  msg.textContent=m==='play'?'Jump just before the rope hits the floor.':'';
-  start();
+function tick(now) {
+  const t = now / 1000, dt = Math.min(.04, last ? t - last : .016); last = t0 = t;
+  if (mode === 'show' || mode === 'play') {
+    slack = Math.max(0, slack - dt * 3.5);
+    const speed = TAU * (mode === 'show' ? 1.05 : Math.min(1.75, .85 + count * .03)), was = th % TAU; th += speed * dt;
+    const is = th % TAU, lift = Math.PI - speed * AIR / 2;
+    if (mode === 'show' && was < lift && is >= lift) jumpAt = t;
+    if (was < Math.PI && is >= Math.PI) {
+      turns++;
+      if (mode === 'show') { if (turns >= 3) stop(); }
+      else if (hop(t, 0) > .18) { count++; msg.textContent = count; }
+      else trip();
+    }
+  } else { slack = Math.min(1, slack + dt * 2.6); }
+  draw(t);
+  raf = mode === 'show' || mode === 'play' || slack < 1 || t - jumpAt < 1 ? requestAnimationFrame(tick) : 0;
 }
-playBtn.addEventListener('click',e=>{e.stopPropagation();setMode(mode==='play'?'auto':'play');});
-scene.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;if(mode!=='play')setMode('play');else jump();});
-addEventListener('keydown',e=>{
-  if(e.code!=='Space'||box.open||/INPUT|TEXTAREA|BUTTON/.test(e.target.tagName))return;
-  const r=scene.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight)return;
-  e.preventDefault(); if(mode!=='play')setMode('play'); else jump();
-});
-draw(); start();
-new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(seen)start();}).observe(scene);
+const run = () => { last = 0; if (!raf) raf = requestAnimationFrame(tick); };
+function stop() { mode = 'rest'; th = Math.PI; }
+function trip() {
+  if (count > best) { best = count; try { localStorage.setItem('dw-best', best); } catch {} }
+  msg.textContent = count ? `Tripped at ${count}. Best ${best}.` : 'Tripped. Jump just before it lands.';
+  stop(); mode = 'fell'; playBtn.textContent = 'Try again';
+  stage.classList.add('fell');
+  letters.forEach((l, i) => l.style.transform = `translateY(${fs * .03}px) rotate(${[-9, 13, -5, 8, -14, 11, -7, 15, -10][i]}deg)`);
+  setTimeout(() => { if (mode !== 'fell') return; letters.forEach(l => l.style.transform = ''); setTimeout(() => { if (mode === 'fell') mode = 'rest'; stage.classList.remove('fell'); }, 500); }, 1100);
+}
+function begin() { stage.classList.remove('fell'); letters.forEach(l => l.style.transform = ''); mode = 'play'; th = 0; count = turns = 0; jumpAt = -9; msg.textContent = 'Press space or tap to jump.'; playBtn.textContent = 'Stop'; run(); }
+const jump = () => { if (performance.now() / 1000 - jumpAt > AIR) jumpAt = performance.now() / 1000; };
+playBtn.onclick = () => { if (mode === 'play') { stop(); msg.textContent = ''; playBtn.textContent = 'Make my name jump'; } else begin(); };
+stage.addEventListener('pointerdown', e => { if (mode === 'play' && !e.target.closest('button')) jump(); });
+addEventListener('keydown', e => { if (mode !== 'play') return; if (e.code === 'Space') { e.preventDefault(); if (!e.repeat) jump(); } else if (e.key === 'Escape') playBtn.click(); });
+addEventListener('keyup', e => { if (e.code === 'Space' && mode === 'play') e.preventDefault(); });
+new IntersectionObserver(([e]) => { if (!e.isIntersecting && mode === 'play') playBtn.click(); }).observe(stage);
+addEventListener('resize', measure); measure();
+document.fonts.ready.then(() => { measure(); if (!still && scrollY < 200 && !sheet.open) { mode = 'show'; th = 0; turns = 0; run(); } });
 }
 </script>
 </body>
