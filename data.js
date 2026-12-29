@@ -28,23 +28,24 @@ const VIZ = {
 };
 const gh = 'https://github.com/dylnwng/';
 window.SITE = {
-  /* c is the short case study (problem, decision, result) that opens on the main page; big is its headline number.
+  /* c is the short case study (problem, decision, result) that opens on the main page; big is its headline result.
+     role and team fill the facts box.
      Projects with only a picture show as side projects, the rest as a list. tone is the colour behind the picture */
   P: [
-    {id:'agent', t:'Underwriting agent', one:'An AI agent that checks locations against underwriting rules, and the screen underwriters use to sign off.', m:'Cincinnati Insurance, summer 2026', role:'Only PM on a data engineering team', viz:'agent', tone:'#3e5045', big:['3','manual steps removed'],
+    {id:'agent', t:'Underwriting agent', one:'An AI agent that checks locations against underwriting rules, and the screen underwriters use to sign off.', m:'Cincinnati Insurance, summer 2026', role:'Only PM. I ran the interviews and owned the screen underwriters use', team:'Data engineering team', viz:'agent', tone:'#3e5045', big:['3','manual steps removed'],
       c:['Underwriters checked every location by hand, using files kept in different places.', 'The agent does the checking, and a person still signs off. After 8+ interviews and weekly user tests, I put every file in one view.', 'It matched underwriters 98% of the time on about 500 real locations, and I presented it to leadership, including the CEO.']},
-    {id:'search', t:'Second Brain search', one:'Ask my notes a question. It answers with sources, or tells you it doesn\'t know.', m:'Side project, fall 2026', role:'Design and build', viz:'rag', url:gh+'second-brain-rag', tone:'#4c6a78', big:['15/15','test questions, against 13 for keyword search'],
+    {id:'search', t:'Second Brain search', one:'Ask my notes a question. It answers with sources, or tells you it doesn\'t know.', m:'Side project, fall 2026', role:'Design and build', team:'Just me', viz:'rag', url:gh+'second-brain-rag', tone:'#4c6a78', big:['15/15','test questions right'],
       c:['Ask most AI tools about your own notes and they guess when the answer isn\'t there.', 'No source, no answer. The code checks every citation, so the rule never depends on the AI behaving.', 'It got 15 of 15 test questions. Keyword search got 13.']},
-    {id:'edge', t:'Fantasy Edge', one:'Finds fantasy football players before their points go up.', m:'Side project, summer 2026', role:'Design and build', viz:'edge', url:gh+'fantasy-edge-engine', tone:'#dcd3bb', big:['8.7%','less error than recent scores'],
+    {id:'edge', t:'Fantasy Edge', one:'Finds fantasy football players before their points go up.', m:'Side project, summer 2026', role:'Design and build', team:'Just me', viz:'edge', url:gh+'fantasy-edge-engine', tone:'#dcd3bb', big:['8.7%','less error than recent scores'],
       c:['Fantasy apps rank players by points they already scored. By then, everyone in your league has noticed.', 'Follow how much a player is used, because that changes first. Then test it on a season the model had never seen.', '8.7% less error than going off recent scores, after I caught a bug that was quietly dropping data.']},
-    {id:'bike', t:'Adaptive bike', one:'Deciding what an adaptive mobility bike needs first.', m:"Tweel's Wheels, 2026 to now", role:'Product management associate', viz:'bike', tone:'#a9533f', big:['20+','customer interviews'],
+    {id:'bike', t:'Adaptive bike', one:'Deciding what an adaptive mobility bike needs first.', m:"Tweel's Wheels, 2026 to now", role:'Product management associate. I rank what gets built first', team:'Cross-functional team', viz:'bike', tone:'#a9533f', big:['35%','growth in the sales pipeline'],
       c:['An adaptive bike could have endless features. The team needed to know which ones to build first.', 'I ranked the backlog on three things: clinical need, feasibility and market size.', 'A roadmap built from 20+ customer interviews and a Paralympic testing partnership, with the sales pipeline up 35%.']},
     {t:'Lumen', one:'Turns song lyrics into worship slides, with no subscription.', m:'Side project', img:'lumen', alt:'Lumen showing Amazing Grace split into slides', url:gh+'lumen-worship-slides', tone:'#8fb0bf'},
     {t:'Job Tracker', one:'Saves every job I apply to and flags the ones that have gone quiet.', m:'Side project', img:'tracker', alt:'Job Tracker board with sample applications', url:gh+'job-application-tracker', tone:'#e8c547'},
     {t:'Brik', one:'Blocks your apps until you get up and walk to the tag.', m:'Side project', img:'brik', alt:'Brik with the wall up and five apps blocked', url:gh+'brik', live:'https://dylnwng.github.io/brik/', tone:'#a9533f'},
-    {t:'Checkout redesign', one:'A smoother checkout that helped a Detroit startup grow sales 67%.', m:'MEG Consulting'},
-    {t:'McKinsey case competition', one:'Ran a national case competition for 200+ people.', m:'MEG Consulting'},
-    {t:'Textile mill finder', one:'Found and ranked 28 mills.', m:'MEG Consulting'},
+    {t:'Checkout redesign', one:'A smoother checkout for a Detroit startup.', m:'MEG Consulting', big:['67%','sales growth in 3 months']},
+    {t:'McKinsey case competition', one:'Ran a national case competition.', m:'MEG Consulting', big:['200+','participants']},
+    {t:'Textile mill finder', one:'Found and ranked mills for a client.', m:'MEG Consulting', big:['28','mills ranked']},
     {t:'Second Brain', one:'A personal wiki that keeps itself up to date.', m:'Side project', url:gh+'second-brain-template'}
   ],
   /* where, role, when, one line */
