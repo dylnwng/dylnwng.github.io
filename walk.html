@@ -799,7 +799,7 @@ function content(e){
     <a href="https://github.com/dylnwng" target="_blank" rel="noopener">GitHub <small>dylnwng</small></a>
     <a href="https://www.instagram.com/jumpyndylan/" target="_blank" rel="noopener">Instagram <small>@jumpyndylan</small></a></div>`;break;
   default: if(e.proj!==undefined){const p=P[e.proj], pic=window.SITE.art(p);
-    h=`<p class="lede">${esc(p.one)}</p>${pic?`<div class="shot">${pic}</div>`:''}<p style="color:var(--soft)">${esc(p.m)}</p>${p.big?`<div class="big"><b class="num">${esc(p.big[0])}</b><span>${esc(p.big[1])}</span></div>`:''}
+    h=`<p class="lede">${esc(p.one)}</p>${pic?`<div class="shot">${pic}</div>`:''}<p style="color:var(--soft)">${esc(p.m)}</p>${p.role&&p.team?`<p style="color:var(--soft)">Role: ${esc(p.role)}<br>Team: ${esc(p.team)}</p>`:''}${p.big?`<div class="big"><b class="num">${esc(p.big[0])}</b><span>${esc(p.big[1])}</span></div>`:''}
     ${p.c?`<div class="beats">${['The problem','What I decided','What happened'].map((t,i)=>`<h3>${t}</h3><p>${esc(p.c[i])}</p>`).join('')}</div>`:''}
     ${p.live?`<a class="more" href="${esc(p.live)}" target="_blank" rel="noopener">Try it ↗</a> `:''}${p.url?`<a class="more" href="${esc(p.url)}" target="_blank" rel="noopener">See it on GitHub ↗</a>`:''}`;}
   }

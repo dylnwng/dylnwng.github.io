@@ -181,6 +181,8 @@ footer h2 svg{position:absolute;z-index:-1;left:-50vw;top:0;width:200vw;max-widt
 footer .wrap{position:relative;z-index:0}
 footer .lately{color:#b4c2b0;max-width:52ch;margin-top:26px}
 
+.facts dd,.beats p,.case p,.side p,.list span,#jobs .did,.jump .lead{text-wrap:pretty}
+
 @media(max-width:900px){
   .intro{grid-template-columns:minmax(0,1fr);padding-bottom:0}
   .intro .acts{margin-top:22px}
@@ -202,13 +204,15 @@ footer .lately{color:#b4c2b0;max-width:52ch;margin-top:26px}
   .side{gap:20px}.side a{display:grid;grid-template-columns:112px minmax(0,1fr);gap:0 16px;align-content:center}
   .shot{grid-row:span 2;aspect-ratio:1;padding:12% 0 0 12%}.shot img{height:100%;width:auto;max-width:none}
   .side h3{margin-top:0;align-self:end}
-  #jobs{gap:20px}#jobs .did{display:none}
+  #jobs{gap:20px}
+  .list .res{max-width:7em}
+  .facts dd,.side p,.list span{text-wrap:balance}
   #sheet{width:100vw;max-width:100vw;max-height:94dvh;margin:auto 0 0;border-radius:14px 14px 0 0}
   .foot{padding-block:10px}.foot .btn{padding:0 14px}
   .shots div{display:contents}
   .shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:6px}
   .head .links{display:none}
-  .shots button:nth-child(n){display:block;flex:none;height:330px;width:auto;scroll-snap-align:center}
+  .shots button:nth-child(n){display:block;flex:none;height:min(330px,54.7vw);width:auto;scroll-snap-align:center}
 }
 @media(max-width:350px){nav a:not(.mark){padding:12px 6px;font-size:14px}nav a[href='#photos']{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
